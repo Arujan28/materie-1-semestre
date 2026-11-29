@@ -1,0 +1,15 @@
+﻿# OS metadata
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Windows shortcuts
+*.lnk
+
+# Editor settings
+.vscode/
+*.code-profile
+
+# Temporary files
+*.tmp
+~$*

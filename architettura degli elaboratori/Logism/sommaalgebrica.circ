@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.0.0" version="1.0">
+  This file is intended to be loaded by Logisim-evolution v5.0.0(https://github.com/logisim-evolution/).
+
+  <lib desc="#Wiring" name="0">
+    <tool name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="type" val="output"/>
+    </tool>
+  </lib>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Plexers" name="2"/>
+  <lib desc="#Arithmetic" name="3"/>
+  <lib desc="#FPArithmetic" name="4"/>
+  <lib desc="#Memory" name="5"/>
+  <lib desc="#I/O" name="6"/>
+  <lib desc="#TTL" name="7"/>
+  <lib desc="#TCL" name="8"/>
+  <lib desc="#Base" name="9"/>
+  <lib desc="#BFH-Praktika" name="10"/>
+  <lib desc="#Input/Output-Extra" name="11"/>
+  <lib desc="#Soc" name="12"/>
+  <main name="main"/>
+  <options>
+    <a name="gateUndefined" val="ignore"/>
+    <a name="simlimit" val="1000"/>
+    <a name="simrand" val="0"/>
+  </options>
+  <mappings>
+    <tool map="Button2" name="Poke Tool"/>
+    <tool map="Button3" name="Menu Tool"/>
+    <tool map="Ctrl Button1" name="Menu Tool"/>
+  </mappings>
+  <toolbar>
+    <tool name="Poke Tool"/>
+    <tool name="Edit Tool"/>
+    <tool name="Wiring Tool"/>
+    <tool name="Text Tool"/>
+    <tool name="Image"/>
+    <sep/>
+    <tool name="Pin"/>
+    <tool name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </tool>
+    <sep/>
+    <tool name="NOT Gate"/>
+    <tool name="AND Gate"/>
+    <tool name="OR Gate"/>
+    <tool name="XOR Gate"/>
+    <tool name="NAND Gate"/>
+    <tool name="NOR Gate"/>
+    <sep/>
+    <tool name="D Flip-Flop"/>
+    <tool name="Register"/>
+  </toolbar>
+  <circuit name="main">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="main"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <comp lib="0" loc="(50,130)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="X0"/>
+    </comp>
+    <comp lib="0" loc="(50,170)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="Y0"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="0" loc="(50,90)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="CN"/>
+    </comp>
+    <comp lib="0" loc="(540,490)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="CN1"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(550,220)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="SN"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="1" loc="(320,150)" name="AND Gate">
+      <a name="inputs" val="3"/>
+      <a name="negate0" val="true"/>
+      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="1" loc="(320,210)" name="AND Gate">
+      <a name="inputs" val="3"/>
+      <a name="negate0" val="true"/>
+      <a name="negate2" val="true"/>
+    </comp>
+    <comp lib="1" loc="(320,270)" name="AND Gate">
+      <a name="inputs" val="3"/>
+      <a name="negate1" val="true"/>
+      <a name="negate2" val="true"/>
+    </comp>
+    <comp lib="1" loc="(320,330)" name="AND Gate">
+      <a name="inputs" val="3"/>
+    </comp>
+    <comp lib="1" loc="(320,420)" name="AND Gate"/>
+    <comp lib="1" loc="(320,490)" name="AND Gate"/>
+    <comp lib="1" loc="(320,560)" name="AND Gate"/>
+    <comp lib="1" loc="(470,220)" name="OR Gate">
+      <a name="inputs" val="4"/>
+    </comp>
+    <comp lib="1" loc="(470,490)" name="OR Gate">
+      <a name="inputs" val="3"/>
+    </comp>
+    <wire from="(100,130)" to="(100,150)"/>
+    <wire from="(100,150)" to="(100,210)"/>
+    <wire from="(100,150)" to="(260,150)"/>
+    <wire from="(100,210)" to="(100,270)"/>
+    <wire from="(100,210)" to="(270,210)"/>
+    <wire from="(100,270)" to="(100,330)"/>
+    <wire from="(100,270)" to="(260,270)"/>
+    <wire from="(100,330)" to="(100,400)"/>
+    <wire from="(100,330)" to="(270,330)"/>
+    <wire from="(100,400)" to="(100,580)"/>
+    <wire from="(100,400)" to="(270,400)"/>
+    <wire from="(100,580)" to="(270,580)"/>
+    <wire from="(120,130)" to="(120,190)"/>
+    <wire from="(120,130)" to="(260,130)"/>
+    <wire from="(120,190)" to="(120,250)"/>
+    <wire from="(120,190)" to="(260,190)"/>
+    <wire from="(120,250)" to="(120,310)"/>
+    <wire from="(120,250)" to="(270,250)"/>
+    <wire from="(120,310)" to="(120,470)"/>
+    <wire from="(120,310)" to="(270,310)"/>
+    <wire from="(120,470)" to="(120,540)"/>
+    <wire from="(120,470)" to="(270,470)"/>
+    <wire from="(120,540)" to="(270,540)"/>
+    <wire from="(120,90)" to="(120,130)"/>
+    <wire from="(320,150)" to="(390,150)"/>
+    <wire from="(320,210)" to="(420,210)"/>
+    <wire from="(320,270)" to="(400,270)"/>
+    <wire from="(320,330)" to="(410,330)"/>
+    <wire from="(320,420)" to="(370,420)"/>
+    <wire from="(320,490)" to="(420,490)"/>
+    <wire from="(320,560)" to="(370,560)"/>
+    <wire from="(370,420)" to="(370,460)"/>
+    <wire from="(370,460)" to="(420,460)"/>
+    <wire from="(370,510)" to="(370,560)"/>
+    <wire from="(370,510)" to="(420,510)"/>
+    <wire from="(390,150)" to="(390,200)"/>
+    <wire from="(390,200)" to="(420,200)"/>
+    <wire from="(400,230)" to="(400,270)"/>
+    <wire from="(400,230)" to="(420,230)"/>
+    <wire from="(410,240)" to="(410,330)"/>
+    <wire from="(410,240)" to="(420,240)"/>
+    <wire from="(420,460)" to="(420,470)"/>
+    <wire from="(470,220)" to="(550,220)"/>
+    <wire from="(470,490)" to="(540,490)"/>
+    <wire from="(50,130)" to="(100,130)"/>
+    <wire from="(50,170)" to="(80,170)"/>
+    <wire from="(50,90)" to="(120,90)"/>
+    <wire from="(80,170)" to="(270,170)"/>
+    <wire from="(80,170)" to="(80,230)"/>
+    <wire from="(80,230)" to="(260,230)"/>
+    <wire from="(80,230)" to="(80,290)"/>
+    <wire from="(80,290)" to="(260,290)"/>
+    <wire from="(80,290)" to="(80,350)"/>
+    <wire from="(80,350)" to="(270,350)"/>
+    <wire from="(80,350)" to="(80,440)"/>
+    <wire from="(80,440)" to="(270,440)"/>
+    <wire from="(80,440)" to="(80,510)"/>
+    <wire from="(80,510)" to="(270,510)"/>
+  </circuit>
+</project>

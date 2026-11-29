@@ -1,0 +1,520 @@
+﻿<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appunti & Esercitazioni — 1° Semestre | Informatica UniCT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-armasm.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .glass {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .dark .glass {
+      background: rgba(15, 23, 42, 0.75);
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 9999px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.7); }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <span class="text-xs font-semibold tracking-wider uppercase text-brand-600 dark:text-indigo-400">UniCT &bull; DMI</span>
+          <h1 class="text-base sm:text-lg font-bold leading-none">1° Semestre Informatica</h1>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="themeToggle" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center transition" title="Cambia tema">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+
+        <a href="https://github.com/Arujan28" target="_blank" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition shadow-sm">
+          <i class="fa-brands fa-github text-sm"></i>
+          <span class="hidden sm:inline">Arujan28</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden pt-12 pb-8 border-b border-slate-200 dark:border-slate-800/60 bg-gradient-to-b from-indigo-50/50 dark:from-slate-900/50 to-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/50">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Archivio Ufficiale Appunti & Esercitazioni
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+          Tutto il materiale del <span class="bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">1° Semestre</span>
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+          Dispense teoriche, esercizi d'esame svolti, codice sorgente ARM Assembly, circuiti logici Logisim e tracce di laboratorio per il corso di Laurea in Informatica.
+        </p>
+
+        <!-- SEARCH BAR -->
+        <div class="pt-4 max-w-2xl mx-auto">
+          <div class="relative flex items-center">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400"></i>
+            <input 
+              id="searchInput" 
+              type="text" 
+              placeholder="Cerca argomento, file, esercizio o istruzione (es. Bonacini, ciclo, somma, flip-flop)..." 
+              class="w-full pl-11 pr-24 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-xl shadow-slate-200/50 dark:shadow-none transition"
+            >
+            <span class="absolute right-3 px-2 py-1 text-[10px] font-mono uppercase rounded bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700">ESC per pulire</span>
+          </div>
+        </div>
+
+        <!-- STATS BADGES -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-4 text-xs font-medium text-slate-600 dark:text-slate-400">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            <span id="statSubjects">4 Materie</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+            <span id="statPdfs">Dispense PDF</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            <span id="statAssembly">27 Script Assembly</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+            <span id="statCirc">25 Circuiti Logisim</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLS & FILTERS -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    
+    <!-- Filter Bar -->
+    <div class="space-y-4">
+      <!-- Subjects Tabs -->
+      <div class="flex flex-wrap gap-2 items-center" id="subjectFilterContainer">
+        <button data-subject="all" class="filter-subject px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition active-subject bg-indigo-600 text-white shadow-sm">
+          <i class="fa-solid fa-shapes mr-1.5"></i>Tutte le Materie
+        </button>
+        <button data-subject="Algebra Lineare" class="filter-subject px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-400">
+          <i class="fa-solid fa-square-root-variable mr-1.5 text-purple-500"></i>Algebra Lineare
+        </button>
+        <button data-subject="architettura degli elaboratori" class="filter-subject px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-400">
+          <i class="fa-solid fa-microchip mr-1.5 text-sky-500"></i>Architettura
+        </button>
+        <button data-subject="Programmazione 1" class="filter-subject px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-400">
+          <i class="fa-solid fa-code mr-1.5 text-emerald-500"></i>Programmazione 1
+        </button>
+        <button data-subject="Strutture Discrete" class="filter-subject px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-400">
+          <i class="fa-solid fa-infinity mr-1.5 text-amber-500"></i>Strutture Discrete
+        </button>
+      </div>
+
+      <!-- Type Pills -->
+      <div class="flex flex-wrap gap-2 items-center text-xs" id="typeFilterContainer">
+        <span class="text-slate-400 font-medium mr-1"><i class="fa-solid fa-filter mr-1"></i>Tipo:</span>
+        <button data-type="all" class="filter-type px-3 py-1.5 rounded-lg font-medium transition active-type bg-slate-900 text-white dark:bg-white dark:text-slate-900">Tutti</button>
+        <button data-type="pdf" class="filter-type px-3 py-1.5 rounded-lg font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          <i class="fa-solid fa-file-pdf text-red-500 mr-1"></i>PDF / Dispense
+        </button>
+        <button data-type="assembly" class="filter-type px-3 py-1.5 rounded-lg font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          <i class="fa-solid fa-bolt text-sky-500 mr-1"></i>Assembly (.s)
+        </button>
+        <button data-type="circ" class="filter-type px-3 py-1.5 rounded-lg font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          <i class="fa-solid fa-diagram-project text-purple-500 mr-1"></i>Logisim (.circ)
+        </button>
+        <button data-type="text" class="filter-type px-3 py-1.5 rounded-lg font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          <i class="fa-solid fa-vial text-emerald-500 mr-1"></i>Test & Tracce
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Filter Counter Banner -->
+    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 pb-2">
+      <div>Mostrati <span id="filteredCount" class="font-bold text-slate-800 dark:text-slate-100">0</span> elementi</div>
+      <div id="filterTagsFeedback"></div>
+    </div>
+
+    <!-- CARDS GRID -->
+    <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Items dynamically populated via JavaScript -->
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyState" class="hidden text-center py-16 space-y-3">
+      <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mx-auto flex items-center justify-center text-slate-400 text-2xl">
+        <i class="fa-solid fa-folder-open"></i>
+      </div>
+      <h3 class="text-base font-semibold">Nessun file trovato</h3>
+      <p class="text-xs text-slate-500 max-w-sm mx-auto">Nessun elemento corrisponde ai filtri di ricerca applicati. Prova a modificare i termini cercati.</p>
+      <button id="resetFiltersBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">Ripristina filtri</button>
+    </div>
+
+  </main>
+
+  <!-- CODE VIEWER MODAL -->
+  <div id="codeModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm font-mono">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <div>
+            <h3 id="codeModalTitle" class="text-sm font-bold font-mono text-slate-200">file.s</h3>
+            <span class="text-[11px] text-slate-400">ARM Assembly &bull; Visualizzazione sorgente</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="copyCodeBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
+            <i class="fa-regular fa-copy"></i>
+            <span id="copyBtnText">Copia codice</span>
+          </button>
+          <a id="codeModalDownload" href="#" download class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-download"></i>
+            <span>Scarica</span>
+          </a>
+          <button id="closeCodeModalBtn" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Modal Body -->
+      <div class="p-6 overflow-auto scrollbar-thin flex-1 bg-slate-950">
+        <pre class="!bg-transparent !p-0 !m-0"><code id="codeModalContent" class="language-armasm text-xs leading-relaxed font-mono"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-20 border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950/60 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
+      <p>Organizzato e pubblicato per il Corso di Laurea in Informatica &bull; DMI Università di Catania</p>
+      <p class="text-slate-400 dark:text-slate-600">Autore: <a href="https://github.com/Arujan28" class="text-indigo-500 hover:underline font-medium">Arujan28</a> &bull; Realizzato con GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT CON DATI -->
+  <script src="data.js"></script>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    const data = window.APPUNTI_DATA || [];
+
+    // State
+    let currentSubject = 'all';
+    let currentType = 'all';
+    let searchQuery = '';
+
+    // Elements
+    const cardsGrid = document.getElementById('cardsGrid');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const filteredCount = document.getElementById('filteredCount');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+    // Stats
+    const statPdfs = document.getElementById('statPdfs');
+    const statAssembly = document.getElementById('statAssembly');
+    const statCirc = document.getElementById('statCirc');
+
+    function updateStats() {
+      const pdfCount = data.filter(d => d.type === 'pdf').length;
+      const asmCount = data.filter(d => d.type === 'assembly').length;
+      const circCount = data.filter(d => d.type === 'circ').length;
+      if (statPdfs) statPdfs.textContent = `${pdfCount} Dispense PDF`;
+      if (statAssembly) statAssembly.textContent = `${asmCount} Script Assembly`;
+      if (statCirc) statCirc.textContent = `${circCount} Circuiti Logisim`;
+    }
+
+    function getSubjectBadge(subj) {
+      switch(subj) {
+        case 'Algebra Lineare':
+          return { name: 'Algebra Lineare', color: 'bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border-purple-200 dark:border-purple-800/40', icon: 'fa-square-root-variable' };
+        case 'architettura degli elaboratori':
+          return { name: 'Architettura', color: 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border-sky-200 dark:border-sky-800/40', icon: 'fa-microchip' };
+        case 'Programmazione 1':
+          return { name: 'Programmazione 1', color: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/40', icon: 'fa-code' };
+        case 'Strutture Discrete':
+          return { name: 'Strutture Discrete', color: 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800/40', icon: 'fa-infinity' };
+        default:
+          return { name: subj, color: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200', icon: 'fa-file' };
+      }
+    }
+
+    function getTypeMeta(type, ext) {
+      switch(type) {
+        case 'pdf':
+          return { label: 'PDF', icon: 'fa-file-pdf', color: 'text-red-500', bg: 'bg-red-50 dark:bg-red-950/30' };
+        case 'assembly':
+          return { label: 'Assembly .s', icon: 'fa-bolt', color: 'text-sky-500', bg: 'bg-sky-50 dark:bg-sky-950/30' };
+        case 'circ':
+          return { label: 'Logisim .circ', icon: 'fa-diagram-project', color: 'text-purple-500', bg: 'bg-purple-50 dark:bg-purple-950/30' };
+        case 'text':
+          return { label: 'Test Case', icon: 'fa-vial', color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-950/30' };
+        case 'image':
+          return { label: 'Immagine', icon: 'fa-image', color: 'text-amber-500', bg: 'bg-amber-50 dark:bg-amber-950/30' };
+        default:
+          return { label: ext || 'File', icon: 'fa-file', color: 'text-slate-500', bg: 'bg-slate-50 dark:bg-slate-800' };
+      }
+    }
+
+    function renderCards() {
+      const q = searchQuery.toLowerCase().trim();
+
+      const filtered = data.filter(item => {
+        // Filter by subject
+        if (currentSubject !== 'all' && item.subject !== currentSubject) return false;
+        // Filter by type
+        if (currentType !== 'all' && item.type !== currentType) return false;
+        // Search
+        if (q) {
+          const matchName = item.name.toLowerCase().includes(q);
+          const matchSubj = item.subject.toLowerCase().includes(q);
+          const matchCat = item.category.toLowerCase().includes(q);
+          const matchCode = (item.code || '').toLowerCase().includes(q);
+          if (!matchName && !matchSubj && !matchCat && !matchCode) return false;
+        }
+        return true;
+      });
+
+      filteredCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        cardsGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      cardsGrid.innerHTML = filtered.map(item => {
+        const subBadge = getSubjectBadge(item.subject);
+        const typeMeta = getTypeMeta(item.type, item.ext);
+        const encodedPath = encodeURI(item.path);
+
+        let actionButtons = '';
+        if (item.type === 'assembly') {
+          actionButtons = `
+            <button onclick="openCodeModal('${item.id}')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition border border-sky-200 dark:border-sky-800/40">
+              <i class="fa-solid fa-code"></i> Codice
+            </button>
+            <a href="${encodedPath}" download class="inline-flex items-center justify-center px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Scarica file">
+              <i class="fa-solid fa-download"></i>
+            </a>
+          `;
+        } else if (item.type === 'pdf') {
+          actionButtons = `
+            <a href="${encodedPath}" target="_blank" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition border border-indigo-200 dark:border-indigo-800/40">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Apri PDF
+            </a>
+            <a href="${encodedPath}" download class="inline-flex items-center justify-center px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Scarica PDF">
+              <i class="fa-solid fa-download"></i>
+            </a>
+          `;
+        } else {
+          actionButtons = `
+            <a href="${encodedPath}" download class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition border border-slate-200 dark:border-slate-700">
+              <i class="fa-solid fa-download"></i> Scarica (${item.sizeFormatted})
+            </a>
+          `;
+        }
+
+        return `
+          <div class="bg-white dark:bg-slate-900/80 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800/80 hover:border-indigo-300 dark:hover:border-indigo-700/60 transition shadow-sm hover:shadow-md flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <!-- Header Badges -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${subBadge.color}">
+                  <i class="fa-solid ${subBadge.icon} text-[10px]"></i> ${subBadge.name}
+                </span>
+                <span class="text-[11px] font-medium text-slate-400">${item.sizeFormatted}</span>
+              </div>
+
+              <!-- Title & Category -->
+              <div>
+                <div class="flex items-start gap-2.5">
+                  <div class="w-8 h-8 rounded-lg ${typeMeta.bg} ${typeMeta.color} flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid ${typeMeta.icon} text-sm"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2" title="${item.name}">${item.name}</h4>
+                    <p class="text-xs text-slate-400 mt-0.5">${item.category !== 'Generale' ? item.category : subBadge.name}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/60">
+              ${actionButtons}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Modal Handling
+    const codeModal = document.getElementById('codeModal');
+    const codeModalTitle = document.getElementById('codeModalTitle');
+    const codeModalContent = document.getElementById('codeModalContent');
+    const codeModalDownload = document.getElementById('codeModalDownload');
+    const closeCodeModalBtn = document.getElementById('closeCodeModalBtn');
+    const copyCodeBtn = document.getElementById('copyCodeBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+
+    let activeModalCode = '';
+
+    window.openCodeModal = function(id) {
+      const item = data.find(d => d.id === id);
+      if (!item) return;
+
+      activeModalCode = item.code || '';
+      codeModalTitle.textContent = item.name;
+      codeModalContent.textContent = activeModalCode;
+      codeModalDownload.href = encodeURI(item.path);
+
+      codeModal.classList.remove('hidden');
+      Prism.highlightElement(codeModalContent);
+    };
+
+    function closeCodeModal() {
+      codeModal.classList.add('hidden');
+    }
+
+    closeCodeModalBtn.addEventListener('click', closeCodeModal);
+    codeModal.addEventListener('click', (e) => {
+      if (e.target === codeModal) closeCodeModal();
+    });
+
+    copyCodeBtn.addEventListener('click', async () => {
+      if (!activeModalCode) return;
+      try {
+        await navigator.clipboard.writeText(activeModalCode);
+        copyBtnText.textContent = 'Copiato!';
+        setTimeout(() => copyBtnText.textContent = 'Copia codice', 2000);
+      } catch (err) {
+        console.error(err);
+      }
+    });
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    }
+
+    // Search input
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        searchInput.value = '';
+        searchQuery = '';
+        closeCodeModal();
+        renderCards();
+      }
+    });
+
+    // Subject Filters
+    document.querySelectorAll('.filter-subject').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-subject').forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border-slate-200', 'dark:border-slate-800', 'text-slate-700', 'dark:text-slate-300');
+
+        currentSubject = btn.dataset.subject;
+        renderCards();
+      });
+    });
+
+    // Type Filters
+    document.querySelectorAll('.filter-type').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-type').forEach(b => {
+          b.classList.remove('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900');
+          b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+        });
+        btn.classList.add('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900');
+        btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+
+        currentType = btn.dataset.type;
+        renderCards();
+      });
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      currentSubject = 'all';
+      currentType = 'all';
+      document.querySelector('.filter-subject[data-subject="all"]').click();
+      document.querySelector('.filter-type[data-type="all"]').click();
+      renderCards();
+    });
+
+    // Initial render
+    updateStats();
+    renderCards();
+  </script>
+</body>
+</html>
