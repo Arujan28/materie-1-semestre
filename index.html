@@ -903,6 +903,117 @@
       .list-row { grid-template-columns: auto 1fr auto; }
       .list-subj-col, .list-size { display: none; }
     }
+
+    /* Upload Button & Dialog */
+    .btn-add-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.28);
+      transition: background 0.15s, transform 0.12s;
+    }
+    .btn-add-file:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-sync-gh {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      transition: all 0.15s;
+    }
+    .btn-sync-gh.visible { display: inline-flex; }
+    .btn-sync-gh:hover { border-color: var(--border-strong); background: var(--bg-surface-hover); }
+
+    dialog.upload-dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      width: min(520px, 94vw);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    dialog.upload-dialog[open] { display: flex; flex-direction: column; }
+    dialog.upload-dialog:modal { overscroll-behavior: contain; }
+    dialog.upload-dialog::backdrop {
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .upload-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .upload-header h2 { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .upload-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+    .form-select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: var(--bg-muted);
+    }
+    .dropzone.dragover, .dropzone:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .dropzone i { font-size: 28px; color: var(--accent); margin-bottom: 8px; }
+    .dropzone p { font-size: 13px; font-weight: 600; }
+    .dropzone span { font-size: 11.5px; color: var(--text-secondary); }
+    .selected-files-list { font-size: 12px; color: var(--text-secondary); max-height: 90px; overflow-y: auto; }
+    .mode-pill {
+      font-size: 11.5px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .upload-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: var(--bg-muted);
+    }
   </style>
 </head>
 <body>
@@ -1000,6 +1111,16 @@
       </div>
 
       <div class="topbar-actions">
+        <button id="openUploadBtn" class="btn-add-file">
+          <i class="fa-solid fa-plus"></i>
+          <span>Aggiungi File</span>
+        </button>
+
+        <button id="syncGithubBtn" class="btn-sync-gh" title="Invia i nuovi file su GitHub">
+          <i class="fa-brands fa-github"></i>
+          <span id="syncText">Sincronizza</span>
+        </button>
+
         <select id="sortSelect" class="sort-select" aria-label="Ordina per">
           <option value="name-asc">Nome (A-Z)</option>
           <option value="size-desc">Più grandi</option>
@@ -1085,6 +1206,59 @@
       </div>
     </div>
     <div id="dialogBody" class="dialog-body"></div>
+  </dialog>
+
+  <!-- UPLOAD FILE DIALOG -->
+  <dialog id="uploadDialog" class="upload-dialog" closedby="any" aria-labelledby="uploadDialogTitle">
+    <div class="upload-header">
+      <h2 id="uploadDialogTitle"><i class="fa-solid fa-cloud-arrow-up" style="color:var(--accent)"></i> Aggiungi Materiale</h2>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
+      </form>
+    </div>
+    <div class="upload-body">
+      <div id="serverModeInfo" class="mode-pill">
+        <i class="fa-solid fa-circle-info" style="color:var(--accent)"></i>
+        <span>Verifica modalità di salvataggio...</span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="uploadSubject">Materia</label>
+          <select id="uploadSubject" class="form-select">
+            <option value="Algebra Lineare">Algebra Lineare</option>
+            <option value="architettura degli elaboratori">Architettura</option>
+            <option value="Programmazione 1">Programmazione 1</option>
+            <option value="Strutture Discrete">Strutture Discrete</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="uploadMacro">Categoria</label>
+          <select id="uploadMacro" class="form-select">
+            <option value="lucidi">📖 Lucidi & Dispense</option>
+            <option value="appunti">✍️ Appunti & Lezioni</option>
+            <option value="esercizi">📝 Esercizi & Codice</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <i class="fa-solid fa-file-circle-plus"></i>
+        <p>Trascina qui i file oppure clicca per selezionarli</p>
+        <span>PDF, Assembly (.s), Logisim (.circ), Immagini, TXT</span>
+        <input id="fileInput" type="file" multiple hidden>
+      </div>
+
+      <div id="selectedFilesList" class="selected-files-list"></div>
+    </div>
+    <div class="upload-footer">
+      <form method="dialog">
+        <button type="submit" class="btn-ghost" style="padding:8px 14px;">Annulla</button>
+      </form>
+      <button id="confirmUploadBtn" class="btn-add-file" disabled style="opacity:0.5; cursor:not-allowed;">
+        <i class="fa-solid fa-check"></i> Salva nel Portale
+      </button>
+    </div>
   </dialog>
 
   <script src="data.js"></script>
@@ -1549,6 +1723,204 @@
     // Init
     updateSidebarCounts();
     setView(state.view);
+
+    // =========================================================
+    // UPLOAD & LOCAL SERVER / INDEXEDDB INTEGRATION
+    // =========================================================
+    let isLocalServer = false;
+    let pendingFiles = [];
+
+    const openUploadBtn = document.getElementById('openUploadBtn');
+    const syncGithubBtn = document.getElementById('syncGithubBtn');
+    const syncText = document.getElementById('syncText');
+    const uploadDialog = document.getElementById('uploadDialog');
+    const serverModeInfo = document.getElementById('serverModeInfo');
+    const uploadSubject = document.getElementById('uploadSubject');
+    const uploadMacro = document.getElementById('uploadMacro');
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const selectedFilesList = document.getElementById('selectedFilesList');
+    const confirmUploadBtn = document.getElementById('confirmUploadBtn');
+
+    // Safari fallback for uploadDialog closedby="any"
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOut = false;
+      const isOut = (e, dlg) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      uploadDialog.addEventListener('pointerdown', (e) => { pressedOut = isOut(e, uploadDialog); });
+      uploadDialog.addEventListener('pointerup', (e) => { if (pressedOut && isOut(e, uploadDialog)) uploadDialog.close(); });
+    }
+
+    async function checkServer() {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        try {
+          const r = await fetch('/api/ping');
+          if (r.ok) {
+            isLocalServer = true;
+            syncGithubBtn.classList.add('visible');
+            serverModeInfo.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#10b981"></i><span><strong>Modalità Cartella PC attiva:</strong> i file vengono salvati direttamente nella tua cartella e pronti per GitHub.</span>`;
+            return;
+          }
+        } catch (e) {}
+      }
+      isLocalServer = false;
+      serverModeInfo.innerHTML = `<i class="fa-solid fa-hard-drive" style="color:#f59e0b"></i><span><strong>Modalità Browser:</strong> i file vengono salvati localmente nel browser. Per salvarli nella cartella PC e su GitHub avvia <code>Avvia_Portale.bat</code>.</span>`;
+    }
+    checkServer();
+
+    // IndexedDB fallback for file:// mode
+    function openDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open('unict-portal-db', 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('files')) db.createObjectStore('files', { keyPath: 'id' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadBrowserFiles() {
+      try {
+        const db = await openDb();
+        const tx = db.transaction('files', 'readonly');
+        const store = tx.objectStore('files');
+        const all = await new Promise((res) => { const r = store.getAll(); r.onsuccess = () => res(r.result || []); });
+        all.forEach(item => {
+          if (item.blob) item.path = URL.createObjectURL(item.blob);
+          if (!data.some(d => d.id === item.id)) data.push(item);
+        });
+        if (all.length > 0) {
+          updateSidebarCounts();
+          render();
+        }
+      } catch (e) {}
+    }
+    loadBrowserFiles();
+
+    openUploadBtn.addEventListener('click', () => {
+      if (state.subject !== 'all') uploadSubject.value = state.subject;
+      if (state.macro !== 'all') uploadMacro.value = state.macro;
+      pendingFiles = [];
+      selectedFilesList.innerHTML = '';
+      confirmUploadBtn.disabled = true;
+      confirmUploadBtn.style.opacity = '0.5';
+      confirmUploadBtn.style.cursor = 'not-allowed';
+      uploadDialog.showModal();
+    });
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleFileSelection(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', (e) => handleFileSelection(e.target.files));
+
+    function handleFileSelection(fileList) {
+      pendingFiles = Array.from(fileList);
+      if (pendingFiles.length === 0) return;
+      selectedFilesList.innerHTML = pendingFiles.map(f => `<div><i class="fa-solid fa-file"></i> ${escapeHtml(f.name)} (${Math.max(1, Math.round(f.size/1024))} KB)</div>`).join('');
+      confirmUploadBtn.disabled = false;
+      confirmUploadBtn.style.opacity = '1';
+      confirmUploadBtn.style.cursor = 'pointer';
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    confirmUploadBtn.addEventListener('click', async () => {
+      if (pendingFiles.length === 0) return;
+      confirmUploadBtn.disabled = true;
+      confirmUploadBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Salvataggio...`;
+
+      const subj = uploadSubject.value;
+      const macro = uploadMacro.value;
+
+      if (isLocalServer) {
+        for (const file of pendingFiles) {
+          const base64 = await fileToBase64(file);
+          await fetch('/api/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ subject: subj, macro, fileName: file.name, base64 })
+          });
+        }
+        // Reload data.js dynamically
+        const oldScript = document.querySelector('script[src^="data.js"]');
+        if (oldScript) oldScript.remove();
+        const s = document.createElement('script');
+        s.src = 'data.js?t=' + Date.now();
+        s.onload = () => {
+          data.length = 0;
+          data.push(...(window.APPUNTI_DATA || []));
+          updateSidebarCounts();
+          render();
+          uploadDialog.close();
+          confirmUploadBtn.innerHTML = `<i class="fa-solid fa-check"></i> Salva nel Portale`;
+        };
+        document.body.appendChild(s);
+      } else {
+        const db = await openDb();
+        for (const file of pendingFiles) {
+          const ext = '.' + file.name.split('.').pop().toLowerCase();
+          let type = 'other';
+          if (ext === '.pdf') type = 'pdf';
+          else if (ext === '.s') type = 'assembly';
+          else if (ext === '.circ') type = 'circ';
+          else if (ext === '.txt') type = 'text';
+          else if (['.jpg', '.jpeg', '.png'].includes(ext)) type = 'image';
+
+          let code = '';
+          if (ext === '.s') code = await file.text();
+
+          const item = {
+            id: 'local-' + Math.random().toString(36).slice(2, 10),
+            subject: subj,
+            macro,
+            category: 'Caricati dal Portale',
+            name: file.name,
+            sizeKB: Math.round(file.size / 1024),
+            sizeFormatted: file.size > 1048576 ? (file.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(file.size / 1024)) + ' KB',
+            ext,
+            type,
+            code,
+            blob: file
+          };
+          const tx = db.transaction('files', 'readwrite');
+          tx.objectStore('files').put(item);
+          item.path = URL.createObjectURL(file);
+          data.push(item);
+        }
+        updateSidebarCounts();
+        render();
+        uploadDialog.close();
+        confirmUploadBtn.innerHTML = `<i class="fa-solid fa-check"></i> Salva nel Portale`;
+      }
+    });
+
+    syncGithubBtn.addEventListener('click', async () => {
+      syncText.textContent = 'Sincronizzo...';
+      try {
+        const r = await fetch('/api/git-sync', { method: 'POST' });
+        const res = await r.json();
+        syncText.textContent = res.ok ? 'Sincronizzato!' : 'Errore';
+      } catch (e) {
+        syncText.textContent = 'Errore';
+      }
+      setTimeout(() => syncText.textContent = 'Sincronizza', 2500);
+    });
   </script>
 </body>
 </html>
