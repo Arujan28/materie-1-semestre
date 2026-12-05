@@ -126,6 +126,19 @@ function Resolve-SafePath($relPath) {
     return $candidate
 }
 
+function Invoke-GitAutoSync($msg) {
+    Start-Job -ScriptBlock {
+        param($repoDir, $commitMsg)
+        git -C $repoDir add . | Out-Null
+        $status = git -C $repoDir status --porcelain
+        if ($status) {
+            git -C $repoDir commit -m $commitMsg | Out-Null
+            git -C $repoDir push origin main | Out-Null
+        }
+    } -ArgumentList $Root, $msg | Out-Null
+    Write-Host "[GIT AUTO] Sincronizzazione GitHub avviata: $msg" -ForegroundColor Cyan
+}
+
 function Get-MimeType($ext) {
     switch ($ext.ToLower()) {
         ".html" { return "text/html; charset=utf-8" }
@@ -195,6 +208,7 @@ try {
                 $res.ContentType = "application/json; charset=utf-8"
                 $res.OutputStream.Write($payload, 0, $payload.Length)
                 Write-Host "[ZONE] Zone personalizzate aggiornate." -ForegroundColor Cyan
+                Invoke-GitAutoSync "chore: Aggiornamento zone personalizzate"
             }
             elseif ($req.HttpMethod -eq "POST" -and $urlPath -eq "/api/upload") {
                 $reader = New-Object System.IO.StreamReader($req.InputStream, [System.Text.Encoding]::UTF8)
@@ -219,6 +233,7 @@ try {
                 $res.ContentType = "application/json; charset=utf-8"
                 $res.OutputStream.Write($payload, 0, $payload.Length)
                 Write-Host "[UPLOAD] Salvato: $relSaved" -ForegroundColor Green
+                Invoke-GitAutoSync "feat: Aggiunto file $fileName"
             }
             elseif ($req.HttpMethod -eq "POST" -and $urlPath -eq "/api/move") {
                 $reader = New-Object System.IO.StreamReader($req.InputStream, [System.Text.Encoding]::UTF8)
@@ -247,6 +262,7 @@ try {
                 $res.ContentType = "application/json; charset=utf-8"
                 $res.OutputStream.Write($payload, 0, $payload.Length)
                 Write-Host "[MOVE] Spostato in: $relNew" -ForegroundColor Yellow
+                Invoke-GitAutoSync "chore: Spostato file $fileName"
             }
             elseif ($req.HttpMethod -eq "POST" -and $urlPath -eq "/api/delete") {
                 $reader = New-Object System.IO.StreamReader($req.InputStream, [System.Text.Encoding]::UTF8)
@@ -263,6 +279,7 @@ try {
                 $res.ContentType = "application/json; charset=utf-8"
                 $res.OutputStream.Write($payload, 0, $payload.Length)
                 Write-Host "[DELETE] Rimosso: $($body.path)" -ForegroundColor Magenta
+                Invoke-GitAutoSync "chore: Rimosso file $($body.path)"
             }
             elseif ($req.HttpMethod -eq "POST" -and $urlPath -eq "/api/git-sync") {
                 git -C $Root add . | Out-Null

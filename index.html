@@ -2057,7 +2057,7 @@
           if (r.ok) {
             isLocalServer = true;
             syncGithubBtn.classList.add('visible');
-            serverModeInfo.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#10b981"></i><span><strong>Modalità Cartella PC attiva:</strong> i file vengono salvati direttamente nella tua cartella e pronti per GitHub.</span>`;
+            serverModeInfo.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#10b981"></i><span><strong>Modalità Cartella PC + GitHub Auto-Sync attiva:</strong> i file vengono salvati sul PC e sincronizzati automaticamente su GitHub.</span>`;
             return;
           }
         } catch (e) {}
