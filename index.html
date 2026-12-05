@@ -1197,6 +1197,9 @@
         <div class="banner-stats" id="bannerStats"></div>
       </section>
 
+      <!-- Sub-zones / Sections inside active Subject -->
+      <div id="subZonesBar" class="chip-group" style="display:none;"></div>
+
       <!-- Format Chips + Results Meta -->
       <div class="filter-bar">
         <div class="chip-group" id="typeFilters">
@@ -1585,32 +1588,17 @@
       const listEl = document.getElementById('subjectsNavList');
       listEl.innerHTML = getRootZones().map(z => {
         const cnt = visibleData.filter(d => d.subject === z.id).length;
-        const isActive = state.navMode === 'subject' && state.subject === z.id && state.macro === 'all';
+        const isActive = state.navMode === 'subject' && state.subject === z.id;
         const subs = getSubZones(z.id);
         const delBtn = !z.builtin && cnt === 0 && subs.length === 0
           ? `<span class="zone-del-btn" onclick="event.stopPropagation(); deleteCustomZone('${z.id.replace(/'/g, "\\'")}', 'root')" title="Elimina zona vuota"><i class="fa-solid fa-xmark"></i></span>`
           : '';
-
-        const subHtml = subs.map(sz => {
-          const subCnt = visibleData.filter(d => d.subject === z.id && d.macro === sz.id).length;
-          const isSubActive = state.navMode === 'subject' && state.subject === z.id && state.macro === sz.id;
-          const subDel = subCnt === 0
-            ? `<span class="zone-del-btn" onclick="event.stopPropagation(); deleteCustomZone('${sz.id.replace(/'/g, "\\'")}', '${z.id.replace(/'/g, "\\'")}')" title="Elimina sotto-zona vuota"><i class="fa-solid fa-xmark"></i></span>`
-            : '';
-          return `
-            <button class="nav-item ${isSubActive ? 'active' : ''}" data-subzone="${escapeHtml(sz.id)}" data-parent="${escapeHtml(z.id)}" style="padding-left:28px; font-size:12.5px;">
-              <span class="nav-item-left"><i class="fa-solid ${sz.icon}" style="color:${sz.color}; font-size:11.5px;"></i><span>${escapeHtml(sz.label)}</span></span>
-              <span style="display:flex; align-items:center; gap:4px;">${subDel}<span class="nav-count">${subCnt}</span></span>
-            </button>
-          `;
-        }).join('');
 
         return `
           <button class="nav-item ${isActive ? 'active' : ''}" data-subject="${escapeHtml(z.id)}">
             <span class="nav-item-left"><i class="fa-solid ${z.icon}" style="color:${z.color}"></i><span>${escapeHtml(z.label)}</span></span>
             <span style="display:flex; align-items:center; gap:4px;">${delBtn}<span class="nav-count">${cnt}</span></span>
           </button>
-          ${subHtml}
         `;
       }).join('');
 
@@ -1620,16 +1608,6 @@
           state.navMode = 'subject';
           state.subject = btn.dataset.subject;
           state.macro = 'all';
-          render();
-        });
-      });
-
-      listEl.querySelectorAll('[data-subzone]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          setActiveSidebar(btn);
-          state.navMode = 'subject';
-          state.subject = btn.dataset.parent;
-          state.macro = btn.dataset.subzone;
           render();
         });
       });
@@ -1749,7 +1727,40 @@
         <div class="stat-chip"><i class="fa-solid fa-laptop-code" style="color:#10b981"></i> ${esercizi} Esercizi</div>
         ${subZoneAction}
       `;
+
+      // Render sub-zone chips ONLY inside the selected subject
+      const subZonesBar = document.getElementById('subZonesBar');
+      if (state.subject !== 'all') {
+        const subs = getSubZones(state.subject);
+        if (subs.length > 0) {
+          const visibleInSubj = data.filter(d => !hiddenPaths.includes(d.path) && d.subject === state.subject);
+          subZonesBar.style.display = 'flex';
+          subZonesBar.innerHTML = `
+            <span style="font-size:12px; font-weight:700; color:var(--text-muted); margin-right:4px;">Sezioni in ${escapeHtml(getSubjectMeta(state.subject).label)}:</span>
+            <button class="chip ${state.macro === 'all' ? 'active' : ''}" onclick="setSubjectMacro('all')">Tutte</button>
+            <button class="chip ${state.macro === 'lucidi' ? 'active' : ''}" onclick="setSubjectMacro('lucidi')">📖 Lucidi</button>
+            <button class="chip ${state.macro === 'appunti' ? 'active' : ''}" onclick="setSubjectMacro('appunti')">✍️ Appunti</button>
+            <button class="chip ${state.macro === 'esercizi' ? 'active' : ''}" onclick="setSubjectMacro('esercizi')">📝 Esercizi</button>
+            ${subs.map(sz => {
+              const szCnt = visibleInSubj.filter(d => d.macro === sz.id).length;
+              const delBtn = szCnt === 0
+                ? `<i class="fa-solid fa-xmark" style="margin-left:4px; opacity:0.7;" title="Elimina sotto-zona vuota" onclick="event.stopPropagation(); deleteCustomZone('${sz.id.replace(/'/g, "\\'")}', '${state.subject.replace(/'/g, "\\'")}')"></i>`
+                : '';
+              return `<button class="chip ${state.macro === sz.id ? 'active' : ''}" onclick="setSubjectMacro('${sz.id.replace(/'/g, "\\'")}')"><i class="fa-solid ${sz.icon}" style="color:${sz.color}"></i> ${escapeHtml(sz.label)} (${szCnt})${delBtn}</button>`;
+            }).join('')}
+          `;
+        } else {
+          subZonesBar.style.display = 'none';
+        }
+      } else {
+        subZonesBar.style.display = 'none';
+      }
     }
+
+    window.setSubjectMacro = function(macroId) {
+      state.macro = macroId;
+      render();
+    };
 
     function render() {
       const q = state.search.toLowerCase().trim();
