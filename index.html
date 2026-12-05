@@ -1014,6 +1014,62 @@
       gap: 10px;
       background: var(--bg-muted);
     }
+
+    .nav-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px 8px;
+    }
+    .nav-group-header .nav-group-title { padding: 0; }
+    .btn-mini-add {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      transition: filter 0.15s;
+    }
+    .btn-mini-add:hover { filter: brightness(0.92); }
+
+    .btn-danger-soft {
+      background: light-dark(#fee2e2, rgba(239, 68, 68, 0.16));
+      color: #ef4444;
+    }
+    .btn-danger-soft:hover { background: #ef4444; color: #fff; }
+
+    .btn-danger-solid {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #ef4444;
+      color: #fff;
+    }
+    .btn-danger-solid:hover { background: #dc2626; }
+
+    .form-input {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .form-input:focus { outline: none; border-color: var(--accent); }
+
+    .zone-del-btn {
+      opacity: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 2px 5px;
+      border-radius: 5px;
+      transition: opacity 0.15s, color 0.15s;
+    }
+    .nav-item:hover .zone-del-btn { opacity: 1; }
+    .zone-del-btn:hover { color: #ef4444; }
   </style>
 </head>
 <body>
@@ -1046,25 +1102,11 @@
       </div>
 
       <div>
-        <div class="nav-group-title">Materie</div>
-        <div class="nav-list">
-          <button class="nav-item" data-subject="Algebra Lineare">
-            <span class="nav-item-left"><i class="fa-solid fa-square-root-variable" style="color:#a855f7"></i><span>Algebra Lineare</span></span>
-            <span class="nav-count" id="countAlg">0</span>
-          </button>
-          <button class="nav-item" data-subject="architettura degli elaboratori">
-            <span class="nav-item-left"><i class="fa-solid fa-microchip" style="color:#0ea5e9"></i><span>Architettura</span></span>
-            <span class="nav-count" id="countArch">0</span>
-          </button>
-          <button class="nav-item" data-subject="Programmazione 1">
-            <span class="nav-item-left"><i class="fa-solid fa-code" style="color:#10b981"></i><span>Programmazione 1</span></span>
-            <span class="nav-count" id="countProg">0</span>
-          </button>
-          <button class="nav-item" data-subject="Strutture Discrete">
-            <span class="nav-item-left"><i class="fa-solid fa-infinity" style="color:#f59e0b"></i><span>Strutture Discrete</span></span>
-            <span class="nav-count" id="countDisc">0</span>
-          </button>
+        <div class="nav-group-header">
+          <div class="nav-group-title">Materie & Zone</div>
+          <button id="openZoneDialogBtn" class="btn-mini-add" title="Crea una nuova zona"><i class="fa-solid fa-plus"></i> Nuova</button>
         </div>
+        <div class="nav-list" id="subjectsNavList"></div>
       </div>
 
       <div>
@@ -1261,6 +1303,111 @@
     </div>
   </dialog>
 
+  <!-- MOVE FILE DIALOG -->
+  <dialog id="moveDialog" class="upload-dialog" closedby="any" aria-labelledby="moveDialogTitle">
+    <div class="upload-header">
+      <h2 id="moveDialogTitle"><i class="fa-solid fa-folder-tree" style="color:var(--accent)"></i> Sposta File</h2>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
+      </form>
+    </div>
+    <div class="upload-body">
+      <div class="mode-pill">
+        <i class="fa-solid fa-file" style="color:var(--accent)"></i>
+        <span id="moveFileName" style="font-weight:700; word-break:break-all;">file</span>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="moveSubject">Nuova Materia / Zona</label>
+          <select id="moveSubject" class="form-select"></select>
+        </div>
+        <div class="form-field">
+          <label for="moveMacro">Nuova Categoria</label>
+          <select id="moveMacro" class="form-select">
+            <option value="lucidi">📖 Lucidi & Dispense</option>
+            <option value="appunti">✍️ Appunti & Lezioni</option>
+            <option value="esercizi">📝 Esercizi & Codice</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="upload-footer">
+      <form method="dialog">
+        <button type="submit" class="btn-ghost" style="padding:8px 14px;">Annulla</button>
+      </form>
+      <button id="confirmMoveBtn" class="btn-add-file"><i class="fa-solid fa-arrow-right"></i> Sposta qui</button>
+    </div>
+  </dialog>
+
+  <!-- DELETE FILE CONFIRMATION DIALOG -->
+  <dialog id="deleteDialog" class="upload-dialog" closedby="any" aria-labelledby="deleteDialogTitle">
+    <div class="upload-header">
+      <h2 id="deleteDialogTitle"><i class="fa-solid fa-trash-can" style="color:#ef4444"></i> Elimina File</h2>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
+      </form>
+    </div>
+    <div class="upload-body">
+      <p style="font-size:13.5px; color:var(--text-secondary);">
+        Sei sicuro di voler rimuovere <strong id="deleteFileName" style="color:var(--text-primary); word-break:break-all;"></strong>?
+      </p>
+      <div id="deleteModeNote" class="mode-pill"></div>
+    </div>
+    <div class="upload-footer">
+      <form method="dialog" style="display:flex; gap:10px;">
+        <button type="submit" value="cancel" class="btn-ghost" style="padding:8px 14px;" autofocus>Annulla</button>
+        <button type="submit" value="delete" class="btn-danger-solid">Elimina definitivamente</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- CREATE NEW ZONE DIALOG -->
+  <dialog id="zoneDialog" class="upload-dialog" closedby="any" aria-labelledby="zoneDialogTitle">
+    <div class="upload-header">
+      <h2 id="zoneDialogTitle"><i class="fa-solid fa-folder-plus" style="color:var(--accent)"></i> Crea Nuova Zona</h2>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
+      </form>
+    </div>
+    <div class="upload-body">
+      <div class="form-field">
+        <label for="zoneNameInput">Nome della Zona / Materia</label>
+        <input id="zoneNameInput" type="text" class="form-input" placeholder="es. Analisi 1, Esami Passati, Progetti..." autofocus>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="zoneIconSelect">Icona</label>
+          <select id="zoneIconSelect" class="form-select">
+            <option value="fa-folder-open">📁 Cartella</option>
+            <option value="fa-book">📚 Studio / Libro</option>
+            <option value="fa-laptop-code">💻 Codice / Lab</option>
+            <option value="fa-flask">🧪 Laboratorio</option>
+            <option value="fa-calculator">🧮 Matematica</option>
+            <option value="fa-file-signature">📝 Esami</option>
+            <option value="fa-lightbulb">💡 Idee / Extra</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="zoneColorSelect">Colore</label>
+          <select id="zoneColorSelect" class="form-select">
+            <option value="#6366f1">Indaco</option>
+            <option value="#ec4899">Rosa</option>
+            <option value="#14b8a6">Teal</option>
+            <option value="#f97316">Arancione</option>
+            <option value="#8b5cf6">Viola</option>
+            <option value="#06b6d4">Ciano</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="upload-footer">
+      <form method="dialog">
+        <button type="submit" class="btn-ghost" style="padding:8px 14px;">Annulla</button>
+      </form>
+      <button id="confirmZoneBtn" class="btn-add-file"><i class="fa-solid fa-plus"></i> Crea Zona</button>
+    </div>
+  </dialog>
+
   <script src="data.js"></script>
   <script>
     const data = window.APPUNTI_DATA || [];
@@ -1358,32 +1505,80 @@
     mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
     drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
 
-    // Counts in Sidebar
+    // Default + Custom Zones
+    const DEFAULT_ZONES = [
+      { id: 'Algebra Lineare', label: 'Algebra Lineare', cls: 'c-algebra', icon: 'fa-square-root-variable', color: '#a855f7', desc: 'Dispense teoriche, lezioni ed esercizi svolti di Algebra Lineare.', builtin: true },
+      { id: 'architettura degli elaboratori', label: 'Architettura', cls: 'c-arch', icon: 'fa-microchip', color: '#0ea5e9', desc: 'Handout teorici, programmi ARM Assembly (.s) e circuiti digitali Logisim (.circ).', builtin: true },
+      { id: 'Programmazione 1', label: 'Programmazione 1', cls: 'c-prog', icon: 'fa-code', color: '#10b981', desc: 'Tracce dei laboratori, progetti d\'esame e file di test.', builtin: true },
+      { id: 'Strutture Discrete', label: 'Strutture Discrete', cls: 'c-discrete', icon: 'fa-infinity', color: '#f59e0b', desc: 'Dispense, spiegazioni semplificate e riassunti di lezione.', builtin: true }
+    ];
+
+    let customZones = JSON.parse(localStorage.getItem('unict-custom-zones') || '[]');
+    let hiddenPaths = JSON.parse(localStorage.getItem('unict-hidden-paths') || '[]');
+    let localOverrides = JSON.parse(localStorage.getItem('unict-local-overrides') || '{}');
+
+    function getAllZones() {
+      return [...DEFAULT_ZONES, ...customZones];
+    }
+
+    function applyLocalOverrides() {
+      data.forEach(item => {
+        if (localOverrides[item.path]) {
+          item.subject = localOverrides[item.path].subject;
+          item.macro = localOverrides[item.path].macro;
+        }
+      });
+    }
+    applyLocalOverrides();
+
+    function renderZoneOptions() {
+      const zones = getAllZones();
+      const opts = zones.map(z => `<option value="${escapeHtml(z.id)}">${escapeHtml(z.label)}</option>`).join('');
+      document.getElementById('uploadSubject').innerHTML = opts;
+      document.getElementById('moveSubject').innerHTML = opts;
+    }
+
+    // Counts & Sidebar Zones
     function updateSidebarCounts() {
-      document.getElementById('countAll').textContent = data.length;
-      document.getElementById('countStarred').textContent = state.starred.length;
-      document.getElementById('countAlg').textContent = data.filter(d => d.subject === 'Algebra Lineare').length;
-      document.getElementById('countArch').textContent = data.filter(d => d.subject === 'architettura degli elaboratori').length;
-      document.getElementById('countProg').textContent = data.filter(d => d.subject === 'Programmazione 1').length;
-      document.getElementById('countDisc').textContent = data.filter(d => d.subject === 'Strutture Discrete').length;
-      document.getElementById('countLucidi').textContent = data.filter(d => d.macro === 'lucidi').length;
-      document.getElementById('countAppunti').textContent = data.filter(d => d.macro === 'appunti').length;
-      document.getElementById('countEsercizi').textContent = data.filter(d => d.macro === 'esercizi').length;
+      const visibleData = data.filter(d => !hiddenPaths.includes(d.path));
+      document.getElementById('countAll').textContent = visibleData.length;
+      document.getElementById('countStarred').textContent = state.starred.filter(p => !hiddenPaths.includes(p)).length;
+      document.getElementById('countLucidi').textContent = visibleData.filter(d => d.macro === 'lucidi').length;
+      document.getElementById('countAppunti').textContent = visibleData.filter(d => d.macro === 'appunti').length;
+      document.getElementById('countEsercizi').textContent = visibleData.filter(d => d.macro === 'esercizi').length;
+
+      const listEl = document.getElementById('subjectsNavList');
+      listEl.innerHTML = getAllZones().map(z => {
+        const cnt = visibleData.filter(d => d.subject === z.id).length;
+        const isActive = state.navMode === 'subject' && state.subject === z.id;
+        const delBtn = !z.builtin && cnt === 0
+          ? `<span class="zone-del-btn" onclick="event.stopPropagation(); deleteCustomZone('${z.id.replace(/'/g, "\\'")}')" title="Elimina zona vuota"><i class="fa-solid fa-xmark"></i></span>`
+          : '';
+        return `
+          <button class="nav-item ${isActive ? 'active' : ''}" data-subject="${escapeHtml(z.id)}">
+            <span class="nav-item-left"><i class="fa-solid ${z.icon}" style="color:${z.color}"></i><span>${escapeHtml(z.label)}</span></span>
+            <span style="display:flex; align-items:center; gap:4px;">${delBtn}<span class="nav-count">${cnt}</span></span>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-subject]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setActiveSidebar(btn);
+          state.navMode = 'subject';
+          state.subject = btn.dataset.subject;
+          state.macro = 'all';
+          render();
+        });
+      });
+
+      renderZoneOptions();
     }
 
     function getSubjectMeta(subj) {
-      switch(subj) {
-        case 'Algebra Lineare':
-          return { label: 'Algebra Lineare', cls: 'c-algebra', icon: 'fa-square-root-variable', desc: 'Dispense teoriche, lezioni ed esercizi svolti di Algebra Lineare.' };
-        case 'architettura degli elaboratori':
-          return { label: 'Architettura', cls: 'c-arch', icon: 'fa-microchip', desc: 'Handout teorici, programmi ARM Assembly (.s) e circuiti digitali Logisim (.circ).' };
-        case 'Programmazione 1':
-          return { label: 'Programmazione 1', cls: 'c-prog', icon: 'fa-code', desc: 'Tracce dei laboratori, progetti d\'esame e file di test.' };
-        case 'Strutture Discrete':
-          return { label: 'Strutture Discrete', cls: 'c-discrete', icon: 'fa-infinity', desc: 'Dispense, spiegazioni semplificate e riassunti di lezione.' };
-        default:
-          return { label: subj, cls: '', icon: 'fa-folder', desc: '' };
-      }
+      const found = getAllZones().find(z => z.id === subj);
+      if (found) return found;
+      return { label: subj, cls: '', icon: 'fa-folder', color: 'var(--accent)', desc: 'Materiali e file salvati in questa zona.' };
     }
 
     function getTypeMeta(type) {
@@ -1493,6 +1688,7 @@
       const q = state.search.toLowerCase().trim();
 
       let filtered = data.filter(item => {
+        if (hiddenPaths.includes(item.path)) return false;
         if (state.navMode === 'starred' && !state.starred.includes(item.path)) return false;
         if (state.subject !== 'all' && item.subject !== state.subject) return false;
         if (state.macro !== 'all' && item.macro !== state.macro) return false;
@@ -1586,10 +1782,18 @@
         <article class="file-card">
           <div>
             <div class="card-top">
-              <span class="subj-tag ${subj.cls}"><i class="fa-solid ${subj.icon}"></i> ${subj.label}</span>
-              <button onclick="toggleStar('${item.path.replace(/'/g, "\\'")}', this)" class="star-btn ${isStarred ? 'starred' : ''}" title="Aggiungi ai preferiti">
-                <i class="${isStarred ? 'fa-solid' : 'fa-regular'} fa-star"></i>
-              </button>
+              <span class="subj-tag ${subj.cls}" style="${!subj.cls ? `background:color-mix(in srgb, ${subj.color} 15%, transparent); color:${subj.color}` : ''}"><i class="fa-solid ${subj.icon}"></i> ${escapeHtml(subj.label)}</span>
+              <div style="display:flex; align-items:center; gap:2px;">
+                <button onclick="openMoveDialog('${item.id}')" class="star-btn" title="Sposta in un'altra materia o categoria">
+                  <i class="fa-solid fa-folder-tree" style="font-size:12px"></i>
+                </button>
+                <button onclick="openDeleteDialog('${item.id}')" class="star-btn" title="Elimina file">
+                  <i class="fa-solid fa-trash-can" style="font-size:12px"></i>
+                </button>
+                <button onclick="toggleStar('${item.path.replace(/'/g, "\\'")}', this)" class="star-btn ${isStarred ? 'starred' : ''}" title="Aggiungi ai preferiti">
+                  <i class="${isStarred ? 'fa-solid' : 'fa-regular'} fa-star"></i>
+                </button>
+              </div>
             </div>
             <div class="card-body" style="margin-top:12px">
               <div class="file-type-icon ${tMeta.cls}"><i class="fa-solid ${tMeta.icon}"></i></div>
@@ -1630,6 +1834,8 @@
           <div class="list-actions">
             ${previewBtn}
             <a href="${encodedPath}" download class="btn-ghost" title="Scarica"><i class="fa-solid fa-download"></i></a>
+            <button onclick="openMoveDialog('${item.id}')" class="star-btn" title="Sposta"><i class="fa-solid fa-folder-tree" style="font-size:12px"></i></button>
+            <button onclick="openDeleteDialog('${item.id}')" class="star-btn" title="Elimina"><i class="fa-solid fa-trash-can" style="font-size:12px"></i></button>
             <button onclick="toggleStar('${item.path.replace(/'/g, "\\'")}', this)" class="star-btn ${isStarred ? 'starred' : ''}" title="Preferiti">
               <i class="${isStarred ? 'fa-solid' : 'fa-regular'} fa-star"></i>
             </button>
@@ -1921,6 +2127,212 @@
       }
       setTimeout(() => syncText.textContent = 'Sincronizza', 2500);
     });
+
+    // Helper to reload data.js from local server
+    function reloadServerData(cb) {
+      const oldScript = document.querySelector('script[src^="data.js"]');
+      if (oldScript) oldScript.remove();
+      const s = document.createElement('script');
+      s.src = 'data.js?t=' + Date.now();
+      s.onload = () => {
+        data.length = 0;
+        data.push(...(window.APPUNTI_DATA || []));
+        applyLocalOverrides();
+        updateSidebarCounts();
+        render();
+        if (cb) cb();
+      };
+      document.body.appendChild(s);
+    }
+
+    // Light-dismiss Safari fallback helper
+    function attachLightDismissFallback(dlg) {
+      if ('closedBy' in HTMLDialogElement.prototype) return;
+      let pressedOut = false;
+      const isOut = (e) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      dlg.addEventListener('pointerdown', (e) => { pressedOut = isOut(e); });
+      dlg.addEventListener('pointerup', (e) => { if (pressedOut && isOut(e)) dlg.close(); });
+    }
+
+    // =========================================================
+    // MOVE, DELETE & CUSTOM ZONES
+    // =========================================================
+    const moveDialog = document.getElementById('moveDialog');
+    const moveFileName = document.getElementById('moveFileName');
+    const moveSubject = document.getElementById('moveSubject');
+    const moveMacro = document.getElementById('moveMacro');
+    const confirmMoveBtn = document.getElementById('confirmMoveBtn');
+    let activeMoveId = null;
+
+    const deleteDialog = document.getElementById('deleteDialog');
+    const deleteFileName = document.getElementById('deleteFileName');
+    const deleteModeNote = document.getElementById('deleteModeNote');
+    let activeDeleteId = null;
+
+    const zoneDialog = document.getElementById('zoneDialog');
+    const openZoneDialogBtn = document.getElementById('openZoneDialogBtn');
+    const zoneNameInput = document.getElementById('zoneNameInput');
+    const zoneIconSelect = document.getElementById('zoneIconSelect');
+    const zoneColorSelect = document.getElementById('zoneColorSelect');
+    const confirmZoneBtn = document.getElementById('confirmZoneBtn');
+
+    attachLightDismissFallback(moveDialog);
+    attachLightDismissFallback(deleteDialog);
+    attachLightDismissFallback(zoneDialog);
+
+    // Load zones from local server if running
+    (async function syncZonesFromServer() {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        try {
+          const r = await fetch('/api/zones');
+          if (r.ok) {
+            const srvZones = await r.json();
+            if (Array.isArray(srvZones) && srvZones.length > 0) {
+              customZones = srvZones;
+              localStorage.setItem('unict-custom-zones', JSON.stringify(customZones));
+              updateSidebarCounts();
+              render();
+            }
+          }
+        } catch (e) {}
+      }
+    })();
+
+    window.openMoveDialog = function(id) {
+      const item = data.find(d => d.id === id);
+      if (!item) return;
+      activeMoveId = id;
+      moveFileName.textContent = item.name;
+      renderZoneOptions();
+      moveSubject.value = item.subject;
+      moveMacro.value = item.macro;
+      moveDialog.showModal();
+    };
+
+    confirmMoveBtn.addEventListener('click', async () => {
+      const item = data.find(d => d.id === activeMoveId);
+      if (!item) return;
+      const newSubj = moveSubject.value;
+      const newMacro = moveMacro.value;
+
+      if (isLocalServer && !item.id.startsWith('local-')) {
+        confirmMoveBtn.disabled = true;
+        await fetch('/api/move', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path: item.path, subject: newSubj, macro: newMacro })
+        });
+        confirmMoveBtn.disabled = false;
+        reloadServerData(() => moveDialog.close());
+      } else {
+        item.subject = newSubj;
+        item.macro = newMacro;
+        if (item.id.startsWith('local-')) {
+          const db = await openDb();
+          const tx = db.transaction('files', 'readwrite');
+          tx.objectStore('files').put(item);
+        } else {
+          localOverrides[item.path] = { subject: newSubj, macro: newMacro };
+          localStorage.setItem('unict-local-overrides', JSON.stringify(localOverrides));
+        }
+        updateSidebarCounts();
+        render();
+        moveDialog.close();
+      }
+    });
+
+    window.openDeleteDialog = function(id) {
+      const item = data.find(d => d.id === id);
+      if (!item) return;
+      activeDeleteId = id;
+      deleteFileName.textContent = item.name;
+      deleteModeNote.innerHTML = (isLocalServer && !item.id.startsWith('local-'))
+        ? `<i class="fa-solid fa-triangle-exclamation" style="color:#ef4444"></i><span>Il file verrà eliminato dalla cartella del tuo PC.</span>`
+        : `<i class="fa-solid fa-circle-info" style="color:#f59e0b"></i><span>Il file verrà rimosso dalla vista del portale.</span>`;
+      deleteDialog.showModal();
+    };
+
+    deleteDialog.addEventListener('close', async () => {
+      const choice = deleteDialog.returnValue;
+      deleteDialog.returnValue = '';
+      if (choice !== 'delete' || !activeDeleteId) return;
+
+      const item = data.find(d => d.id === activeDeleteId);
+      if (!item) return;
+
+      if (isLocalServer && !item.id.startsWith('local-')) {
+        await fetch('/api/delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path: item.path })
+        });
+        reloadServerData();
+      } else if (item.id.startsWith('local-')) {
+        const db = await openDb();
+        const tx = db.transaction('files', 'readwrite');
+        tx.objectStore('files').delete(item.id);
+        const idx = data.findIndex(d => d.id === item.id);
+        if (idx !== -1) data.splice(idx, 1);
+        updateSidebarCounts();
+        render();
+      } else {
+        if (!hiddenPaths.includes(item.path)) hiddenPaths.push(item.path);
+        localStorage.setItem('unict-hidden-paths', JSON.stringify(hiddenPaths));
+        updateSidebarCounts();
+        render();
+      }
+    });
+
+    openZoneDialogBtn.addEventListener('click', () => {
+      zoneNameInput.value = '';
+      zoneDialog.showModal();
+    });
+
+    async function saveCustomZones() {
+      localStorage.setItem('unict-custom-zones', JSON.stringify(customZones));
+      if (isLocalServer) {
+        await fetch('/api/zones', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(customZones)
+        });
+      }
+    }
+
+    confirmZoneBtn.addEventListener('click', async () => {
+      const name = zoneNameInput.value.trim();
+      if (!name) return;
+      if (getAllZones().some(z => z.id.toLowerCase() === name.toLowerCase())) {
+        zoneDialog.close();
+        return;
+      }
+      customZones.push({
+        id: name,
+        label: name,
+        cls: '',
+        icon: zoneIconSelect.value,
+        color: zoneColorSelect.value,
+        desc: `Materiali salvati nella zona "${name}".`,
+        builtin: false
+      });
+      await saveCustomZones();
+      updateSidebarCounts();
+      zoneDialog.close();
+    });
+
+    window.deleteCustomZone = async function(zoneId) {
+      customZones = customZones.filter(z => z.id !== zoneId);
+      await saveCustomZones();
+      if (state.subject === zoneId) {
+        state.navMode = 'all';
+        state.subject = 'all';
+      }
+      updateSidebarCounts();
+      render();
+    };
   </script>
 </body>
 </html>

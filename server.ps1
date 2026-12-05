@@ -8,7 +8,7 @@ if (-not $Root) { $Root = Split-Path -Parent $MyInvocation.MyCommand.Path }
 function Update-DataJs {
     $files = Get-ChildItem -Path $Root -Recurse -File | Where-Object {
         $_.Extension -ne ".lnk" -and
-        $_.Name -notin @(".gitattributes", "data.json", "data.js", "index.html", "README.md", ".gitignore", "server.ps1", "Avvia_Portale.bat") -and
+        $_.Name -notin @(".gitattributes", "data.json", "data.js", "zones.json", "index.html", "README.md", ".gitignore", "server.ps1", "Avvia_Portale.bat") -and
         $_.FullName -notmatch "\\\.git\\"
     }
 
@@ -85,6 +85,32 @@ function Update-DataJs {
     return $items.Count
 }
 
+function Resolve-TargetDir($subject, $macro, $ext) {
+    $safeSubject = $subject -replace '[<>:"/\\|?*]', '_'
+    $targetDir = Join-Path $Root $safeSubject
+    if ($safeSubject -eq "architettura degli elaboratori") {
+        if ($ext -eq ".s") { $targetDir = Join-Path $targetDir "assembly" }
+        elseif ($ext -eq ".circ") { $targetDir = Join-Path $targetDir "Logism" }
+        elseif ($macro -eq "appunti") { $targetDir = Join-Path $targetDir "appunti vari\Appunti scritti" }
+        elseif ($macro -eq "esercizi") { $targetDir = Join-Path $targetDir "Esercizi" }
+        else { $targetDir = Join-Path $targetDir "appunti vari" }
+    } else {
+        if ($macro -eq "lucidi") { $targetDir = Join-Path $targetDir "Lucidi" }
+        elseif ($macro -eq "appunti") { $targetDir = Join-Path $targetDir "Appunti" }
+        else { $targetDir = Join-Path $targetDir "Esercizi" }
+    }
+    return $targetDir
+}
+
+function Resolve-SafePath($relPath) {
+    $fullRoot = [System.IO.Path]::GetFullPath($Root).TrimEnd('\') + '\'
+    $candidate = [System.IO.Path]::GetFullPath((Join-Path $Root ($relPath.TrimStart('/').Replace('/', '\'))))
+    if (-not $candidate.StartsWith($fullRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "Percorso non valido"
+    }
+    return $candidate
+}
+
 function Get-MimeType($ext) {
     switch ($ext.ToLower()) {
         ".html" { return "text/html; charset=utf-8" }
@@ -127,27 +153,35 @@ try {
                 $res.ContentType = "application/json; charset=utf-8"
                 $res.OutputStream.Write($payload, 0, $payload.Length)
             }
+            elseif ($req.HttpMethod -eq "GET" -and $urlPath -eq "/api/zones") {
+                $zonesFile = Join-Path $Root "zones.json"
+                $content = if (Test-Path $zonesFile) { [System.IO.File]::ReadAllText($zonesFile, [System.Text.Encoding]::UTF8) } else { "[]" }
+                $payload = [System.Text.Encoding]::UTF8.GetBytes($content)
+                $res.ContentType = "application/json; charset=utf-8"
+                $res.OutputStream.Write($payload, 0, $payload.Length)
+            }
+            elseif ($req.HttpMethod -eq "POST" -and $urlPath -eq "/api/zones") {
+                $reader = New-Object System.IO.StreamReader($req.InputStream, [System.Text.Encoding]::UTF8)
+                $rawJson = $reader.ReadToEnd()
+                $zones = $rawJson | ConvertFrom-Json
+                $zonesFile = Join-Path $Root "zones.json"
+                [System.IO.File]::WriteAllText($zonesFile, $rawJson, [System.Text.Encoding]::UTF8)
+                foreach ($z in $zones) {
+                    $zDir = Join-Path $Root ($z.id -replace '[<>:"/\\|?*]', '_')
+                    if (-not (Test-Path $zDir)) { New-Item -ItemType Directory -Path $zDir -Force | Out-Null }
+                }
+                $payload = [System.Text.Encoding]::UTF8.GetBytes('{"ok":true}')
+                $res.ContentType = "application/json; charset=utf-8"
+                $res.OutputStream.Write($payload, 0, $payload.Length)
+                Write-Host "[ZONE] Zone personalizzate aggiornate." -ForegroundColor Cyan
+            }
             elseif ($req.HttpMethod -eq "POST" -and $urlPath -eq "/api/upload") {
                 $reader = New-Object System.IO.StreamReader($req.InputStream, [System.Text.Encoding]::UTF8)
                 $body = $reader.ReadToEnd() | ConvertFrom-Json
 
-                $subject = $body.subject
-                $macro = $body.macro
                 $fileName = [System.IO.Path]::GetFileName($body.fileName)
                 $ext = [System.IO.Path]::GetExtension($fileName).ToLower()
-
-                $targetDir = Join-Path $Root $subject
-                if ($subject -eq "architettura degli elaboratori") {
-                    if ($ext -eq ".s") { $targetDir = Join-Path $targetDir "assembly" }
-                    elseif ($ext -eq ".circ") { $targetDir = Join-Path $targetDir "Logism" }
-                    elseif ($macro -eq "appunti") { $targetDir = Join-Path $targetDir "appunti vari\Appunti scritti" }
-                    elseif ($macro -eq "esercizi") { $targetDir = Join-Path $targetDir "Esercizi" }
-                    else { $targetDir = Join-Path $targetDir "appunti vari" }
-                } else {
-                    if ($macro -eq "lucidi") { $targetDir = Join-Path $targetDir "Lucidi" }
-                    elseif ($macro -eq "appunti") { $targetDir = Join-Path $targetDir "Appunti" }
-                    else { $targetDir = Join-Path $targetDir "Esercizi" }
-                }
+                $targetDir = Resolve-TargetDir $body.subject $body.macro $ext
 
                 if (-not (Test-Path $targetDir)) {
                     New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
@@ -165,6 +199,50 @@ try {
                 $res.OutputStream.Write($payload, 0, $payload.Length)
                 Write-Host "[UPLOAD] Salvato: $relSaved" -ForegroundColor Green
             }
+            elseif ($req.HttpMethod -eq "POST" -and $urlPath -eq "/api/move") {
+                $reader = New-Object System.IO.StreamReader($req.InputStream, [System.Text.Encoding]::UTF8)
+                $body = $reader.ReadToEnd() | ConvertFrom-Json
+
+                $srcFile = Resolve-SafePath $body.path
+                if (-not (Test-Path $srcFile -PathType Leaf)) { throw "File sorgente non trovato" }
+
+                $fileName = [System.IO.Path]::GetFileName($srcFile)
+                $ext = [System.IO.Path]::GetExtension($fileName).ToLower()
+                $targetDir = Resolve-TargetDir $body.subject $body.macro $ext
+
+                if (-not (Test-Path $targetDir)) {
+                    New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
+                }
+
+                $destFile = Join-Path $targetDir $fileName
+                if ($srcFile -ne $destFile) {
+                    Move-Item -Path $srcFile -Destination $destFile -Force
+                }
+
+                $count = Update-DataJs
+                $relNew = $destFile.Substring($Root.Length).TrimStart("\").Replace("\", "/")
+                $respJson = @{ ok = $true; path = $relNew; total = $count } | ConvertTo-Json -Compress
+                $payload = [System.Text.Encoding]::UTF8.GetBytes($respJson)
+                $res.ContentType = "application/json; charset=utf-8"
+                $res.OutputStream.Write($payload, 0, $payload.Length)
+                Write-Host "[MOVE] Spostato in: $relNew" -ForegroundColor Yellow
+            }
+            elseif ($req.HttpMethod -eq "POST" -and $urlPath -eq "/api/delete") {
+                $reader = New-Object System.IO.StreamReader($req.InputStream, [System.Text.Encoding]::UTF8)
+                $body = $reader.ReadToEnd() | ConvertFrom-Json
+
+                $targetFile = Resolve-SafePath $body.path
+                if (Test-Path $targetFile -PathType Leaf) {
+                    Remove-Item -Path $targetFile -Force
+                }
+
+                $count = Update-DataJs
+                $respJson = @{ ok = $true; total = $count } | ConvertTo-Json -Compress
+                $payload = [System.Text.Encoding]::UTF8.GetBytes($respJson)
+                $res.ContentType = "application/json; charset=utf-8"
+                $res.OutputStream.Write($payload, 0, $payload.Length)
+                Write-Host "[DELETE] Rimosso: $($body.path)" -ForegroundColor Magenta
+            }
             elseif ($req.HttpMethod -eq "POST" -and $urlPath -eq "/api/git-sync") {
                 git -C $Root add . | Out-Null
                 $commitOut = git -C $Root commit -m "chore: Aggiornamento appunti dal portale web" 2>&1
@@ -177,7 +255,7 @@ try {
             }
             else {
                 if ($urlPath -eq "/") { $urlPath = "/index.html" }
-                $localPath = Join-Path $Root ($urlPath.TrimStart("/").Replace("/", "\"))
+                $localPath = Resolve-SafePath $urlPath
                 if (Test-Path $localPath -PathType Leaf) {
                     $fileBytes = [System.IO.File]::ReadAllBytes($localPath)
                     $res.ContentType = Get-MimeType ([System.IO.Path]::GetExtension($localPath))
