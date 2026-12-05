@@ -1,1256 +1,1554 @@
 ﻿<!DOCTYPE html>
-<html lang="it" class="dark">
+<html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Appunti &amp; Esercitazioni — 1° Semestre | Informatica UniCT</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (e) {}
+  </script>
+  <title>UniCT DMI — Portale Appunti 1° Semestre</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-armasm.min.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#1e1b4b'
-            }
-          }
-        }
-      }
-    }
-  </script>
   <style>
     :root {
-      interpolate-size: allow-keywords;
+      color-scheme: light dark;
+      --bg-app: light-dark(#f8fafc, #090d16);
+      --bg-sidebar: light-dark(#ffffff, #0f1623);
+      --bg-surface: light-dark(#ffffff, #131c2e);
+      --bg-surface-hover: light-dark(#f1f5f9, #1a253b);
+      --bg-muted: light-dark(#f1f5f9, #172033);
+      --bg-header: light-dark(rgba(255, 255, 255, 0.85), rgba(9, 13, 22, 0.85));
+      --border: light-dark(#e2e8f0, #1e293b);
+      --border-strong: light-dark(#cbd5e1, #334155);
+      --text-primary: light-dark(#0f172a, #f1f5f9);
+      --text-secondary: light-dark(#475569, #94a3b8);
+      --text-muted: light-dark(#64748b, #64748b);
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: light-dark(#eef2ff, rgba(99, 102, 241, 0.14));
+      --accent-text: light-dark(#4338ca, #a5b4fc);
+      --shadow-sm: light-dark(0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(0, 0, 0, 0.3));
+      --shadow-md: light-dark(0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 8px 24px -4px rgba(0, 0, 0, 0.45));
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --sidebar-w: 272px;
     }
 
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    /* Theme toggle icon visibility without relying on .dark class */
+    .theme-icon-light { display: none; }
+    .theme-icon-dark { display: inline-block; }
+    @media (prefers-color-scheme: dark) {
+      .theme-icon-light { display: inline-block; }
+      .theme-icon-dark { display: none; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light { display: inline-block; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-light { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-dark { display: inline-block; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .bg-grid-pattern {
-      background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-    .dark .bg-grid-pattern {
-      background-image: radial-gradient(rgba(129, 140, 248, 0.12) 1px, transparent 1px);
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 30;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .glass {
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-    .dark .glass {
-      background: rgba(10, 15, 30, 0.82);
+    .sidebar-brand {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
-    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
-    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
-    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.65); }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      flex-shrink: 0;
+    }
 
-    /* Accordion styling & progressive intrinsic animation */
-    details.subject-group > summary {
-      list-style: none;
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sidebar-nav {
+      padding: 16px 12px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 0 10px 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-item-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+
+    .nav-item.active .nav-count {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .gh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 12px;
+      transition: border-color 0.15s;
+    }
+
+    .gh-pill:hover { border-color: var(--border-strong); }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Command Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 580px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 76px 9px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .view-switcher {
+      display: flex;
+      background: var(--bg-muted);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .view-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .view-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sort-select {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
     }
-    details.subject-group > summary::-webkit-details-marker {
-      display: none;
-    }
-    details.subject-group > summary .chevron-icon {
-      transition: transform 0.22s ease;
-    }
-    details.subject-group[open] > summary .chevron-icon {
-      transform: rotate(90deg);
-    }
-    details.subject-group::details-content {
-      overflow: clip;
-      contain: layout;
-    }
-    details.subject-group:not([open])::details-content {
-      block-size: 0;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      details.subject-group::details-content {
-        transition: block-size 0.28s ease, content-visibility 0.28s ease;
-        transition-behavior: allow-discrete;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      details.subject-group > summary .chevron-icon,
-      details.subject-group::details-content {
-        transition: none !important;
-      }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: all 0.15s;
     }
 
-    /* Native modal dialog styling */
-    dialog.app-dialog {
+    .icon-btn:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    /* Content Area */
+    .content {
+      padding: 28px 32px 64px;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Subject Banner */
+    .subject-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .banner-info h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-info p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .banner-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Filter Chips Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 6px 13px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--text-primary);
+      color: var(--bg-app);
+      border-color: var(--text-primary);
+    }
+
+    .results-meta {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .section-title-wrap h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .section-title-wrap p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .section-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+
+    /* Grid View */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .file-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .file-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subj-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .star-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    .star-btn:hover { background: var(--bg-muted); color: #f59e0b; }
+    .star-btn.starred { color: #f59e0b; }
+
+    .card-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .file-type-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .file-info { min-width: 0; flex: 1; }
+
+    .file-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .file-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary-soft {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      transition: filter 0.15s;
+    }
+
+    .btn-primary-soft:hover { filter: brightness(0.95); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .btn-ghost:hover { color: var(--text-primary); background: var(--border); }
+
+    /* List View */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .list-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto auto;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+
+    .list-row:last-child { border-bottom: none; }
+    .list-row:hover { background: var(--bg-surface-hover); }
+
+    .list-title {
+      min-width: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .list-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .list-size {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      width: 68px;
+      text-align: right;
+    }
+
+    .list-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Color badges */
+    .c-algebra { background: light-dark(#f3e8ff, rgba(168, 85, 247, 0.15)); color: light-dark(#7e22ce, #d8b4fe); }
+    .c-arch { background: light-dark(#e0f2fe, rgba(14, 165, 233, 0.15)); color: light-dark(#0369a1, #7dd3fc); }
+    .c-prog { background: light-dark(#dcfce7, rgba(16, 185, 129, 0.15)); color: light-dark(#15803d, #6ee7b7); }
+    .c-discrete { background: light-dark(#fef3c7, rgba(245, 158, 11, 0.15)); color: light-dark(#b45309, #fcd34d); }
+
+    .t-pdf { background: light-dark(#fee2e2, rgba(239, 68, 68, 0.15)); color: #ef4444; }
+    .t-asm { background: light-dark(#e0f2fe, rgba(14, 165, 233, 0.15)); color: #0ea5e9; }
+    .t-circ { background: light-dark(#f3e8ff, rgba(168, 85, 247, 0.15)); color: #a855f7; }
+    .t-text { background: light-dark(#dcfce7, rgba(16, 185, 129, 0.15)); color: #10b981; }
+    .t-img { background: light-dark(#fef3c7, rgba(245, 158, 11, 0.15)); color: #f59e0b; }
+
+    /* Native Modal Dialog */
+    dialog.preview-dialog {
       margin: auto;
       padding: 0;
-      border: none;
-      background: transparent;
-      max-width: min(94vw, 60rem);
-      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      background: #0b1120;
+      color: #f1f5f9;
+      width: min(960px, 94vw);
       max-height: 90vh;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
     }
-    dialog.app-dialog::backdrop {
-      background-color: rgba(2, 6, 23, 0.72);
+
+    dialog.preview-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog.preview-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.preview-dialog::backdrop {
+      background: rgba(2, 6, 23, 0.72);
       backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
     }
 
-    /* Scroll target offset for sticky navbar */
-    [data-anchor-id] {
-      scroll-margin-top: 4.5rem;
+    .dialog-header {
+      padding: 14px 20px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    /* Navigation Drawer (Indice) */
-    .Drawer {
-      --drawer-width: min(21rem, 84dvw, 100dvw - 24px);
-      --drawer-backdrop: 0;
+    .dialog-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dialog-title-wrap h2 {
+      font-size: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dialog-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .dlg-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #1e293b;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .dlg-btn:hover { background: #334155; }
+    .dlg-btn.primary { background: #6366f1; color: #fff; }
+    .dlg-btn.primary:hover { background: #4f46e5; }
+
+    .dialog-body {
+      flex: 1;
+      overflow: auto;
+      background: #070b14;
+      min-height: 300px;
+    }
+
+    .dialog-body pre {
+      margin: 0 !important;
+      padding: 20px !important;
+      background: transparent !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 12.5px !important;
+      line-height: 1.65 !important;
+    }
+
+    .dialog-iframe {
+      width: 100%;
+      height: 75vh;
+      border: none;
+      display: block;
+      background: #fff;
+    }
+
+    .dialog-img {
+      max-width: 100%;
+      max-height: 75vh;
+      margin: 20px auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state.hidden { display: none; }
+
+    .empty-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin: 0 auto 14px;
+    }
+
+    .empty-state h3 { font-size: 16px; font-weight: 700; }
+    .empty-state p { font-size: 13px; color: var(--text-secondary); margin: 6px auto 16px; max-width: 360px; }
+
+    /* Mobile Drawer Backdrop */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
       inset: 0;
-      width: auto;
-      height: auto;
-      max-width: none;
-      max-height: none;
-      margin: 0;
-      padding: 0;
-      background: transparent;
-      border: 0;
-      overflow: visible;
+      background: rgba(2, 6, 23, 0.55);
+      z-index: 25;
     }
-    .Drawer::backdrop {
-      background: #020617;
-      opacity: calc(var(--drawer-backdrop) * 0.6);
-    }
-    .Drawer-scroller {
-      position: relative;
-      display: grid;
-      grid-template-columns: var(--drawer-width) 100%;
-      overflow-x: scroll;
-      overscroll-behavior: none;
-      scrollbar-width: none;
-      scroll-snap-type: x mandatory;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .Drawer-scroller {
-        scroll-behavior: smooth;
+
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        transform: translateX(-100%);
       }
-    }
-    .Drawer-scroller::after {
-      content: '';
-      scroll-snap-align: end;
-      scroll-initial-target: nearest;
-    }
-    .Drawer-sheet {
-      display: grid;
-      grid-template-rows: auto 1fr;
-      height: 100svh;
-      overflow-y: auto;
-      scroll-snap-align: start;
-    }
-    @supports (animation-timeline: scroll()) {
-      .Drawer {
-        timeline-scope: --drawer-fade;
-        animation: fade-drawer-backdrop linear both;
-        animation-timeline: --drawer-fade;
-      }
-      .Drawer-scroller {
-        scroll-timeline: --drawer-fade x;
-      }
-      @property --drawer-backdrop {
-        syntax: '<number>';
-        inherits: true;
-        initial-value: 0;
-      }
-      @keyframes fade-drawer-backdrop {
-        0% { --drawer-backdrop: 1; }
-        100% { --drawer-backdrop: 0; }
-      }
+      .sidebar.open { transform: translateX(0); }
+      .drawer-backdrop.open { display: block; }
+      .mobile-menu-btn { display: flex; }
+      .content { padding: 20px 16px 48px; }
+      .topbar { padding: 12px 16px; }
+      .list-row { grid-template-columns: auto 1fr auto; }
+      .list-subj-col, .list-size { display: none; }
     }
   </style>
 </head>
-<body class="bg-slate-50 dark:bg-[#070b14] text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-300">
+<body>
 
-  <!-- TOP NAVBAR -->
-  <header class="sticky top-0 z-40 glass border-b border-slate-200/80 dark:border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
-        <button id="indexDrawerOpen" type="button" aria-expanded="false" aria-controls="indexDrawer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold transition shrink-0" title="Apri Indice">
-          <i class="fa-solid fa-bars-staggered text-indigo-500"></i>
-          <span>Indice</span>
-        </button>
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-brand-500 to-purple-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 shrink-0">
-          <i class="fa-solid fa-graduation-cap text-base"></i>
-        </div>
-        <div class="truncate">
-          <span class="text-[10px] font-bold tracking-widest uppercase text-indigo-600 dark:text-indigo-400 block leading-tight">UniCT &bull; DMI</span>
-          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">1° Semestre Informatica</h1>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside id="sidebar" class="sidebar" aria-label="Menu principale">
+    <div class="sidebar-brand">
+      <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="brand-text">
+        <span>UniCT &bull; DMI</span>
+        <h1>1° Semestre</h1>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div>
+        <div class="nav-group-title">Viste Rapide</div>
+        <div class="nav-list">
+          <button class="nav-item active" data-nav="all">
+            <span class="nav-item-left"><i class="fa-solid fa-layer-group"></i><span>Tutti i materiali</span></span>
+            <span class="nav-count" id="countAll">0</span>
+          </button>
+          <button class="nav-item" data-nav="starred">
+            <span class="nav-item-left"><i class="fa-solid fa-star" style="color:#f59e0b"></i><span>Preferiti</span></span>
+            <span class="nav-count" id="countStarred">0</span>
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="themeToggle" type="button" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center transition" title="Cambia tema" aria-label="Cambia tema">
-          <i class="fa-solid fa-moon dark:hidden text-sm"></i>
-          <i class="fa-solid fa-sun hidden dark:block text-amber-400 text-sm"></i>
-        </button>
+      <div>
+        <div class="nav-group-title">Materie</div>
+        <div class="nav-list">
+          <button class="nav-item" data-subject="Algebra Lineare">
+            <span class="nav-item-left"><i class="fa-solid fa-square-root-variable" style="color:#a855f7"></i><span>Algebra Lineare</span></span>
+            <span class="nav-count" id="countAlg">0</span>
+          </button>
+          <button class="nav-item" data-subject="architettura degli elaboratori">
+            <span class="nav-item-left"><i class="fa-solid fa-microchip" style="color:#0ea5e9"></i><span>Architettura</span></span>
+            <span class="nav-count" id="countArch">0</span>
+          </button>
+          <button class="nav-item" data-subject="Programmazione 1">
+            <span class="nav-item-left"><i class="fa-solid fa-code" style="color:#10b981"></i><span>Programmazione 1</span></span>
+            <span class="nav-count" id="countProg">0</span>
+          </button>
+          <button class="nav-item" data-subject="Strutture Discrete">
+            <span class="nav-item-left"><i class="fa-solid fa-infinity" style="color:#f59e0b"></i><span>Strutture Discrete</span></span>
+            <span class="nav-count" id="countDisc">0</span>
+          </button>
+        </div>
+      </div>
 
-        <a href="https://github.com/Arujan28/materie-1-semestre" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition shadow-sm">
-          <i class="fa-brands fa-github text-sm"></i>
-          <span class="hidden sm:inline">GitHub</span>
+      <div>
+        <div class="nav-group-title">Categorie</div>
+        <div class="nav-list">
+          <button class="nav-item" data-macro-nav="lucidi">
+            <span class="nav-item-left"><i class="fa-solid fa-book-open" style="color:#3b82f6"></i><span>Lucidi & Dispense</span></span>
+            <span class="nav-count" id="countLucidi">0</span>
+          </button>
+          <button class="nav-item" data-macro-nav="appunti">
+            <span class="nav-item-left"><i class="fa-solid fa-pen-nib" style="color:#f59e0b"></i><span>Appunti & Lezioni</span></span>
+            <span class="nav-count" id="countAppunti">0</span>
+          </button>
+          <button class="nav-item" data-macro-nav="esercizi">
+            <span class="nav-item-left"><i class="fa-solid fa-laptop-code" style="color:#10b981"></i><span>Esercizi & Codice</span></span>
+            <span class="nav-count" id="countEsercizi">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="https://github.com/Arujan28/materie-1-semestre" target="_blank" class="gh-pill">
+        <i class="fa-brands fa-github"></i>
+        <span>Arujan28 / Repo</span>
+      </a>
+      <span>Privato</span>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <!-- TOP COMMAND BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Apri menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" type="search" class="search-input" placeholder="Cerca appunti, PDF, istruzioni ARM o circuiti...">
+          <span class="search-kbd">Ctrl K</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <select id="sortSelect" class="sort-select" aria-label="Ordina per">
+          <option value="name-asc">Nome (A-Z)</option>
+          <option value="size-desc">Più grandi</option>
+          <option value="type">Per formato</option>
+        </select>
+
+        <div class="view-switcher" role="group" aria-label="Modalità visualizzazione">
+          <button id="viewGridBtn" class="view-btn active" title="Vista Griglia"><i class="fa-solid fa-grip"></i></button>
+          <button id="viewListBtn" class="view-btn" title="Vista Lista"><i class="fa-solid fa-list"></i></button>
+        </div>
+
+        <button id="themeToggle" class="icon-btn" title="Cambia tema chiaro/scuro" aria-label="Cambia tema">
+          <i class="fa-solid fa-sun theme-icon-light" style="color:#f59e0b"></i>
+          <i class="fa-solid fa-moon theme-icon-dark"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content">
+      <!-- Subject Summary Banner -->
+      <section class="subject-banner">
+        <div class="banner-info">
+          <h2 id="bannerTitle"><i class="fa-solid fa-layer-group" style="color:var(--accent)"></i> Tutti i Materiali</h2>
+          <p id="bannerSubtitle">Archivio completo del 1° Semestre organizzato in Lucidi, Appunti ed Esercizi.</p>
+        </div>
+        <div class="banner-stats" id="bannerStats"></div>
+      </section>
+
+      <!-- Format Chips + Results Meta -->
+      <div class="filter-bar">
+        <div class="chip-group" id="typeFilters">
+          <button class="chip active" data-type="all">Tutti i formati</button>
+          <button class="chip" data-type="pdf"><i class="fa-solid fa-file-pdf" style="color:#ef4444"></i> PDF</button>
+          <button class="chip" data-type="assembly"><i class="fa-solid fa-bolt" style="color:#0ea5e9"></i> Assembly (.s)</button>
+          <button class="chip" data-type="circ"><i class="fa-solid fa-diagram-project" style="color:#a855f7"></i> Logisim (.circ)</button>
+          <button class="chip" data-type="text"><i class="fa-solid fa-vial" style="color:#10b981"></i> Test (.txt)</button>
+          <button class="chip" data-type="image"><i class="fa-solid fa-image" style="color:#f59e0b"></i> Immagini</button>
+        </div>
+        <div class="results-meta">
+          Visualizzati <strong id="filteredCount">0</strong> elementi
+        </div>
+      </div>
+
+      <!-- Sections Stack -->
+      <div id="sectionsContainer" class="sections-stack"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon"><i class="fa-solid fa-folder-open"></i></div>
+        <h3>Nessun file trovato</h3>
+        <p>Prova a cambiare la parola cercata o a ripristinare i filtri selezionati.</p>
+        <button id="resetBtn" class="btn-primary-soft" style="flex:none; padding:9px 18px;">Ripristina filtri</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- NATIVE PREVIEW MODAL DIALOG -->
+  <dialog id="previewDialog" class="preview-dialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-header">
+      <div class="dialog-title-wrap">
+        <i id="dialogIcon" class="fa-solid fa-code" style="color:#38bdf8"></i>
+        <h2 id="dialogTitle">Anteprima File</h2>
+      </div>
+      <div class="dialog-actions">
+        <button id="copyCodeBtn" class="dlg-btn" style="display:none">
+          <i class="fa-regular fa-copy"></i>
+          <span id="copyBtnText">Copia</span>
+        </button>
+        <a id="dialogExternalBtn" href="#" target="_blank" class="dlg-btn" style="display:none">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>Apri scheda</span>
         </a>
+        <a id="dialogDownloadBtn" href="#" download class="dlg-btn primary">
+          <i class="fa-solid fa-download"></i>
+          <span>Scarica</span>
+        </a>
+        <form method="dialog" style="display:inline">
+          <button type="submit" class="dlg-btn" aria-label="Chiudi anteprima" autofocus>
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </form>
       </div>
     </div>
-  </header>
-
-  <!-- HERO + SEARCH -->
-  <section class="relative overflow-hidden pt-8 pb-7 border-b border-slate-200/80 dark:border-slate-800/70 bg-grid-pattern">
-    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[42rem] h-56 rounded-full bg-indigo-500/15 dark:bg-indigo-500/20 blur-3xl"></div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/90 dark:bg-slate-900/90 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/50 shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Archivio Didattico &bull; A.A. 2026/27
-        </div>
-
-        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
-          Appunti &amp; Esercitazioni <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-sky-500 bg-clip-text text-transparent">1° Semestre</span>
-        </h2>
-
-        <!-- SEARCH BAR -->
-        <div class="pt-1 max-w-2xl mx-auto">
-          <div class="relative flex items-center group">
-            <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400 group-focus-within:text-indigo-500 transition text-sm"></i>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="Cerca appunti, lezioni, cartelle o istruzioni Assembly..."
-              class="w-full pl-11 pr-24 py-3.5 rounded-2xl bg-white dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/70 focus:border-indigo-500 shadow-xl shadow-slate-200/50 dark:shadow-black/30 transition"
-            >
-            <div class="absolute right-3 flex items-center gap-1.5">
-              <button id="clearSearchBtn" type="button" class="hidden px-2 py-1 text-[10px] font-mono uppercase rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
-                Pulisci
-              </button>
-              <kbd class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700">/</kbd>
-            </div>
-          </div>
-        </div>
-
-        <!-- DYNAMIC STATS PILLS -->
-        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1 text-xs font-medium">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-indigo-500"></span><span id="statTotal">0 File</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-blue-500"></span><span id="statLucidi">0 Lucidi</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span><span id="statAppunti">0 Appunti</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span><span id="statEsercizi">0 Esercizi</span>
-          </span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MAIN CONTENT -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- QUICK LINKS BAR -->
-    <section aria-label="Link Utili" class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-3 sm:px-4 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 shrink-0">
-          <i class="fa-solid fa-link text-indigo-500"></i> Link Utili
-        </span>
-        <div class="flex flex-wrap gap-2 flex-1">
-          <a href="https://antoninofurnari.github.io/prog1-2627/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 hover:-translate-y-0.5 transition">
-            <i class="fa-solid fa-code"></i>
-            <span>Prog 1 — Prof. Furnari</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
-          </a>
-          <a href="https://finocchiaroale.github.io/UNIVERSITA-/algebra-lineare/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/40 hover:bg-purple-100 dark:hover:bg-purple-900/50 hover:-translate-y-0.5 transition">
-            <i class="fa-solid fa-square-root-variable"></i>
-            <span>Algebra Lineare — Finocchiaro</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
-          </a>
-          <a href="https://finocchiaroale.github.io/UNIVERSITA-/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/40 hover:bg-sky-100 dark:hover:bg-sky-900/50 hover:-translate-y-0.5 transition">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <span>Portale UniCT — Finocchiaro</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FILTERS -->
-    <div class="space-y-3">
-      <!-- 1. Subjects Tabs -->
-      <div class="flex flex-wrap gap-2 items-center" id="subjectFilterContainer">
-        <button data-subject="all" class="filter-subject px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-indigo-600 text-white shadow-sm shadow-indigo-500/20">
-          <i class="fa-solid fa-shapes mr-1.5"></i>Tutte <span class="ml-1 opacity-80 text-[11px]" data-count-for="all"></span>
-        </button>
-        <button data-subject="Algebra Lineare" class="filter-subject px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-purple-400">
-          <i class="fa-solid fa-square-root-variable mr-1.5 text-purple-500"></i>Algebra Lineare <span class="ml-1 opacity-60 text-[11px]" data-count-for="Algebra Lineare"></span>
-        </button>
-        <button data-subject="architettura degli elaboratori" class="filter-subject px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-400">
-          <i class="fa-solid fa-microchip mr-1.5 text-sky-500"></i>Architettura <span class="ml-1 opacity-60 text-[11px]" data-count-for="architettura degli elaboratori"></span>
-        </button>
-        <button data-subject="Programmazione 1" class="filter-subject px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-400">
-          <i class="fa-solid fa-code mr-1.5 text-emerald-500"></i>Programmazione 1 <span class="ml-1 opacity-60 text-[11px]" data-count-for="Programmazione 1"></span>
-        </button>
-        <button data-subject="Strutture Discrete" class="filter-subject px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-amber-400">
-          <i class="fa-solid fa-infinity mr-1.5 text-amber-500"></i>Strutture Discrete <span class="ml-1 opacity-60 text-[11px]" data-count-for="Strutture Discrete"></span>
-        </button>
-      </div>
-
-      <!-- 2. Macro-Category, Favorites & Format Filters -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3 rounded-2xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80">
-        <div class="flex flex-wrap gap-1.5 items-center">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1"><i class="fa-solid fa-layer-group text-indigo-500 mr-1"></i>Sezione:</span>
-          <button data-macro="all" class="filter-macro px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm">Tutte</button>
-          <button data-macro="lucidi" class="filter-macro px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
-            <i class="fa-solid fa-book-open text-blue-500 mr-1"></i>Lucidi
-          </button>
-          <button data-macro="appunti" class="filter-macro px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
-            <i class="fa-solid fa-pen-nib text-amber-500 mr-1"></i>Appunti
-          </button>
-          <button data-macro="esercizi" class="filter-macro px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
-            <i class="fa-solid fa-laptop-code text-emerald-500 mr-1"></i>Esercizi
-          </button>
-          <button id="favFilterBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 border border-transparent">
-            <i class="fa-regular fa-star text-amber-500 mr-1"></i>Preferiti <span id="favCount" class="ml-0.5 text-[10px] opacity-70">(0)</span>
-          </button>
-        </div>
-
-        <div class="flex flex-wrap gap-1.5 items-center text-xs">
-          <span class="text-slate-500 dark:text-slate-400 font-semibold mr-1"><i class="fa-solid fa-filter mr-1"></i>Formato:</span>
-          <button data-type="all" class="filter-type px-2.5 py-1 rounded-lg font-semibold transition bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100">Tutti</button>
-          <button data-type="pdf" class="filter-type px-2.5 py-1 rounded-lg font-medium transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800">
-            <i class="fa-solid fa-file-pdf text-red-500 mr-1"></i>PDF
-          </button>
-          <button data-type="assembly" class="filter-type px-2.5 py-1 rounded-lg font-medium transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800">
-            <i class="fa-solid fa-bolt text-sky-500 mr-1"></i>.s
-          </button>
-          <button data-type="circ" class="filter-type px-2.5 py-1 rounded-lg font-medium transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800">
-            <i class="fa-solid fa-diagram-project text-purple-500 mr-1"></i>.circ
-          </button>
-          <button data-type="text" class="filter-type px-2.5 py-1 rounded-lg font-medium transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800">
-            <i class="fa-solid fa-vial text-emerald-500 mr-1"></i>Test
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- TOOLBAR -->
-    <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 pb-3">
-      <div>Mostrati <span id="filteredCount" class="font-bold text-slate-800 dark:text-slate-100">0</span> elementi</div>
-
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800" role="group" aria-label="Raggruppamento">
-          <button id="groupBySubjectBtn" type="button" class="px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 shadow-sm transition">
-            Per Materia
-          </button>
-          <button id="groupByMacroBtn" type="button" class="px-2.5 py-1 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
-            Per Sezione
-          </button>
-        </div>
-
-        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800" role="group" aria-label="Modalità vista">
-          <button id="viewGridBtn" type="button" class="px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 shadow-sm transition" title="Vista griglia">
-            <i class="fa-solid fa-grip"></i>
-          </button>
-          <button id="viewListBtn" type="button" class="px-2.5 py-1 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition" title="Vista lista">
-            <i class="fa-solid fa-list"></i>
-          </button>
-        </div>
-
-        <button id="toggleAllBtn" type="button" aria-expanded="true" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-300 transition">
-          <i class="fa-solid fa-angles-up mr-1"></i><span>Comprimi tutto</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- SECTIONS CONTAINER -->
-    <div id="sectionsContainer" class="space-y-5"></div>
-
-    <!-- EMPTY STATE -->
-    <div id="emptyState" class="hidden text-center py-16 space-y-3">
-      <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mx-auto flex items-center justify-center text-slate-400 text-2xl">
-        <i class="fa-solid fa-folder-open"></i>
-      </div>
-      <h3 class="text-base font-semibold">Nessun file trovato</h3>
-      <p class="text-xs text-slate-500 max-w-sm mx-auto">Nessun elemento corrisponde ai filtri di ricerca applicati.</p>
-      <button id="resetFiltersBtn" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">Ripristina tutti i filtri</button>
-    </div>
-
-  </main>
-
-  <!-- CODE VIEWER DIALOG -->
-  <dialog id="codeModal" class="app-dialog" closedby="any" aria-labelledby="codeModalTitle">
-    <div class="bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm font-mono shrink-0">
-            <i class="fa-solid fa-code"></i>
-          </div>
-          <div class="truncate">
-            <h3 id="codeModalTitle" class="text-sm font-bold font-mono text-slate-200 truncate">file.s</h3>
-            <span class="text-[11px] text-slate-400">ARM Assembly &bull; Visualizzazione sorgente</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="copyCodeBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
-            <i class="fa-regular fa-copy"></i>
-            <span id="copyBtnText">Copia</span>
-          </button>
-          <a id="codeModalDownload" href="#" download class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-download"></i>
-            <span>Scarica</span>
-          </a>
-          <button id="closeCodeModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition" aria-label="Chiudi">
-            <i class="fa-solid fa-xmark text-base"></i>
-          </button>
-        </div>
-      </div>
-      <div class="p-5 overflow-auto scrollbar-thin flex-1 bg-slate-950">
-        <pre class="!bg-transparent !p-0 !m-0"><code id="codeModalContent" class="language-armasm text-xs leading-relaxed font-mono"></code></pre>
-      </div>
-    </div>
+    <div id="dialogBody" class="dialog-body"></div>
   </dialog>
-
-  <!-- PDF PREVIEW DIALOG -->
-  <dialog id="pdfModal" class="app-dialog" closedby="any" aria-labelledby="pdfModalTitle">
-    <div class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-2xl border border-slate-200 dark:border-slate-800 w-full h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-8 h-8 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center text-sm shrink-0">
-            <i class="fa-solid fa-file-pdf"></i>
-          </div>
-          <h3 id="pdfModalTitle" class="text-sm font-bold truncate">Documento.pdf</h3>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <a id="pdfModalNewTab" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            <span class="hidden sm:inline">Nuova scheda</span>
-          </a>
-          <a id="pdfModalDownload" href="#" download class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-download"></i>
-            <span>Scarica</span>
-          </a>
-          <button id="closePdfModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center transition" aria-label="Chiudi">
-            <i class="fa-solid fa-xmark text-base"></i>
-          </button>
-        </div>
-      </div>
-      <iframe id="pdfModalFrame" src="about:blank" title="Anteprima PDF" class="w-full flex-1 bg-slate-100 dark:bg-slate-950"></iframe>
-    </div>
-  </dialog>
-
-  <!-- INDICE DRAWER -->
-  <dialog class="Drawer" id="indexDrawer" aria-label="Indice delle materie">
-    <div class="Drawer-scroller">
-      <nav class="Drawer-sheet bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-r border-slate-200 dark:border-slate-800 shadow-2xl">
-        <div class="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 sticky top-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur z-10">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
-              <i class="fa-solid fa-list-tree text-sm fa-bars-staggered"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold leading-tight">Indice</div>
-              <div class="text-[11px] text-slate-400">Vai a materia o cartella</div>
-            </div>
-          </div>
-          <button id="indexDrawerClose" type="button" autofocus aria-label="Chiudi indice" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center transition">
-            <i class="fa-solid fa-xmark text-base"></i>
-          </button>
-        </div>
-        <div id="indexDrawerList" class="p-3 space-y-3 overflow-y-auto scrollbar-thin"></div>
-      </nav>
-    </div>
-  </dialog>
-
-  <!-- BACK TO TOP -->
-  <button id="backToTopBtn" type="button" class="hidden fixed bottom-5 right-5 z-30 w-10 h-10 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/30 flex items-center justify-center transition" title="Torna su" aria-label="Torna su">
-    <i class="fa-solid fa-arrow-up text-sm"></i>
-  </button>
-
-  <!-- FOOTER -->
-  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950/60 py-6 text-center text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4 space-y-1.5">
-      <p>Organizzato per il Corso di Laurea in Informatica &bull; DMI Università degli Studi di Catania</p>
-      <p class="text-slate-400 dark:text-slate-600">Archivio Privato &bull; <a href="https://github.com/Arujan28/materie-1-semestre" target="_blank" rel="noopener" class="text-indigo-500 hover:underline font-medium">Arujan28</a></p>
-    </div>
-  </footer>
 
   <script src="data.js"></script>
-
   <script>
     const data = window.APPUNTI_DATA || [];
 
     // State
-    let currentSubject = 'all';
-    let currentMacro = 'all';
-    let currentType = 'all';
-    let onlyFavorites = false;
-    let searchQuery = '';
-    let groupMode = localStorage.getItem('groupMode') || 'subject';
-    let viewMode = localStorage.getItem('viewMode') || 'grid';
-    let favorites = new Set(JSON.parse(localStorage.getItem('favorites') || '[]'));
-
-    // Elements
-    const sectionsContainer = document.getElementById('sectionsContainer');
-    const emptyState = document.getElementById('emptyState');
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const filteredCount = document.getElementById('filteredCount');
-    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
-    const toggleAllBtn = document.getElementById('toggleAllBtn');
-    const groupBySubjectBtn = document.getElementById('groupBySubjectBtn');
-    const groupByMacroBtn = document.getElementById('groupByMacroBtn');
-    const viewGridBtn = document.getElementById('viewGridBtn');
-    const viewListBtn = document.getElementById('viewListBtn');
-    const favFilterBtn = document.getElementById('favFilterBtn');
-    const favCount = document.getElementById('favCount');
-    const backToTopBtn = document.getElementById('backToTopBtn');
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function naturalSort(a, b) {
-      return a.localeCompare(b, 'it', { numeric: true, sensitivity: 'base' });
-    }
-
-    function updateFavUI() {
-      favCount.textContent = `(${favorites.size})`;
-      if (onlyFavorites) {
-        favFilterBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition bg-amber-500 text-white shadow-sm border border-amber-400';
-      } else {
-        favFilterBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 border border-transparent';
-      }
-    }
-
-    window.toggleFavorite = function(id) {
-      if (favorites.has(id)) favorites.delete(id);
-      else favorites.add(id);
-      localStorage.setItem('favorites', JSON.stringify(Array.from(favorites)));
-      updateFavUI();
-      renderCards();
+    let state = {
+      navMode: 'all', // 'all' | 'starred' | 'subject' | 'macro'
+      subject: 'all',
+      macro: 'all',
+      type: 'all',
+      search: '',
+      sort: 'name-asc',
+      view: localStorage.getItem('unict-view') || 'grid',
+      starred: JSON.parse(localStorage.getItem('unict-starred') || '[]')
     };
 
-    function updateStats() {
-      const lucidiCount = data.filter(d => d.macro === 'lucidi').length;
-      const appuntiCount = data.filter(d => d.macro === 'appunti').length;
-      const eserciziCount = data.filter(d => d.macro === 'esercizi').length;
+    // DOM
+    const sidebar = document.getElementById('sidebar');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    const viewGridBtn = document.getElementById('viewGridBtn');
+    const viewListBtn = document.getElementById('viewListBtn');
+    const sectionsContainer = document.getElementById('sectionsContainer');
+    const emptyState = document.getElementById('emptyState');
+    const filteredCount = document.getElementById('filteredCount');
+    const bannerTitle = document.getElementById('bannerTitle');
+    const bannerSubtitle = document.getElementById('bannerSubtitle');
+    const bannerStats = document.getElementById('bannerStats');
+    const resetBtn = document.getElementById('resetBtn');
 
-      document.getElementById('statTotal').textContent = `${data.length} File`;
-      document.getElementById('statLucidi').textContent = `${lucidiCount} Lucidi`;
-      document.getElementById('statAppunti').textContent = `${appuntiCount} Appunti`;
-      document.getElementById('statEsercizi').textContent = `${eserciziCount} Esercizi`;
+    // Dialog DOM
+    const previewDialog = document.getElementById('previewDialog');
+    const dialogTitle = document.getElementById('dialogTitle');
+    const dialogIcon = document.getElementById('dialogIcon');
+    const dialogBody = document.getElementById('dialogBody');
+    const copyCodeBtn = document.getElementById('copyCodeBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+    const dialogExternalBtn = document.getElementById('dialogExternalBtn');
+    const dialogDownloadBtn = document.getElementById('dialogDownloadBtn');
+    let activeCodeText = '';
 
-      document.querySelectorAll('[data-count-for]').forEach(el => {
-        const subj = el.dataset.countFor;
-        const count = subj === 'all' ? data.length : data.filter(d => d.subject === subj).length;
-        el.textContent = `(${count})`;
-      });
+    // Safari fallback for closedby="any"
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const isOutside = (e, dlg) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      previewDialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e, previewDialog); });
+      previewDialog.addEventListener('pointerup', (e) => { if (pressedOutside && isOutside(e, previewDialog)) previewDialog.close(); });
+    }
+
+    previewDialog.addEventListener('close', () => {
+      previewDialog.returnValue = '';
+      dialogBody.innerHTML = '';
+    });
+
+    // Dark Mode Toggle (modern-web-guidance compliant)
+    const themeToggle = document.getElementById('themeToggle');
+    const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    themeToggle.addEventListener('click', () => {
+      const currentMeta = metaColorScheme.content;
+      const currentlyDark = currentMeta === 'dark' || (currentMeta === 'light dark' && systemDarkQuery.matches);
+      const target = currentlyDark ? 'light' : 'dark';
+      const systemMatchesTarget = (target === 'dark') === systemDarkQuery.matches;
+
+      try {
+        if (systemMatchesTarget) {
+          localStorage.removeItem('color-scheme');
+          metaColorScheme.content = 'light dark';
+        } else {
+          localStorage.setItem('color-scheme', target);
+          metaColorScheme.content = target;
+        }
+      } catch (e) {
+        metaColorScheme.content = target;
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'color-scheme') {
+        metaColorScheme.content = e.newValue ?? 'light dark';
+      }
+    });
+
+    // Mobile Drawer
+    function toggleDrawer(open) {
+      sidebar.classList.toggle('open', open);
+      drawerBackdrop.classList.toggle('open', open);
+    }
+    mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+    drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+    // Counts in Sidebar
+    function updateSidebarCounts() {
+      document.getElementById('countAll').textContent = data.length;
+      document.getElementById('countStarred').textContent = state.starred.length;
+      document.getElementById('countAlg').textContent = data.filter(d => d.subject === 'Algebra Lineare').length;
+      document.getElementById('countArch').textContent = data.filter(d => d.subject === 'architettura degli elaboratori').length;
+      document.getElementById('countProg').textContent = data.filter(d => d.subject === 'Programmazione 1').length;
+      document.getElementById('countDisc').textContent = data.filter(d => d.subject === 'Strutture Discrete').length;
+      document.getElementById('countLucidi').textContent = data.filter(d => d.macro === 'lucidi').length;
+      document.getElementById('countAppunti').textContent = data.filter(d => d.macro === 'appunti').length;
+      document.getElementById('countEsercizi').textContent = data.filter(d => d.macro === 'esercizi').length;
     }
 
     function getSubjectMeta(subj) {
-      switch (subj) {
+      switch(subj) {
         case 'Algebra Lineare':
-          return {
-            name: 'Algebra Lineare',
-            border: 'border-l-purple-500',
-            accent: 'bg-purple-500/10 text-purple-600 dark:text-purple-400',
-            icon: 'fa-square-root-variable'
-          };
+          return { label: 'Algebra Lineare', cls: 'c-algebra', icon: 'fa-square-root-variable', desc: 'Dispense teoriche, lezioni ed esercizi svolti di Algebra Lineare.' };
         case 'architettura degli elaboratori':
-          return {
-            name: 'Architettura degli Elaboratori',
-            border: 'border-l-sky-500',
-            accent: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
-            icon: 'fa-microchip'
-          };
+          return { label: 'Architettura', cls: 'c-arch', icon: 'fa-microchip', desc: 'Handout teorici, programmi ARM Assembly (.s) e circuiti digitali Logisim (.circ).' };
         case 'Programmazione 1':
-          return {
-            name: 'Programmazione 1',
-            border: 'border-l-emerald-500',
-            accent: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-            icon: 'fa-code'
-          };
+          return { label: 'Programmazione 1', cls: 'c-prog', icon: 'fa-code', desc: 'Tracce dei laboratori, progetti d\'esame e file di test.' };
         case 'Strutture Discrete':
-          return {
-            name: 'Strutture Discrete',
-            border: 'border-l-amber-500',
-            accent: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-            icon: 'fa-infinity'
-          };
+          return { label: 'Strutture Discrete', cls: 'c-discrete', icon: 'fa-infinity', desc: 'Dispense, spiegazioni semplificate e riassunti di lezione.' };
         default:
-          return {
-            name: subj,
-            border: 'border-l-slate-400',
-            accent: 'bg-slate-500/10 text-slate-500',
-            icon: 'fa-folder'
-          };
+          return { label: subj, cls: '', icon: 'fa-folder', desc: '' };
       }
     }
 
-    function getTypeMeta(type, ext) {
-      switch (type) {
-        case 'pdf':
-          return { label: 'PDF', icon: 'fa-file-pdf', color: 'text-red-500', bg: 'bg-red-50 dark:bg-red-950/30' };
-        case 'assembly':
-          return { label: 'Assembly .s', icon: 'fa-bolt', color: 'text-sky-500', bg: 'bg-sky-50 dark:bg-sky-950/30' };
-        case 'circ':
-          return { label: 'Logisim .circ', icon: 'fa-diagram-project', color: 'text-purple-500', bg: 'bg-purple-50 dark:bg-purple-950/30' };
-        case 'text':
-          return { label: 'Test Case', icon: 'fa-vial', color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-950/30' };
-        case 'image':
-          return { label: 'Immagine', icon: 'fa-image', color: 'text-amber-500', bg: 'bg-amber-50 dark:bg-amber-950/30' };
-        default:
-          return { label: ext || 'File', icon: 'fa-file', color: 'text-slate-500', bg: 'bg-slate-50 dark:bg-slate-800' };
+    function getTypeMeta(type) {
+      switch(type) {
+        case 'pdf': return { label: 'PDF', icon: 'fa-file-pdf', cls: 't-pdf' };
+        case 'assembly': return { label: 'ARM .s', icon: 'fa-bolt', cls: 't-asm' };
+        case 'circ': return { label: 'Logisim', icon: 'fa-diagram-project', cls: 't-circ' };
+        case 'text': return { label: 'Test', icon: 'fa-vial', cls: 't-text' };
+        case 'image': return { label: 'Immagine', icon: 'fa-image', cls: 't-img' };
+        default: return { label: 'File', icon: 'fa-file', cls: '' };
       }
     }
 
-    function getMacroBadge(macro) {
-      switch (macro) {
-        case 'lucidi':
-          return { label: 'Lucidi', color: 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300' };
-        case 'appunti':
-          return { label: 'Appunti', color: 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300' };
-        case 'esercizi':
-          return { label: 'Esercizi', color: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300' };
-        default:
-          return { label: macro, color: 'bg-slate-100 text-slate-600' };
+    function toggleStar(path, btnEl) {
+      const idx = state.starred.indexOf(path);
+      if (idx === -1) state.starred.push(path);
+      else state.starred.splice(idx, 1);
+      localStorage.setItem('unict-starred', JSON.stringify(state.starred));
+      updateSidebarCounts();
+      if (state.navMode === 'starred') render();
+      else if (btnEl) {
+        btnEl.classList.toggle('starred');
+        const icon = btnEl.querySelector('i');
+        icon.className = state.starred.includes(path) ? 'fa-solid fa-star' : 'fa-regular fa-star';
       }
     }
+    window.toggleStar = toggleStar;
 
-    function renderItemActions(item, compact = false) {
+    window.openPreview = function(id) {
+      const item = data.find(d => d.id === id);
+      if (!item) return;
+
       const encodedPath = encodeURI(item.path);
+      dialogTitle.textContent = item.name;
+      dialogDownloadBtn.href = encodedPath;
+      copyCodeBtn.style.display = 'none';
+      dialogExternalBtn.style.display = 'none';
+
       if (item.type === 'assembly') {
-        return `
-          <button onclick="openCodeModal('${item.id}')" class="${compact ? 'px-2.5 py-1.5' : 'flex-1 px-3 py-2'} inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition border border-sky-200/80 dark:border-sky-800/40">
-            <i class="fa-solid fa-code"></i><span>Vedi Codice</span>
-          </button>
-          <a href="${encodedPath}" download class="inline-flex items-center justify-center ${compact ? 'px-2.5 py-1.5' : 'px-3 py-2'} rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Scarica">
-            <i class="fa-solid fa-download"></i>
-          </a>
-        `;
+        dialogIcon.className = 'fa-solid fa-code';
+        dialogIcon.style.color = '#38bdf8';
+        activeCodeText = item.code || '';
+        copyCodeBtn.style.display = 'inline-flex';
+        dialogBody.innerHTML = `<pre><code class="language-armasm">${escapeHtml(activeCodeText)}</code></pre>`;
+        Prism.highlightElement(dialogBody.querySelector('code'));
+      } else if (item.type === 'pdf') {
+        dialogIcon.className = 'fa-solid fa-file-pdf';
+        dialogIcon.style.color = '#ef4444';
+        dialogExternalBtn.href = encodedPath;
+        dialogExternalBtn.style.display = 'inline-flex';
+        dialogBody.innerHTML = `<iframe src="${encodedPath}" class="dialog-iframe" title="${escapeHtml(item.name)}"></iframe>`;
+      } else if (item.type === 'image') {
+        dialogIcon.className = 'fa-solid fa-image';
+        dialogIcon.style.color = '#f59e0b';
+        dialogBody.innerHTML = `<img src="${encodedPath}" alt="${escapeHtml(item.name)}" class="dialog-img">`;
       }
-      if (item.type === 'pdf') {
-        return `
-          <button onclick="openPdfModal('${item.id}')" class="${compact ? 'px-2.5 py-1.5' : 'flex-1 px-3 py-2'} inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition border border-indigo-200/80 dark:border-indigo-800/40">
-            <i class="fa-regular fa-eye"></i><span>Anteprima</span>
-          </button>
-          <a href="${encodedPath}" target="_blank" rel="noopener" class="inline-flex items-center justify-center ${compact ? 'px-2.5 py-1.5' : 'px-3 py-2'} rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Apri in nuova scheda">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
-          <a href="${encodedPath}" download class="inline-flex items-center justify-center ${compact ? 'px-2.5 py-1.5' : 'px-3 py-2'} rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Scarica PDF">
-            <i class="fa-solid fa-download"></i>
-          </a>
-        `;
+
+      previewDialog.showModal();
+    };
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    copyCodeBtn.addEventListener('click', async () => {
+      if (!activeCodeText) return;
+      try {
+        await navigator.clipboard.writeText(activeCodeText);
+        copyBtnText.textContent = 'Copiato!';
+        setTimeout(() => copyBtnText.textContent = 'Copia', 1800);
+      } catch (e) {}
+    });
+
+    function updateBanner(filtered) {
+      if (state.navMode === 'starred') {
+        bannerTitle.innerHTML = `<i class="fa-solid fa-star" style="color:#f59e0b"></i> I tuoi Preferiti`;
+        bannerSubtitle.textContent = 'I file salvati come segnalibri per il tuo studio rapido.';
+      } else if (state.subject !== 'all') {
+        const meta = getSubjectMeta(state.subject);
+        bannerTitle.innerHTML = `<i class="fa-solid ${meta.icon}" style="color:var(--accent)"></i> ${meta.label}`;
+        bannerSubtitle.textContent = meta.desc;
+      } else if (state.macro !== 'all') {
+        const labels = {
+          lucidi: ['fa-book-open', '#3b82f6', 'Lucidi & Dispense Ufficiali', 'Tutte le slide, handout teorici e dispense di studio.'],
+          appunti: ['fa-pen-nib', '#f59e0b', 'Appunti & Lezioni', 'Note scritte delle lezioni, riassunti e spiegazioni.'],
+          esercizi: ['fa-laptop-code', '#10b981', 'Esercizi, Codice & Circuiti', 'Esercizi svolti, script ARM Assembly (.s) e schemi Logisim (.circ).']
+        }[state.macro];
+        bannerTitle.innerHTML = `<i class="fa-solid ${labels[0]}" style="color:${labels[1]}"></i> ${labels[2]}`;
+        bannerSubtitle.textContent = labels[3];
+      } else {
+        bannerTitle.innerHTML = `<i class="fa-solid fa-layer-group" style="color:var(--accent)"></i> Tutti i Materiali`;
+        bannerSubtitle.textContent = 'Archivio completo del 1° Semestre organizzato in Lucidi, Appunti ed Esercizi.';
       }
-      return `
-        <a href="${encodedPath}" download class="${compact ? 'px-2.5 py-1.5' : 'flex-1 px-3 py-2'} inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition border border-slate-200 dark:border-slate-700">
-          <i class="fa-solid fa-download"></i><span>Scarica</span>
-        </a>
+
+      const lucidi = filtered.filter(d => d.macro === 'lucidi').length;
+      const appunti = filtered.filter(d => d.macro === 'appunti').length;
+      const esercizi = filtered.filter(d => d.macro === 'esercizi').length;
+
+      bannerStats.innerHTML = `
+        <div class="stat-chip"><i class="fa-solid fa-book-open" style="color:#3b82f6"></i> ${lucidi} Lucidi</div>
+        <div class="stat-chip"><i class="fa-solid fa-pen-nib" style="color:#f59e0b"></i> ${appunti} Appunti</div>
+        <div class="stat-chip"><i class="fa-solid fa-laptop-code" style="color:#10b981"></i> ${esercizi} Esercizi</div>
       `;
     }
 
-    function renderItemCard(item) {
-      const typeMeta = getTypeMeta(item.type, item.ext);
-      const macroBadge = getMacroBadge(item.macro);
-      const subjMeta = getSubjectMeta(item.subject);
-      const safeName = escapeHtml(item.name);
-      const isFav = favorites.has(item.id);
-      const favBtn = `
-        <button onclick="toggleFavorite('${item.id}')" type="button" class="w-7 h-7 rounded-lg flex items-center justify-center transition ${isFav ? 'text-amber-400 bg-amber-500/10' : 'text-slate-300 dark:text-slate-600 hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800'}" title="${isFav ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'}" aria-label="Preferito">
-          <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-star text-xs"></i>
-        </button>
-      `;
+    function render() {
+      const q = state.search.toLowerCase().trim();
 
-      if (viewMode === 'list') {
-        return `
-          <div class="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-            <div class="flex items-center gap-3 min-w-0">
-              ${favBtn}
-              <div class="w-8 h-8 rounded-lg ${typeMeta.bg} ${typeMeta.color} flex items-center justify-center shrink-0">
-                <i class="fa-solid ${typeMeta.icon} text-xs"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 truncate" title="${safeName}">${safeName}</div>
-                <div class="flex items-center gap-2 text-[11px] text-slate-400">
-                  <span class="px-1.5 rounded ${macroBadge.color} font-medium">${macroBadge.label}</span>
-                  <span>${item.sizeFormatted}</span>
-                </div>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${renderItemActions(item, true)}
-            </div>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="group bg-white dark:bg-slate-900/85 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800/80 border-l-4 ${subjMeta.border} hover:border-indigo-300 dark:hover:border-indigo-700/70 hover:-translate-y-0.5 transition duration-150 shadow-sm hover:shadow-md flex flex-col justify-between space-y-3">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold ${macroBadge.color}">
-                ${macroBadge.label}
-              </span>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-medium text-slate-400">${item.sizeFormatted}</span>
-                ${favBtn}
-              </div>
-            </div>
-            <div class="flex items-start gap-2.5">
-              <div class="w-8 h-8 rounded-lg ${typeMeta.bg} ${typeMeta.color} flex items-center justify-center shrink-0 mt-0.5">
-                <i class="fa-solid ${typeMeta.icon} text-sm"></i>
-              </div>
-              <div class="min-w-0">
-                <h4 class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2" title="${safeName}">${safeName}</h4>
-              </div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/60">
-            ${renderItemActions(item, false)}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderSubgroups(items) {
-      const catMap = new Map();
-      for (const item of items) {
-        const key = item.category || 'Generale';
-        if (!catMap.has(key)) catMap.set(key, []);
-        catMap.get(key).push(item);
-      }
-
-      const sortedCats = Array.from(catMap.keys()).sort((a, b) => {
-        if (a === 'Generale') return -1;
-        if (b === 'Generale') return 1;
-        return naturalSort(a, b);
-      });
-
-      return sortedCats.map(cat => {
-        const catItems = catMap.get(cat).slice().sort((a, b) => naturalSort(a.name, b.name));
-        const showCatHeader = sortedCats.length > 1 || cat !== 'Generale';
-        const itemsHtml = catItems.map(renderItemCard).join('');
-
-        const containerHtml = viewMode === 'list'
-          ? `<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 divide-y divide-slate-100 dark:divide-slate-800/70 overflow-hidden">${itemsHtml}</div>`
-          : `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">${itemsHtml}</div>`;
-
-        if (!showCatHeader) return containerHtml;
-
-        const displayCat = cat === 'Generale' ? 'File principali' : cat;
-        const catAnchor = `anchor-${items[0].subject}-${cat}`.replace(/[^a-zA-Z0-9_-]/g, '_');
-        return `
-          <div class="space-y-2.5" id="${catAnchor}" data-anchor-id="${catAnchor}">
-            <div class="flex items-center justify-between px-1">
-              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                <i class="fa-regular fa-folder-open text-indigo-400"></i>
-                <span>${escapeHtml(displayCat)}</span>
-              </div>
-              <span class="text-[11px] font-medium text-slate-400">${catItems.length}</span>
-            </div>
-            ${containerHtml}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function syncToggleAllButton() {
-      const detailsEls = sectionsContainer.querySelectorAll('details.subject-group');
-      if (detailsEls.length === 0) return;
-      const allOpen = Array.from(detailsEls).every(d => d.open);
-      toggleAllBtn.setAttribute('aria-expanded', String(allOpen));
-      toggleAllBtn.innerHTML = allOpen
-        ? '<i class="fa-solid fa-angles-up mr-1"></i><span>Comprimi tutto</span>'
-        : '<i class="fa-solid fa-angles-down mr-1"></i><span>Espandi tutto</span>';
-    }
-
-    function renderCards() {
-      const q = searchQuery.toLowerCase().trim();
-
-      const filtered = data.filter(item => {
-        if (currentSubject !== 'all' && item.subject !== currentSubject) return false;
-        if (currentMacro !== 'all' && item.macro !== currentMacro) return false;
-        if (currentType !== 'all' && item.type !== currentType) return false;
-        if (onlyFavorites && !favorites.has(item.id)) return false;
+      let filtered = data.filter(item => {
+        if (state.navMode === 'starred' && !state.starred.includes(item.path)) return false;
+        if (state.subject !== 'all' && item.subject !== state.subject) return false;
+        if (state.macro !== 'all' && item.macro !== state.macro) return false;
+        if (state.type !== 'all' && item.type !== state.type) return false;
         if (q) {
-          const matchName = item.name.toLowerCase().includes(q);
-          const matchSubj = item.subject.toLowerCase().includes(q);
-          const matchCat = (item.category || '').toLowerCase().includes(q);
-          const matchMacro = (item.macroLabel || '').toLowerCase().includes(q);
-          const matchCode = (item.code || '').toLowerCase().includes(q);
-          if (!matchName && !matchSubj && !matchCat && !matchMacro && !matchCode) return false;
+          const hit = item.name.toLowerCase().includes(q)
+            || item.subject.toLowerCase().includes(q)
+            || item.category.toLowerCase().includes(q)
+            || (item.code || '').toLowerCase().includes(q);
+          if (!hit) return false;
         }
         return true;
       });
 
+      // Sort
+      filtered.sort((a, b) => {
+        if (state.sort === 'size-desc') return b.sizeKB - a.sizeKB;
+        if (state.sort === 'type') return a.ext.localeCompare(b.ext) || a.name.localeCompare(b.name);
+        return a.name.localeCompare(b.name);
+      });
+
       filteredCount.textContent = filtered.length;
+      updateBanner(filtered);
 
       if (filtered.length === 0) {
         sectionsContainer.innerHTML = '';
         emptyState.classList.remove('hidden');
         return;
       }
-
       emptyState.classList.add('hidden');
 
-      let groups = [];
-      if (groupMode === 'subject') {
-        const subjectOrder = [
-          'Algebra Lineare',
-          'architettura degli elaboratori',
-          'Programmazione 1',
-          'Strutture Discrete'
-        ];
-        groups = subjectOrder.map(subj => {
-          const meta = getSubjectMeta(subj);
-          return {
-            key: subj,
-            title: meta.name,
-            subtitle: '',
-            icon: meta.icon,
-            iconBox: meta.accent,
-            items: filtered.filter(i => i.subject === subj)
-          };
-        }).filter(g => g.items.length > 0);
-      } else {
-        groups = [
-          { key: 'lucidi', title: 'Lucidi & Dispense Ufficiali', subtitle: 'Slide dei docenti e dispense di studio', icon: 'fa-book-open', iconBox: 'bg-blue-500/10 text-blue-500', items: filtered.filter(i => i.macro === 'lucidi') },
-          { key: 'appunti', title: 'Appunti & Lezioni', subtitle: 'Note delle lezioni, riassunti e approfondimenti', icon: 'fa-pen-nib', iconBox: 'bg-amber-500/10 text-amber-500', items: filtered.filter(i => i.macro === 'appunti') },
-          { key: 'esercizi', title: 'Esercizi, Codice & Circuiti', subtitle: 'Eserciziari, script ARM Assembly (.s), circuiti Logisim e test', icon: 'fa-laptop-code', iconBox: 'bg-emerald-500/10 text-emerald-500', items: filtered.filter(i => i.macro === 'esercizi') }
-        ].filter(g => g.items.length > 0);
-      }
-
-      sectionsContainer.innerHTML = groups.map(grp => {
-        const subjAnchor = `anchor-${grp.key}`.replace(/[^a-zA-Z0-9_-]/g, '_');
-        return `
-        <details id="${subjAnchor}" data-anchor-id="${subjAnchor}" class="subject-group rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40 shadow-sm overflow-hidden" open>
-          <summary class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 bg-white dark:bg-slate-900/95 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition select-none">
-            <div class="flex items-center gap-3 min-w-0">
-              <i class="fa-solid fa-chevron-right chevron-icon text-xs text-slate-400 shrink-0"></i>
-              <div class="w-8 h-8 rounded-xl ${grp.iconBox} flex items-center justify-center text-sm shrink-0">
-                <i class="fa-solid ${grp.icon}"></i>
-              </div>
-              <div class="min-w-0">
-                <span class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 block truncate">${escapeHtml(grp.title)}</span>
-                ${grp.subtitle ? `<span class="text-xs text-slate-400 hidden sm:block">${escapeHtml(grp.subtitle)}</span>` : ''}
-              </div>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
-              ${grp.items.length} file
-            </span>
-          </summary>
-          <div class="p-4 sm:p-5 border-t border-slate-100 dark:border-slate-800/80 space-y-5">
-            ${renderSubgroups(grp.items)}
-          </div>
-        </details>
-      `;
-      }).join('');
-
-      syncToggleAllButton();
-    }
-
-    sectionsContainer.addEventListener('toggle', (e) => {
-      if (e.target.matches('details.subject-group')) {
-        syncToggleAllButton();
-      }
-    }, true);
-
-    toggleAllBtn.addEventListener('click', () => {
-      const expand = toggleAllBtn.getAttribute('aria-expanded') !== 'true';
-      sectionsContainer.querySelectorAll('details.subject-group').forEach(d => {
-        d.open = expand;
-      });
-      syncToggleAllButton();
-    });
-
-    function updateGroupViewButtons() {
-      if (groupMode === 'subject') {
-        groupBySubjectBtn.className = 'px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 shadow-sm transition';
-        groupByMacroBtn.className = 'px-2.5 py-1 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
-      } else {
-        groupByMacroBtn.className = 'px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 shadow-sm transition';
-        groupBySubjectBtn.className = 'px-2.5 py-1 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
-      }
-      if (viewMode === 'grid') {
-        viewGridBtn.className = 'px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 shadow-sm transition';
-        viewListBtn.className = 'px-2.5 py-1 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
-      } else {
-        viewListBtn.className = 'px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 shadow-sm transition';
-        viewGridBtn.className = 'px-2.5 py-1 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
-      }
-    }
-
-    groupBySubjectBtn.addEventListener('click', () => {
-      groupMode = 'subject';
-      localStorage.setItem('groupMode', groupMode);
-      updateGroupViewButtons();
-      renderCards();
-    });
-    groupByMacroBtn.addEventListener('click', () => {
-      groupMode = 'macro';
-      localStorage.setItem('groupMode', groupMode);
-      updateGroupViewButtons();
-      renderCards();
-    });
-    viewGridBtn.addEventListener('click', () => {
-      viewMode = 'grid';
-      localStorage.setItem('viewMode', viewMode);
-      updateGroupViewButtons();
-      renderCards();
-    });
-    viewListBtn.addEventListener('click', () => {
-      viewMode = 'list';
-      localStorage.setItem('viewMode', viewMode);
-      updateGroupViewButtons();
-      renderCards();
-    });
-
-    favFilterBtn.addEventListener('click', () => {
-      onlyFavorites = !onlyFavorites;
-      updateFavUI();
-      renderCards();
-    });
-
-    // Native <dialog> light-dismiss fallback for browsers without closedBy
-    function enableLightDismissFallback(dialog) {
-      if (!('closedBy' in HTMLDialogElement.prototype)) {
-        dialog.addEventListener('click', (event) => {
-          if (event.target !== dialog) return;
-          const rect = dialog.getBoundingClientRect();
-          const inBox = rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
-                        rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
-          if (!inBox) dialog.close();
-        });
-      }
-    }
-
-    // Code Dialog
-    const codeModal = document.getElementById('codeModal');
-    const codeModalTitle = document.getElementById('codeModalTitle');
-    const codeModalContent = document.getElementById('codeModalContent');
-    const codeModalDownload = document.getElementById('codeModalDownload');
-    const closeCodeModalBtn = document.getElementById('closeCodeModalBtn');
-    const copyCodeBtn = document.getElementById('copyCodeBtn');
-    const copyBtnText = document.getElementById('copyBtnText');
-    let activeModalCode = '';
-
-    enableLightDismissFallback(codeModal);
-
-    window.openCodeModal = function(id) {
-      const item = data.find(d => d.id === id);
-      if (!item) return;
-      activeModalCode = item.code || '';
-      codeModalTitle.textContent = item.name;
-      codeModalContent.textContent = activeModalCode;
-      codeModalDownload.href = encodeURI(item.path);
-      codeModal.showModal();
-      Prism.highlightElement(codeModalContent);
-    };
-
-    closeCodeModalBtn.addEventListener('click', () => codeModal.close());
-
-    copyCodeBtn.addEventListener('click', async () => {
-      if (!activeModalCode) return;
-      try {
-        await navigator.clipboard.writeText(activeModalCode);
-        copyBtnText.textContent = 'Copiato!';
-        setTimeout(() => copyBtnText.textContent = 'Copia', 2000);
-      } catch (err) {
-        console.error(err);
-      }
-    });
-
-    // PDF Preview Dialog
-    const pdfModal = document.getElementById('pdfModal');
-    const pdfModalTitle = document.getElementById('pdfModalTitle');
-    const pdfModalFrame = document.getElementById('pdfModalFrame');
-    const pdfModalNewTab = document.getElementById('pdfModalNewTab');
-    const pdfModalDownload = document.getElementById('pdfModalDownload');
-    const closePdfModalBtn = document.getElementById('closePdfModalBtn');
-
-    enableLightDismissFallback(pdfModal);
-
-    window.openPdfModal = function(id) {
-      const item = data.find(d => d.id === id);
-      if (!item) return;
-      const encoded = encodeURI(item.path);
-      pdfModalTitle.textContent = item.name;
-      pdfModalFrame.src = encoded;
-      pdfModalNewTab.href = encoded;
-      pdfModalDownload.href = encoded;
-      pdfModal.showModal();
-    };
-
-    closePdfModalBtn.addEventListener('click', () => pdfModal.close());
-    pdfModal.addEventListener('close', () => {
-      pdfModalFrame.src = 'about:blank';
-    });
-
-    // Theme Toggle
-    const themeToggle = document.getElementById('themeToggle');
-    themeToggle.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-    });
-    if (localStorage.getItem('theme') === 'light') {
-      document.documentElement.classList.remove('dark');
-    }
-
-    // Search & Shortcuts
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle('hidden', !searchQuery);
-      renderCards();
-    });
-    clearSearchBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      searchQuery = '';
-      clearSearchBtn.classList.add('hidden');
-      renderCards();
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement !== searchInput && !codeModal.open && !pdfModal.open) {
-        e.preventDefault();
-        searchInput.focus();
-      } else if (e.key === 'Escape' && searchQuery && !codeModal.open && !pdfModal.open) {
-        searchInput.value = '';
-        searchQuery = '';
-        clearSearchBtn.classList.add('hidden');
-        renderCards();
-      }
-    });
-
-    // Subject Filters
-    document.querySelectorAll('.filter-subject').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-subject').forEach(b => {
-          b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm', 'shadow-indigo-500/20');
-          b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800', 'text-slate-700', 'dark:text-slate-300');
-        });
-        btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm', 'shadow-indigo-500/20');
-        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border-slate-200', 'dark:border-slate-800', 'text-slate-700', 'dark:text-slate-300');
-        currentSubject = btn.dataset.subject;
-        renderCards();
-      });
-    });
-
-    // Macro Filters
-    document.querySelectorAll('.filter-macro').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-macro').forEach(b => {
-          b.classList.remove('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900', 'shadow-sm', 'font-bold');
-          b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-semibold');
-        });
-        btn.classList.add('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900', 'shadow-sm', 'font-bold');
-        btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-semibold');
-        currentMacro = btn.dataset.macro;
-        renderCards();
-      });
-    });
-
-    // Type Filters
-    document.querySelectorAll('.filter-type').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-type').forEach(b => {
-          b.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-800', 'dark:text-slate-100', 'font-semibold');
-          b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300');
-        });
-        btn.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-800', 'dark:text-slate-100', 'font-semibold');
-        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300');
-        currentType = btn.dataset.type;
-        renderCards();
-      });
-    });
-
-    resetFiltersBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      searchQuery = '';
-      clearSearchBtn.classList.add('hidden');
-      currentSubject = 'all';
-      currentMacro = 'all';
-      currentType = 'all';
-      onlyFavorites = false;
-      updateFavUI();
-      document.querySelector('.filter-subject[data-subject="all"]').click();
-      document.querySelector('.filter-macro[data-macro="all"]').click();
-      document.querySelector('.filter-type[data-type="all"]').click();
-    });
-
-    // Back to top
-    window.addEventListener('scroll', () => {
-      backToTopBtn.classList.toggle('hidden', window.scrollY < 400);
-    }, { passive: true });
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Indice Navigation Drawer
-    const indexDrawer = document.getElementById('indexDrawer');
-    const indexDrawerOpen = document.getElementById('indexDrawerOpen');
-    const indexDrawerClose = document.getElementById('indexDrawerClose');
-    const indexDrawerList = document.getElementById('indexDrawerList');
-    const drawerScroller = indexDrawer.querySelector('.Drawer-scroller');
-    const drawerSheet = indexDrawer.querySelector('.Drawer-sheet');
-
-    function buildIndexDrawer() {
-      const subjectOrder = [
-        'Algebra Lineare',
-        'architettura degli elaboratori',
-        'Programmazione 1',
-        'Strutture Discrete'
+      const sections = [
+        { key: 'lucidi', title: 'Lucidi & Dispense Ufficiali', sub: 'Slide, handout e materiale teorico', icon: 'fa-book-open', bg: 'rgba(59,130,246,0.12)', color: '#3b82f6' },
+        { key: 'appunti', title: 'Appunti & Lezioni', sub: 'Note scritte e riassunti', icon: 'fa-pen-nib', bg: 'rgba(245,158,11,0.12)', color: '#f59e0b' },
+        { key: 'esercizi', title: 'Esercizi, Codice & Circuiti', sub: 'Esercizi svolti, Assembly ARM (.s), Logisim (.circ) e test', icon: 'fa-laptop-code', bg: 'rgba(16,185,129,0.12)', color: '#10b981' }
       ];
 
-      indexDrawerList.innerHTML = subjectOrder.map(subj => {
-        const items = data.filter(i => i.subject === subj);
+      sectionsContainer.innerHTML = sections.map(sec => {
+        const items = filtered.filter(i => i.macro === sec.key);
         if (items.length === 0) return '';
-        const meta = getSubjectMeta(subj);
-        const subjAnchor = `anchor-${subj}`.replace(/[^a-zA-Z0-9_-]/g, '_');
 
-        const catCounts = new Map();
-        for (const item of items) {
-          const cat = item.category || 'Generale';
-          catCounts.set(cat, (catCounts.get(cat) || 0) + 1);
-        }
-        const sortedCats = Array.from(catCounts.keys()).sort((a, b) => {
-          if (a === 'Generale') return -1;
-          if (b === 'Generale') return 1;
-          return naturalSort(a, b);
-        });
-
-        const catsHtml = sortedCats.map(cat => {
-          const catAnchor = `anchor-${subj}-${cat}`.replace(/[^a-zA-Z0-9_-]/g, '_');
-          const label = cat === 'Generale' ? 'File principali' : cat;
-          return `
-            <button type="button" onclick="navigateToIndexTarget('${subjAnchor}', '${catAnchor}')" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 hover:text-indigo-600 dark:hover:text-indigo-300 transition text-left">
-              <span class="flex items-center gap-2 truncate">
-                <i class="fa-regular fa-folder text-[11px] text-slate-400"></i>
-                <span class="truncate">${escapeHtml(label)}</span>
-              </span>
-              <span class="text-[10px] font-mono text-slate-400 shrink-0">${catCounts.get(cat)}</span>
-            </button>
-          `;
-        }).join('');
+        const contentHtml = state.view === 'grid'
+          ? `<div class="cards-grid">${items.map(renderCard).join('')}</div>`
+          : `<div class="cards-list">${items.map(renderRow).join('')}</div>`;
 
         return `
-          <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-2.5 space-y-1.5">
-            <button type="button" onclick="navigateToIndexTarget('${subjAnchor}', null)" class="w-full flex items-center justify-between gap-2 px-1.5 py-1 rounded-lg hover:bg-white dark:hover:bg-slate-900 transition text-left">
-              <span class="flex items-center gap-2 min-w-0">
-                <span class="w-6 h-6 rounded-md ${meta.accent} flex items-center justify-center text-xs shrink-0">
-                  <i class="fa-solid ${meta.icon}"></i>
-                </span>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(meta.name)}</span>
-              </span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">${items.length}</span>
-            </button>
-            <div class="pl-2 space-y-0.5 border-l border-slate-200 dark:border-slate-800 ml-3">
-              ${catsHtml}
+          <section class="section-block">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <div class="section-icon" style="background:${sec.bg}; color:${sec.color}">
+                  <i class="fa-solid ${sec.icon}"></i>
+                </div>
+                <div>
+                  <h3>${sec.title}</h3>
+                  <p>${sec.sub}</p>
+                </div>
+              </div>
+              <span class="section-badge">${items.length} file</span>
             </div>
-          </div>
+            ${contentHtml}
+          </section>
         `;
       }).join('');
     }
 
-    function openIndexDrawer() {
-      indexDrawer.showModal();
-      drawerScroller.scrollTo({ left: 0, behavior: 'auto' });
-    }
+    function renderCard(item) {
+      const subj = getSubjectMeta(item.subject);
+      const tMeta = getTypeMeta(item.type);
+      const isStarred = state.starred.includes(item.path);
+      const encodedPath = encodeURI(item.path);
 
-    function closeIndexDrawer() {
-      drawerScroller.scrollTo({ left: drawerScroller.offsetWidth, behavior: 'auto' });
-    }
-
-    const drawerVisibleThreshold = 1 / Math.max(window.innerWidth, 1);
-    const drawerObserver = new IntersectionObserver((entries) => {
-      const entry = entries.at(-1);
-      if (entry.intersectionRatio < drawerVisibleThreshold) {
-        if (indexDrawer.open) indexDrawer.close();
-        indexDrawerOpen.setAttribute('aria-expanded', 'false');
-      } else if (entry.intersectionRatio === 1) {
-        indexDrawerOpen.setAttribute('aria-expanded', 'true');
-      }
-    }, { root: indexDrawer, threshold: [drawerVisibleThreshold, 1] });
-    drawerObserver.observe(drawerSheet);
-
-    indexDrawerOpen.addEventListener('click', openIndexDrawer);
-    indexDrawerClose.addEventListener('click', closeIndexDrawer);
-    indexDrawer.addEventListener('click', (event) => {
-      if (!drawerSheet.contains(event.target)) closeIndexDrawer();
-    });
-    indexDrawer.addEventListener('cancel', (event) => {
-      if (event.cancelable) {
-        event.preventDefault();
-        closeIndexDrawer();
-      }
-    });
-
-    window.navigateToIndexTarget = function(subjAnchor, catAnchor) {
-      // Ensure subject & grouping make the target visible
-      if (groupMode !== 'subject') {
-        groupMode = 'subject';
-        localStorage.setItem('groupMode', groupMode);
-        updateGroupViewButtons();
-      }
-      if (currentSubject !== 'all' || currentMacro !== 'all' || currentType !== 'all' || onlyFavorites || searchQuery) {
-        resetFiltersBtn.click();
+      let actions = '';
+      if (item.type === 'assembly') {
+        actions = `
+          <button onclick="openPreview('${item.id}')" class="btn-primary-soft"><i class="fa-solid fa-code"></i> Vedi Codice</button>
+          <a href="${encodedPath}" download class="btn-ghost" title="Scarica"><i class="fa-solid fa-download"></i></a>
+        `;
+      } else if (item.type === 'pdf' || item.type === 'image') {
+        actions = `
+          <button onclick="openPreview('${item.id}')" class="btn-primary-soft"><i class="fa-solid fa-eye"></i> Anteprima</button>
+          <a href="${encodedPath}" target="_blank" class="btn-ghost" title="Apri in nuova scheda"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a href="${encodedPath}" download class="btn-ghost" title="Scarica"><i class="fa-solid fa-download"></i></a>
+        `;
       } else {
-        renderCards();
+        actions = `
+          <a href="${encodedPath}" download class="btn-primary-soft"><i class="fa-solid fa-download"></i> Scarica (${item.sizeFormatted})</a>
+        `;
       }
 
-      const subjEl = document.getElementById(subjAnchor);
-      if (subjEl && subjEl.tagName === 'DETAILS') {
-        subjEl.open = true;
-      }
-      const targetEl = (catAnchor && document.getElementById(catAnchor)) || subjEl;
+      return `
+        <article class="file-card">
+          <div>
+            <div class="card-top">
+              <span class="subj-tag ${subj.cls}"><i class="fa-solid ${subj.icon}"></i> ${subj.label}</span>
+              <button onclick="toggleStar('${item.path.replace(/'/g, "\\'")}', this)" class="star-btn ${isStarred ? 'starred' : ''}" title="Aggiungi ai preferiti">
+                <i class="${isStarred ? 'fa-solid' : 'fa-regular'} fa-star"></i>
+              </button>
+            </div>
+            <div class="card-body" style="margin-top:12px">
+              <div class="file-type-icon ${tMeta.cls}"><i class="fa-solid ${tMeta.icon}"></i></div>
+              <div class="file-info">
+                <div class="file-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
+                <div class="file-meta">
+                  <span>${tMeta.label}</span>
+                  <span>&bull;</span>
+                  <span>${item.sizeFormatted}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions">${actions}</div>
+        </article>
+      `;
+    }
 
-      closeIndexDrawer();
-      if (targetEl) {
-        setTimeout(() => {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          targetEl.classList.add('ring-2', 'ring-indigo-500/60', 'rounded-xl');
-          setTimeout(() => targetEl.classList.remove('ring-2', 'ring-indigo-500/60', 'rounded-xl'), 1400);
-        }, 180);
-      }
-    };
+    function renderRow(item) {
+      const subj = getSubjectMeta(item.subject);
+      const tMeta = getTypeMeta(item.type);
+      const isStarred = state.starred.includes(item.path);
+      const encodedPath = encodeURI(item.path);
 
-    // Initial render
-    updateStats();
-    updateFavUI();
-    updateGroupViewButtons();
-    buildIndexDrawer();
-    renderCards();
+      const previewBtn = (item.type === 'assembly' || item.type === 'pdf' || item.type === 'image')
+        ? `<button onclick="openPreview('${item.id}')" class="btn-primary-soft" style="flex:none; padding:5px 10px;"><i class="fa-solid fa-${item.type === 'assembly' ? 'code' : 'eye'}"></i> Apri</button>`
+        : '';
+
+      return `
+        <div class="list-row">
+          <div class="file-type-icon ${tMeta.cls}" style="width:32px; height:32px; font-size:13px;"><i class="fa-solid ${tMeta.icon}"></i></div>
+          <div style="min-width:0">
+            <div class="list-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
+            <div class="list-sub">${item.category !== 'Generale' ? item.category : subj.label}</div>
+          </div>
+          <div class="list-subj-col"><span class="subj-tag ${subj.cls}">${subj.label}</span></div>
+          <div class="list-size">${item.sizeFormatted}</div>
+          <div class="list-actions">
+            ${previewBtn}
+            <a href="${encodedPath}" download class="btn-ghost" title="Scarica"><i class="fa-solid fa-download"></i></a>
+            <button onclick="toggleStar('${item.path.replace(/'/g, "\\'")}', this)" class="star-btn ${isStarred ? 'starred' : ''}" title="Preferiti">
+              <i class="${isStarred ? 'fa-solid' : 'fa-regular'} fa-star"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Sidebar Navigation
+    function setActiveSidebar(el) {
+      document.querySelectorAll('.sidebar .nav-item').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      toggleDrawer(false);
+    }
+
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveSidebar(btn);
+        state.navMode = btn.dataset.nav;
+        state.subject = 'all';
+        state.macro = 'all';
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-subject]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveSidebar(btn);
+        state.navMode = 'subject';
+        state.subject = btn.dataset.subject;
+        state.macro = 'all';
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-macro-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveSidebar(btn);
+        state.navMode = 'macro';
+        state.subject = 'all';
+        state.macro = btn.dataset.macroNav;
+        render();
+      });
+    });
+
+    // Format Chips
+    document.querySelectorAll('#typeFilters .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#typeFilters .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        state.type = chip.dataset.type;
+        render();
+      });
+    });
+
+    // View Switcher
+    function setView(v) {
+      state.view = v;
+      localStorage.setItem('unict-view', v);
+      viewGridBtn.classList.toggle('active', v === 'grid');
+      viewListBtn.classList.toggle('active', v === 'list');
+      render();
+    }
+    viewGridBtn.addEventListener('click', () => setView('grid'));
+    viewListBtn.addEventListener('click', () => setView('list'));
+
+    // Sort & Search
+    sortSelect.addEventListener('change', (e) => { state.sort = e.target.value; render(); });
+    searchInput.addEventListener('input', (e) => { state.search = e.target.value; render(); });
+
+    // Keyboard Shortcuts (Ctrl+K / '/' to focus search, Esc to clear search when focused)
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        state.search = '';
+        render();
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.search = '';
+      state.type = 'all';
+      document.querySelectorAll('#typeFilters .chip').forEach(c => c.classList.toggle('active', c.dataset.type === 'all'));
+      document.querySelector('[data-nav="all"]').click();
+    });
+
+    // Init
+    updateSidebarCounts();
+    setView(state.view);
   </script>
 </body>
 </html>
