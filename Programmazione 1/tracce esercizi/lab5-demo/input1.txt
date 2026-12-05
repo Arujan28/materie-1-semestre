@@ -1,3 +1,0 @@
-C
-itvf
-cifrario simmetrico
