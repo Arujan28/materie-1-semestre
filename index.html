@@ -1158,6 +1158,11 @@
           <span>Aggiungi File</span>
         </button>
 
+        <button id="topNewZoneBtn" class="btn-ghost" style="padding:8px 12px; border:1px solid var(--border); font-weight:700;" title="Crea una nuova zona (fuori o dentro una materia)">
+          <i class="fa-solid fa-folder-plus" style="color:var(--accent)"></i>
+          <span>Nuova Zona</span>
+        </button>
+
         <button id="syncGithubBtn" class="btn-sync-gh" title="Invia i nuovi file su GitHub">
           <i class="fa-brands fa-github"></i>
           <span id="syncText">Sincronizza</span>
@@ -1371,8 +1376,12 @@
     </div>
     <div class="upload-body">
       <div class="form-field">
-        <label for="zoneNameInput">Nome della Zona / Materia</label>
-        <input id="zoneNameInput" type="text" class="form-input" placeholder="es. Analisi 1, Esami Passati, Progetti..." autofocus>
+        <label for="zoneNameInput">Nome della Zona</label>
+        <input id="zoneNameInput" type="text" class="form-input" placeholder="es. Analisi 1, Esami Passati, Simulazioni..." autofocus>
+      </div>
+      <div class="form-field">
+        <label for="zoneParentSelect">Dove vuoi crearla?</label>
+        <select id="zoneParentSelect" class="form-select"></select>
       </div>
       <div class="form-row">
         <div class="form-field">
@@ -1517,8 +1526,16 @@
     let hiddenPaths = JSON.parse(localStorage.getItem('unict-hidden-paths') || '[]');
     let localOverrides = JSON.parse(localStorage.getItem('unict-local-overrides') || '{}');
 
+    function getRootZones() {
+      return [...DEFAULT_ZONES, ...customZones.filter(z => !z.parent || z.parent === 'root')];
+    }
+
+    function getSubZones(parentId) {
+      return customZones.filter(z => z.parent === parentId);
+    }
+
     function getAllZones() {
-      return [...DEFAULT_ZONES, ...customZones];
+      return getRootZones();
     }
 
     function applyLocalOverrides() {
@@ -1531,11 +1548,29 @@
     }
     applyLocalOverrides();
 
+    function renderMacroOptions(selectEl, subjectId, selectedMacro) {
+      const defaults = [
+        { id: 'lucidi', label: '📖 Lucidi & Dispense' },
+        { id: 'appunti', label: '✍️ Appunti & Lezioni' },
+        { id: 'esercizi', label: '📝 Esercizi & Codice' }
+      ];
+      const subs = getSubZones(subjectId).map(z => ({ id: z.id, label: `📁 ${z.label}` }));
+      selectEl.innerHTML = [...defaults, ...subs].map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.label)}</option>`).join('');
+      if (selectedMacro && [...defaults, ...subs].some(m => m.id === selectedMacro)) {
+        selectEl.value = selectedMacro;
+      }
+    }
+
     function renderZoneOptions() {
-      const zones = getAllZones();
+      const zones = getRootZones();
       const opts = zones.map(z => `<option value="${escapeHtml(z.id)}">${escapeHtml(z.label)}</option>`).join('');
       document.getElementById('uploadSubject').innerHTML = opts;
       document.getElementById('moveSubject').innerHTML = opts;
+      const parentSelect = document.getElementById('zoneParentSelect');
+      if (parentSelect) {
+        parentSelect.innerHTML = `<option value="root">🌐 Fuori (Nuova sezione principale)</option>` +
+          zones.map(z => `<option value="${escapeHtml(z.id)}">📂 Dentro: ${escapeHtml(z.label)}</option>`).join('');
+      }
     }
 
     // Counts & Sidebar Zones
@@ -1548,17 +1583,34 @@
       document.getElementById('countEsercizi').textContent = visibleData.filter(d => d.macro === 'esercizi').length;
 
       const listEl = document.getElementById('subjectsNavList');
-      listEl.innerHTML = getAllZones().map(z => {
+      listEl.innerHTML = getRootZones().map(z => {
         const cnt = visibleData.filter(d => d.subject === z.id).length;
-        const isActive = state.navMode === 'subject' && state.subject === z.id;
-        const delBtn = !z.builtin && cnt === 0
-          ? `<span class="zone-del-btn" onclick="event.stopPropagation(); deleteCustomZone('${z.id.replace(/'/g, "\\'")}')" title="Elimina zona vuota"><i class="fa-solid fa-xmark"></i></span>`
+        const isActive = state.navMode === 'subject' && state.subject === z.id && state.macro === 'all';
+        const subs = getSubZones(z.id);
+        const delBtn = !z.builtin && cnt === 0 && subs.length === 0
+          ? `<span class="zone-del-btn" onclick="event.stopPropagation(); deleteCustomZone('${z.id.replace(/'/g, "\\'")}', 'root')" title="Elimina zona vuota"><i class="fa-solid fa-xmark"></i></span>`
           : '';
+
+        const subHtml = subs.map(sz => {
+          const subCnt = visibleData.filter(d => d.subject === z.id && d.macro === sz.id).length;
+          const isSubActive = state.navMode === 'subject' && state.subject === z.id && state.macro === sz.id;
+          const subDel = subCnt === 0
+            ? `<span class="zone-del-btn" onclick="event.stopPropagation(); deleteCustomZone('${sz.id.replace(/'/g, "\\'")}', '${z.id.replace(/'/g, "\\'")}')" title="Elimina sotto-zona vuota"><i class="fa-solid fa-xmark"></i></span>`
+            : '';
+          return `
+            <button class="nav-item ${isSubActive ? 'active' : ''}" data-subzone="${escapeHtml(sz.id)}" data-parent="${escapeHtml(z.id)}" style="padding-left:28px; font-size:12.5px;">
+              <span class="nav-item-left"><i class="fa-solid ${sz.icon}" style="color:${sz.color}; font-size:11.5px;"></i><span>${escapeHtml(sz.label)}</span></span>
+              <span style="display:flex; align-items:center; gap:4px;">${subDel}<span class="nav-count">${subCnt}</span></span>
+            </button>
+          `;
+        }).join('');
+
         return `
           <button class="nav-item ${isActive ? 'active' : ''}" data-subject="${escapeHtml(z.id)}">
             <span class="nav-item-left"><i class="fa-solid ${z.icon}" style="color:${z.color}"></i><span>${escapeHtml(z.label)}</span></span>
             <span style="display:flex; align-items:center; gap:4px;">${delBtn}<span class="nav-count">${cnt}</span></span>
           </button>
+          ${subHtml}
         `;
       }).join('');
 
@@ -1568,6 +1620,16 @@
           state.navMode = 'subject';
           state.subject = btn.dataset.subject;
           state.macro = 'all';
+          render();
+        });
+      });
+
+      listEl.querySelectorAll('[data-subzone]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setActiveSidebar(btn);
+          state.navMode = 'subject';
+          state.subject = btn.dataset.parent;
+          state.macro = btn.dataset.subzone;
           render();
         });
       });
@@ -1677,10 +1739,15 @@
       const appunti = filtered.filter(d => d.macro === 'appunti').length;
       const esercizi = filtered.filter(d => d.macro === 'esercizi').length;
 
+      const subZoneAction = state.subject !== 'all'
+        ? `<button onclick="openZoneCreator('${state.subject.replace(/'/g, "\\'")}')" class="stat-chip" style="background:var(--accent-soft); color:var(--accent-text); border-color:transparent;"><i class="fa-solid fa-folder-plus"></i> + Sotto-zona qui</button>`
+        : `<button onclick="openZoneCreator('root')" class="stat-chip" style="background:var(--accent-soft); color:var(--accent-text); border-color:transparent;"><i class="fa-solid fa-folder-plus"></i> + Nuova Zona</button>`;
+
       bannerStats.innerHTML = `
         <div class="stat-chip"><i class="fa-solid fa-book-open" style="color:#3b82f6"></i> ${lucidi} Lucidi</div>
         <div class="stat-chip"><i class="fa-solid fa-pen-nib" style="color:#f59e0b"></i> ${appunti} Appunti</div>
         <div class="stat-chip"><i class="fa-solid fa-laptop-code" style="color:#10b981"></i> ${esercizi} Esercizi</div>
+        ${subZoneAction}
       `;
     }
 
@@ -1720,11 +1787,24 @@
       }
       emptyState.classList.add('hidden');
 
-      const sections = [
+      const baseSections = [
         { key: 'lucidi', title: 'Lucidi & Dispense Ufficiali', sub: 'Slide, handout e materiale teorico', icon: 'fa-book-open', bg: 'rgba(59,130,246,0.12)', color: '#3b82f6' },
         { key: 'appunti', title: 'Appunti & Lezioni', sub: 'Note scritte e riassunti', icon: 'fa-pen-nib', bg: 'rgba(245,158,11,0.12)', color: '#f59e0b' },
         { key: 'esercizi', title: 'Esercizi, Codice & Circuiti', sub: 'Esercizi svolti, Assembly ARM (.s), Logisim (.circ) e test', icon: 'fa-laptop-code', bg: 'rgba(16,185,129,0.12)', color: '#10b981' }
       ];
+
+      const customSubSections = customZones
+        .filter(z => z.parent && z.parent !== 'root')
+        .map(z => ({
+          key: z.id,
+          title: z.label,
+          sub: `Sotto-zona di ${getSubjectMeta(z.parent).label}`,
+          icon: z.icon,
+          bg: `color-mix(in srgb, ${z.color} 14%, transparent)`,
+          color: z.color
+        }));
+
+      const sections = [...baseSections, ...customSubSections];
 
       sectionsContainer.innerHTML = sections.map(sec => {
         const items = filtered.filter(i => i.macro === sec.key);
@@ -2008,14 +2088,19 @@
     loadBrowserFiles();
 
     openUploadBtn.addEventListener('click', () => {
+      renderZoneOptions();
       if (state.subject !== 'all') uploadSubject.value = state.subject;
-      if (state.macro !== 'all') uploadMacro.value = state.macro;
+      renderMacroOptions(uploadMacro, uploadSubject.value, state.macro !== 'all' ? state.macro : 'lucidi');
       pendingFiles = [];
       selectedFilesList.innerHTML = '';
       confirmUploadBtn.disabled = true;
       confirmUploadBtn.style.opacity = '0.5';
       confirmUploadBtn.style.cursor = 'not-allowed';
       uploadDialog.showModal();
+    });
+
+    uploadSubject.addEventListener('change', () => {
+      renderMacroOptions(uploadMacro, uploadSubject.value, uploadMacro.value);
     });
 
     dropzone.addEventListener('click', () => fileInput.click());
@@ -2208,9 +2293,13 @@
       moveFileName.textContent = item.name;
       renderZoneOptions();
       moveSubject.value = item.subject;
-      moveMacro.value = item.macro;
+      renderMacroOptions(moveMacro, item.subject, item.macro);
       moveDialog.showModal();
     };
+
+    moveSubject.addEventListener('change', () => {
+      renderMacroOptions(moveMacro, moveSubject.value, moveMacro.value);
+    });
 
     confirmMoveBtn.addEventListener('click', async () => {
       const item = data.find(d => d.id === activeMoveId);
@@ -2286,10 +2375,18 @@
       }
     });
 
-    openZoneDialogBtn.addEventListener('click', () => {
+    const zoneParentSelect = document.getElementById('zoneParentSelect');
+    const topNewZoneBtn = document.getElementById('topNewZoneBtn');
+
+    window.openZoneCreator = function(defaultParent) {
+      renderZoneOptions();
       zoneNameInput.value = '';
+      zoneParentSelect.value = defaultParent || (state.subject !== 'all' ? state.subject : 'root');
       zoneDialog.showModal();
-    });
+    };
+
+    openZoneDialogBtn.addEventListener('click', () => openZoneCreator('root'));
+    topNewZoneBtn.addEventListener('click', () => openZoneCreator(state.subject !== 'all' ? state.subject : 'root'));
 
     async function saveCustomZones() {
       localStorage.setItem('unict-custom-zones', JSON.stringify(customZones));
@@ -2304,31 +2401,38 @@
 
     confirmZoneBtn.addEventListener('click', async () => {
       const name = zoneNameInput.value.trim();
+      const parent = zoneParentSelect.value || 'root';
       if (!name) return;
-      if (getAllZones().some(z => z.id.toLowerCase() === name.toLowerCase())) {
+      const duplicate = parent === 'root'
+        ? getRootZones().some(z => z.id.toLowerCase() === name.toLowerCase())
+        : getSubZones(parent).some(z => z.id.toLowerCase() === name.toLowerCase());
+      if (duplicate) {
         zoneDialog.close();
         return;
       }
       customZones.push({
         id: name,
         label: name,
+        parent,
         cls: '',
         icon: zoneIconSelect.value,
         color: zoneColorSelect.value,
-        desc: `Materiali salvati nella zona "${name}".`,
+        desc: parent === 'root' ? `Materiali salvati nella zona "${name}".` : `Sotto-zona di ${getSubjectMeta(parent).label}.`,
         builtin: false
       });
       await saveCustomZones();
       updateSidebarCounts();
+      render();
       zoneDialog.close();
     });
 
-    window.deleteCustomZone = async function(zoneId) {
-      customZones = customZones.filter(z => z.id !== zoneId);
+    window.deleteCustomZone = async function(zoneId, parent) {
+      customZones = customZones.filter(z => !(z.id === zoneId && (z.parent || 'root') === (parent || 'root')));
       await saveCustomZones();
-      if (state.subject === zoneId) {
+      if (state.subject === zoneId || state.macro === zoneId) {
         state.navMode = 'all';
         state.subject = 'all';
+        state.macro = 'all';
       }
       updateSidebarCounts();
       render();

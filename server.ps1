@@ -6,6 +6,12 @@ $Root = $PSScriptRoot
 if (-not $Root) { $Root = Split-Path -Parent $MyInvocation.MyCommand.Path }
 
 function Update-DataJs {
+    $zonesFile = Join-Path $Root "zones.json"
+    $customZones = @()
+    if (Test-Path $zonesFile) {
+        try { $customZones = [System.IO.File]::ReadAllText($zonesFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json } catch {}
+    }
+
     $files = Get-ChildItem -Path $Root -Recurse -File | Where-Object {
         $_.Extension -ne ".lnk" -and
         $_.Name -notin @(".gitattributes", "data.json", "data.js", "zones.json", "index.html", "README.md", ".gitignore", "server.ps1", "Avvia_Portale.bat") -and
@@ -23,7 +29,12 @@ function Update-DataJs {
         $macroLabel = "Lucidi & Dispense"
         $macroIcon = "fa-book-open"
 
-        if ($dirName -eq "Esercizi" -or $f.Extension -eq ".s" -or $f.Extension -eq ".circ") {
+        $matchedSub = $customZones | Where-Object { $_.parent -eq $subject -and ($_.id -eq $dirName -or $_.label -eq $dirName) } | Select-Object -First 1
+        if ($matchedSub) {
+            $macro = $matchedSub.id
+            $macroLabel = $matchedSub.label
+            $macroIcon = $matchedSub.icon
+        } elseif ($dirName -eq "Esercizi" -or $f.Extension -eq ".s" -or $f.Extension -eq ".circ") {
             $macro = "esercizi"
             $macroLabel = "Esercizi & Pratica"
             $macroIcon = "fa-laptop-code"
@@ -88,6 +99,10 @@ function Update-DataJs {
 function Resolve-TargetDir($subject, $macro, $ext) {
     $safeSubject = $subject -replace '[<>:"/\\|?*]', '_'
     $targetDir = Join-Path $Root $safeSubject
+    if ($macro -notin @("lucidi", "appunti", "esercizi")) {
+        $safeSub = $macro -replace '[<>:"/\\|?*]', '_'
+        return (Join-Path $targetDir $safeSub)
+    }
     if ($safeSubject -eq "architettura degli elaboratori") {
         if ($ext -eq ".s") { $targetDir = Join-Path $targetDir "assembly" }
         elseif ($ext -eq ".circ") { $targetDir = Join-Path $targetDir "Logism" }
@@ -167,7 +182,13 @@ try {
                 $zonesFile = Join-Path $Root "zones.json"
                 [System.IO.File]::WriteAllText($zonesFile, $rawJson, [System.Text.Encoding]::UTF8)
                 foreach ($z in $zones) {
-                    $zDir = Join-Path $Root ($z.id -replace '[<>:"/\\|?*]', '_')
+                    $safeId = $z.id -replace '[<>:"/\\|?*]', '_'
+                    $zDir = if ($z.parent -and $z.parent -ne "root") {
+                        $safeParent = $z.parent -replace '[<>:"/\\|?*]', '_'
+                        Join-Path (Join-Path $Root $safeParent) $safeId
+                    } else {
+                        Join-Path $Root $safeId
+                    }
                     if (-not (Test-Path $zDir)) { New-Item -ItemType Directory -Path $zDir -Force | Out-Null }
                 }
                 $payload = [System.Text.Encoding]::UTF8.GetBytes('{"ok":true}')
