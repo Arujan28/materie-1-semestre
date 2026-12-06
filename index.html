@@ -1126,6 +1126,24 @@
           </button>
         </div>
       </div>
+
+      <div>
+        <div class="nav-group-title">Link Utili</div>
+        <div class="nav-list">
+          <a href="https://finocchiaroale.github.io/UNIVERSITA-/" target="_blank" rel="noopener" class="nav-item">
+            <span class="nav-item-left"><i class="fa-solid fa-book" style="color:#10b981"></i><span>Manuale C11 (Prog 1)</span></span>
+            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px; color:var(--text-muted)"></i>
+          </a>
+          <a href="https://finocchiaroale.github.io/UNIVERSITA-/algebra-lineare/" target="_blank" rel="noopener" class="nav-item">
+            <span class="nav-item-left"><i class="fa-solid fa-square-root-variable" style="color:#a855f7"></i><span>Manuale Algebra</span></span>
+            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px; color:var(--text-muted)"></i>
+          </a>
+          <a href="https://antoninofurnari.github.io/prog1-2627/" target="_blank" rel="noopener" class="nav-item">
+            <span class="nav-item-left"><i class="fa-solid fa-chalkboard-user" style="color:#0ea5e9"></i><span>Sito Prof. Furnari</span></span>
+            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px; color:var(--text-muted)"></i>
+          </a>
+        </div>
+      </div>
     </nav>
 
     <div class="sidebar-footer">
@@ -1721,10 +1739,23 @@
         ? `<button onclick="openZoneCreator('${state.subject.replace(/'/g, "\\'")}')" class="stat-chip" style="background:var(--accent-soft); color:var(--accent-text); border-color:transparent;"><i class="fa-solid fa-folder-plus"></i> + Sotto-zona qui</button>`
         : `<button onclick="openZoneCreator('root')" class="stat-chip" style="background:var(--accent-soft); color:var(--accent-text); border-color:transparent;"><i class="fa-solid fa-folder-plus"></i> + Nuova Zona</button>`;
 
+      let quickLinks = '';
+      if (state.subject === 'Programmazione 1') {
+        quickLinks = `
+          <a href="https://finocchiaroale.github.io/UNIVERSITA-/" target="_blank" rel="noopener" class="stat-chip" style="color:#10b981;"><i class="fa-solid fa-book"></i> Manuale C11</a>
+          <a href="https://antoninofurnari.github.io/prog1-2627/" target="_blank" rel="noopener" class="stat-chip" style="color:#0ea5e9;"><i class="fa-solid fa-chalkboard-user"></i> Sito Prof. Furnari</a>
+        `;
+      } else if (state.subject === 'Algebra Lineare') {
+        quickLinks = `
+          <a href="https://finocchiaroale.github.io/UNIVERSITA-/algebra-lineare/" target="_blank" rel="noopener" class="stat-chip" style="color:#a855f7;"><i class="fa-solid fa-book"></i> Manuale Algebra</a>
+        `;
+      }
+
       bannerStats.innerHTML = `
         <div class="stat-chip"><i class="fa-solid fa-book-open" style="color:#3b82f6"></i> ${lucidi} Lucidi</div>
         <div class="stat-chip"><i class="fa-solid fa-pen-nib" style="color:#f59e0b"></i> ${appunti} Appunti</div>
         <div class="stat-chip"><i class="fa-solid fa-laptop-code" style="color:#10b981"></i> ${esercizi} Esercizi</div>
+        ${quickLinks}
         ${subZoneAction}
       `;
 
