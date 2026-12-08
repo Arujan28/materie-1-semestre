@@ -1,6 +1,6 @@
 [
   {
-    "id": "e709167d",
+    "id": "2e355480",
     "subject": "Algebra Lineare",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -16,7 +16,7 @@
     "code": ""
   },
   {
-    "id": "2520ea94",
+    "id": "f34318e4",
     "subject": "Algebra Lineare",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -32,7 +32,7 @@
     "code": ""
   },
   {
-    "id": "23c038f2",
+    "id": "3ecd88ce",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -48,7 +48,7 @@
     "code": ""
   },
   {
-    "id": "6cbd3aa2",
+    "id": "770eda0b",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -64,7 +64,7 @@
     "code": ""
   },
   {
-    "id": "434a8b74",
+    "id": "53a5b0c8",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -80,7 +80,7 @@
     "code": ""
   },
   {
-    "id": "bcb20f64",
+    "id": "875c376b",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -96,7 +96,23 @@
     "code": ""
   },
   {
-    "id": "42dcf5ae",
+    "id": "dc3c55ed",
+    "subject": "Algebra Lineare",
+    "macro": "appunti",
+    "macroLabel": "Appunti & Lezioni",
+    "macroIcon": "fa-pen-nib",
+    "category": "Appunti",
+    "name": "Simulazione_Esame_Algebra_16_Dicembre.pdf",
+    "title": "Simulazione Esame Algebra 16 Dicembre",
+    "path": "Algebra Lineare/Appunti/Simulazione_Esame_Algebra_16_Dicembre.pdf",
+    "sizeKB": 220.8,
+    "sizeFormatted": "221 KB",
+    "ext": ".pdf",
+    "type": "pdf",
+    "code": ""
+  },
+  {
+    "id": "5c85512b",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -112,7 +128,7 @@
     "code": ""
   },
   {
-    "id": "858a6afb",
+    "id": "0eed4891",
     "subject": "Algebra Lineare",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -128,7 +144,7 @@
     "code": ""
   },
   {
-    "id": "1c26415b",
+    "id": "33846f39",
     "subject": "Algebra Lineare",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -144,7 +160,7 @@
     "code": ""
   },
   {
-    "id": "1b05683c",
+    "id": "4419536b",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -160,7 +176,7 @@
     "code": ""
   },
   {
-    "id": "71871daf",
+    "id": "63a1f653",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -176,7 +192,7 @@
     "code": ""
   },
   {
-    "id": "3695c518",
+    "id": "487009af",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -192,7 +208,7 @@
     "code": ""
   },
   {
-    "id": "97eeae7c",
+    "id": "9ddf4d93",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -208,7 +224,7 @@
     "code": ""
   },
   {
-    "id": "6109274c",
+    "id": "17ffcb4e",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -224,7 +240,7 @@
     "code": ""
   },
   {
-    "id": "8b133f98",
+    "id": "58afecda",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -240,7 +256,7 @@
     "code": ""
   },
   {
-    "id": "89eb5d4b",
+    "id": "6cbd4861",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -256,7 +272,7 @@
     "code": ""
   },
   {
-    "id": "f41dd5fb",
+    "id": "629416fa",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -272,7 +288,7 @@
     "code": ""
   },
   {
-    "id": "659f2c66",
+    "id": "e61b7f1e",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -288,7 +304,7 @@
     "code": ""
   },
   {
-    "id": "0b10ac1d",
+    "id": "fe73f973",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -304,7 +320,7 @@
     "code": ""
   },
   {
-    "id": "5b164e47",
+    "id": "905a3313",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -320,7 +336,7 @@
     "code": ""
   },
   {
-    "id": "edd7a1d9",
+    "id": "b93b4473",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -336,7 +352,7 @@
     "code": ""
   },
   {
-    "id": "cb25d93f",
+    "id": "3a3a4eb7",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -352,7 +368,7 @@
     "code": ""
   },
   {
-    "id": "344e467f",
+    "id": "469ac702",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -368,7 +384,7 @@
     "code": ""
   },
   {
-    "id": "5d6cd089",
+    "id": "eac621e9",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -384,7 +400,7 @@
     "code": ""
   },
   {
-    "id": "5d9ec581",
+    "id": "5e811034",
     "subject": "Algebra Lineare",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -400,7 +416,7 @@
     "code": ""
   },
   {
-    "id": "16afc3f1",
+    "id": "0e1d2dba",
     "subject": "Programmazione 1",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -416,7 +432,7 @@
     "code": ""
   },
   {
-    "id": "ab6144ac",
+    "id": "fc26b0f5",
     "subject": "Programmazione 1",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -432,7 +448,7 @@
     "code": ""
   },
   {
-    "id": "e67351fd",
+    "id": "7ed7d1b7",
     "subject": "Programmazione 1",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -448,7 +464,7 @@
     "code": ""
   },
   {
-    "id": "0bed3064",
+    "id": "5170bccb",
     "subject": "Programmazione 1",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -464,7 +480,7 @@
     "code": ""
   },
   {
-    "id": "ec59ef46",
+    "id": "a11b863b",
     "subject": "Programmazione 1",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -480,7 +496,7 @@
     "code": ""
   },
   {
-    "id": "88f55890",
+    "id": "f8cefbd1",
     "subject": "Programmazione 1",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -496,7 +512,7 @@
     "code": ""
   },
   {
-    "id": "825ceebb",
+    "id": "6c53c5e6",
     "subject": "Programmazione 1",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -512,7 +528,7 @@
     "code": ""
   },
   {
-    "id": "cb9fab13",
+    "id": "8243d415",
     "subject": "Programmazione 1",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -528,7 +544,7 @@
     "code": ""
   },
   {
-    "id": "6826988d",
+    "id": "26e16e6f",
     "subject": "Programmazione 1",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -544,7 +560,7 @@
     "code": ""
   },
   {
-    "id": "0ff4bde7",
+    "id": "1b09be9b",
     "subject": "Programmazione 1",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -560,7 +576,7 @@
     "code": ""
   },
   {
-    "id": "073187be",
+    "id": "3a1824c0",
     "subject": "Programmazione 1",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -576,7 +592,7 @@
     "code": ""
   },
   {
-    "id": "ebfc63e0",
+    "id": "0503d06e",
     "subject": "Programmazione 1",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -592,7 +608,7 @@
     "code": ""
   },
   {
-    "id": "70929a0e",
+    "id": "5e0bdd6b",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -608,7 +624,7 @@
     "code": ""
   },
   {
-    "id": "9b65be79",
+    "id": "25965476",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -624,7 +640,7 @@
     "code": ""
   },
   {
-    "id": "a6a18621",
+    "id": "2b120ffd",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -640,7 +656,7 @@
     "code": ""
   },
   {
-    "id": "53e32ec1",
+    "id": "5c79b1e1",
     "subject": "Strutture Discrete",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -656,7 +672,7 @@
     "code": ""
   },
   {
-    "id": "7592a7ff",
+    "id": "2e549f12",
     "subject": "Strutture Discrete",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -672,7 +688,7 @@
     "code": ""
   },
   {
-    "id": "51149208",
+    "id": "afece86e",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -688,7 +704,7 @@
     "code": ""
   },
   {
-    "id": "be7256c4",
+    "id": "eac5ae0a",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -704,7 +720,7 @@
     "code": ""
   },
   {
-    "id": "796cc82f",
+    "id": "c37b8b1c",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -720,7 +736,7 @@
     "code": ""
   },
   {
-    "id": "74c2ecaa",
+    "id": "7f0d000f",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -736,7 +752,7 @@
     "code": ""
   },
   {
-    "id": "a0ff30b5",
+    "id": "4b911a9c",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -752,7 +768,7 @@
     "code": ""
   },
   {
-    "id": "c5ca50ba",
+    "id": "1096c1b6",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -768,7 +784,7 @@
     "code": ""
   },
   {
-    "id": "5d65a51b",
+    "id": "2e785b7e",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -784,7 +800,7 @@
     "code": ""
   },
   {
-    "id": "d3412b81",
+    "id": "661800e7",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -800,7 +816,7 @@
     "code": ""
   },
   {
-    "id": "11845010",
+    "id": "4eb765d8",
     "subject": "Strutture Discrete",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -816,7 +832,7 @@
     "code": ""
   },
   {
-    "id": "930246ad",
+    "id": "14558a15",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -832,7 +848,7 @@
     "code": ""
   },
   {
-    "id": "c97776a1",
+    "id": "4e43f386",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -848,7 +864,7 @@
     "code": ""
   },
   {
-    "id": "5eaa28d1",
+    "id": "95b17f22",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -864,7 +880,7 @@
     "code": ""
   },
   {
-    "id": "8a0742e8",
+    "id": "fa16364d",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -880,7 +896,7 @@
     "code": ""
   },
   {
-    "id": "6cad7afa",
+    "id": "a90d213b",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -896,7 +912,7 @@
     "code": ""
   },
   {
-    "id": "03426a85",
+    "id": "15ac3a77",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -912,7 +928,7 @@
     "code": ""
   },
   {
-    "id": "06787a67",
+    "id": "54c067c7",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -928,7 +944,7 @@
     "code": ""
   },
   {
-    "id": "9c41046a",
+    "id": "7e5575d8",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -944,7 +960,7 @@
     "code": ""
   },
   {
-    "id": "b1cb154e",
+    "id": "531ff559",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -960,7 +976,7 @@
     "code": ""
   },
   {
-    "id": "f18d7063",
+    "id": "43ac15fd",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -976,7 +992,7 @@
     "code": ""
   },
   {
-    "id": "5e35c0f9",
+    "id": "51f7a1f1",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -992,7 +1008,7 @@
     "code": ""
   },
   {
-    "id": "8cf46f10",
+    "id": "739049f7",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1008,7 +1024,7 @@
     "code": ""
   },
   {
-    "id": "ebcbfe97",
+    "id": "872b1691",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1024,7 +1040,7 @@
     "code": ""
   },
   {
-    "id": "f8960d0d",
+    "id": "fe3e594c",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1040,7 +1056,7 @@
     "code": ""
   },
   {
-    "id": "e4574753",
+    "id": "a05e8b45",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1056,7 +1072,7 @@
     "code": ""
   },
   {
-    "id": "096403e5",
+    "id": "9c91bd57",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1072,7 +1088,7 @@
     "code": ""
   },
   {
-    "id": "3aa124af",
+    "id": "57bdecf1",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1088,7 +1104,7 @@
     "code": ""
   },
   {
-    "id": "3b81d4f1",
+    "id": "213c4999",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1104,7 +1120,7 @@
     "code": ""
   },
   {
-    "id": "274abaca",
+    "id": "c22c06b8",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1120,7 +1136,7 @@
     "code": ""
   },
   {
-    "id": "b5d34060",
+    "id": "6accace2",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1136,7 +1152,7 @@
     "code": ""
   },
   {
-    "id": "98687eb5",
+    "id": "e0c6306d",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1152,7 +1168,7 @@
     "code": ""
   },
   {
-    "id": "0920c60c",
+    "id": "3927951c",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1168,7 +1184,7 @@
     "code": ""
   },
   {
-    "id": "5faa8885",
+    "id": "598947ff",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1184,7 +1200,7 @@
     "code": ""
   },
   {
-    "id": "707130f4",
+    "id": "f769761e",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1200,7 +1216,7 @@
     "code": ""
   },
   {
-    "id": "a4fd6181",
+    "id": "a0a35076",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1216,7 +1232,7 @@
     "code": ""
   },
   {
-    "id": "24a5a046",
+    "id": "8e915453",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1232,7 +1248,7 @@
     "code": ""
   },
   {
-    "id": "e5addac8",
+    "id": "2e530853",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -1248,7 +1264,7 @@
     "code": ""
   },
   {
-    "id": "95606b0e",
+    "id": "3aed9421",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -1264,7 +1280,7 @@
     "code": ""
   },
   {
-    "id": "6cfa62cf",
+    "id": "be5b59c8",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -1280,7 +1296,7 @@
     "code": ""
   },
   {
-    "id": "ec7dbaf9",
+    "id": "8577f464",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -1296,7 +1312,7 @@
     "code": ""
   },
   {
-    "id": "2d6c8306",
+    "id": "bfd6f014",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -1312,7 +1328,7 @@
     "code": ""
   },
   {
-    "id": "d7a10b78",
+    "id": "f724c7f8",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1328,7 +1344,7 @@
     "code": ""
   },
   {
-    "id": "c4422d3f",
+    "id": "f9551957",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -1344,7 +1360,7 @@
     "code": ""
   },
   {
-    "id": "15b43a66",
+    "id": "8960707e",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -1360,7 +1376,7 @@
     "code": ""
   },
   {
-    "id": "6606acad",
+    "id": "ab62033e",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -1376,7 +1392,7 @@
     "code": ""
   },
   {
-    "id": "72192094",
+    "id": "eba9c4f5",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -1392,7 +1408,7 @@
     "code": ""
   },
   {
-    "id": "99c4beaf",
+    "id": "342b8bfa",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -1408,7 +1424,7 @@
     "code": ""
   },
   {
-    "id": "f349f959",
+    "id": "8c2c1206",
     "subject": "architettura degli elaboratori",
     "macro": "lucidi",
     "macroLabel": "Lucidi & Dispense",
@@ -1424,7 +1440,7 @@
     "code": ""
   },
   {
-    "id": "d2b11e8c",
+    "id": "f6a4d0d9",
     "subject": "architettura degli elaboratori",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -1440,7 +1456,7 @@
     "code": ""
   },
   {
-    "id": "7f389a2f",
+    "id": "87cdd401",
     "subject": "architettura degli elaboratori",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -1456,7 +1472,7 @@
     "code": ""
   },
   {
-    "id": "b80c108e",
+    "id": "28705944",
     "subject": "architettura degli elaboratori",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -1472,7 +1488,7 @@
     "code": ""
   },
   {
-    "id": "547bfbcc",
+    "id": "7db8487c",
     "subject": "architettura degli elaboratori",
     "macro": "appunti",
     "macroLabel": "Appunti & Lezioni",
@@ -1488,7 +1504,7 @@
     "code": ""
   },
   {
-    "id": "5739a575",
+    "id": "1c8a3bef",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1504,7 +1520,7 @@
     "code": "; MCD TRA DUE NUMERI\n             mov     r0, #25\n             mov     r1, #5\n\n\nmcd_loop     \n             cmp     r0, r1\n             beq     end_loop\n\n             cmp     r0, r1\n             bgt     a_maggiore_b\n             ;       se siamo qui allora R0 < R1\n             sub     r1,r1,r0\n             b       mcd_loop\n\na_maggiore_b \n             ;se     siamo qui allora R0 > R1\n             sub     r0,r0,r1\n             b       mcd_loop\n\n\nend_loop     "
   },
   {
-    "id": "4b8dd39e",
+    "id": "74acfb28",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1520,7 +1536,7 @@
     "code": "\n                mov     r0, #10\n\nloop            \n                ;       condizione <--- termina il ciclo se r0 == 0\n                cmp     r0, #0\n                beq     fuori_dal_ciclo\n\n                sub     r0,r0,#1\n                b       loop\n\nfuori_dal_ciclo "
   },
   {
-    "id": "747ff52f",
+    "id": "eb528de5",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1536,7 +1552,7 @@
     "code": "                  ;       Sia dato un vettori di interi a 32 bit di cui `e nota anche la lunghezza.\n                  ;       1. Generare un nuovo vettore contenente gli elementi del vettore originario compresi\n                  ;       all’interno di un intervallo [low, high] definibile tramite due costanti;\n                  ;       2. Calcolare il minimo e il massimo del vettore generato e memorizzare il risultato in\n                  ;       un’apposita locazione di memoria.\n\nvettore_1         dcd     33,45,12,9,3,6,18\nvettore_2         fill    4*8\n\n\n                  mov     r0,#7 ; n-elementi del vettore_1\n\n                  mov     r1,#10 ; costante low\n                  mov     r2,#43 ; costante high\n\n                  mov     r3,#vettore_1 ; assegnamo a r3 indirizzo del primo elemento del vettore\n\n\n                  mov     r5,#vettore_2\n                  mov     r6,#0 ; contatore lunghezza del vettore_2\n\nloop              \n                  cmp     r0,#0 ;appena arriva a zero usciamo dal loop\n                  beq     controllo_max_min\n\n                  ldr     r4,[r3],#4 ; assegnamo il valore presente nella prima posizione ;incrementiamo di un elemento\n\n                  cmp     r4,r1 ; confronto se r4 è minore di low\n                  blt     skip ; se soddisfa la condizione va dentro skip\n\n                  cmp     r4,r2 ; confronto se r4 è maggiore di high\n                  bgt     skip ; ; se soddisfa la condizione va dentro skip\n\n                  str     r4,[r5],#4 ; prendo i valori che passano e li metto dentro vettore_2\n                  add     r6,r6,#1 ; incremneto per sapere alal fine la lunghezza di vettore_2\n\n\nskip              ;       andra semplicemente a decremnetare il nostro contatore e riportarci dentro il nostro loop\n\n                  sub     r0,r0,#1\n                  b       loop\n\n\ncontrollo_max_min \n\n\nmax               fill    4\nmin               fill    4\n                  mov     r0,#vettore_2 ; riutilizziamo r0 (salvera indirizzo del primo elemento) per partire dal primo elemento di vettore_2\n                  ldr     r9,[r0] ; utlizziamo r9 e salviamo il primo valore di vettore_2\n                  mov     r7, r9 ; max\n                  mov     r8,r9 ; min\n                  sub     r6,r6,#1\n\n\nloop_controllo    \n                  cmp     r6,#0\n                  beq     end_loop\n\n                  add     r0,r0,#4\n                  ldr     r9,[r0]\n\n                  cmp     r9,r7\n                  bgt     trovato_max\n\ncontrollo_min     \n                  cmp     r9,r8\n                  blt     trovato_min\n\ncontinua          \n\n                  sub     r6,r6,#1\n                  b       loop_controllo\n\ntrovato_max       \n\n                  mov     r7,r9\n                  b       controllo_min\n\ntrovato_min       \n\n                  mov     r8,r9\n                  b       continua\n\nend_loop          \n\n                  mov     r0,#max\n                  str     r7,[r0]\n                  mov     r0,#min\n                  str     r8,[r0]\n\n\n\n\n"
   },
   {
-    "id": "2a98f772",
+    "id": "e19f8077",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1552,7 +1568,7 @@
     "code": "                     ;\n                     ;       Compito A del 31/01/2023\n                     ;\narray                dcd     3,10,25,32,44,99,12,30\n                     ;       lunghezza 8\neven                 fill    8*4\nodd                  fill    8*4\n\nmax                  fill    4\nmin                  fill    4\n\n                     ;       R0 = numero di elementi\n                     ;       R1 = puntatore all' elemento i-esimo\n                     ;       R2 = elemento i-esimo\n                     ;       R3 = risultato di \"R2 and 1\"\n                     ;       R4 = puntatore al vettore even\n                     ;       R5 = puntatore al vettore odd\n                     ;       R6 = numero di elementi copiati su \"even\"\n                     ;       R7 = numero di elementi copiati su \"odd\"\n\n                     mov     r0,#8\n                     mov     r1,#array\n                     mov     r4,#even\n                     mov     r5,#odd\n                     mov     r6,#0\n                     mov     r7,#0\n\nscan_array           \n                     cmp     r0,#0\n                     beq     end_scan_array\n                     ldr     r2,[r1],#4\n\n                     and     r3,r2,#1\n                     cmp     r3,#0\n                     beq     numero_pari\n                     ;       il numero e' dispari\n                     ;       memorizzalo su \"odd\"\n                     str     r2,[r5],#4\n                     add     r7,r7,#1\n\n                     b       next\nnumero_pari          \n                     ;       il numero e' pari\n                     ;       memorizzalo su \"even\"\n                     str     r2,[r4],#4\n                     add     r6,r6,#1\nnext                 \n                     sub     r0,r0,#1\n                     b       scan_array\nend_scan_array       \n                     cmp     r6,r7\n                     bgt     even_longer_than_odd\n                     ;       odd e' piu' lungo di even, devo calcolare il min e max su \"odd\"\n                     mov     r0,r7\n                     mov     r1,#odd\n                     b       calc_max_min\n\neven_longer_than_odd \n                     ;       even e' piu' lungo di odd, devo calcolare il min e max su \"even\"\n                     mov     r0,r6\n                     mov     r1,#even\n\n                     ;       Calcolo del min e max di \"even\" o \"odd\"\n                     ;       R0 = numero di elementi\n                     ;       R1 = puntatore all'elemento i-esimo\ncalc_max_min         \n                     ;       R2 = elemento i-esimo\n                     ;       R3 = massimo temporaneo\n                     ;       R4 = minimo temporaneo\n                     ldr     r2,[r1],#4\n                     mov     r3,r2\n                     mov     r4,r2\n\ncalc_max_min_loop    \n                     cmp     r0,#1\n                     beq     end_max_min_loop\n                     ldr     r2,[r1],#4\n\n                     cmp     r2,r3 ; elemento vs max temporaneo\n                     ble     skip_max\n                     mov     r3,r2 ; max temporaneo = elemento\nskip_max             \n                     cmp     r2,r4 ; elemento vs min temporaneo\n                     bge     skip_min\n                     mov     r4,r2 ; min temporaneo = elemento\nskip_min             \n                     sub     r0,r0,#1\n                     b       calc_max_min_loop\n\n\nend_max_min_loop     \n                     mov     r0,#max\n                     str     r3,[r0]\n                     mov     r0,#min\n                     str     r4,[r0]\n\n\n"
   },
   {
-    "id": "563b21c4",
+    "id": "d8aab06b",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1568,7 +1584,7 @@
     "code": "                 ;\n                 ;       Compito B del 31/01/2023\n                 ;\narray            dcd     3,64,25,32,44,99,128,30\n                 ;       lunghezza 8\nsixteen          fill    8*4\n\nmedia            fill    4\n\n                 ;       R0 = numero di elementi\n                 ;       R1 = puntatore all' elemento i-esimo\n                 ;       R2 = elemento i-esimo\n                 ;       R3 = R2 and 0b000000001111\n                 ;       R4 = puntatore a \"sixteen\"\n                 ;       R5 = numero di elementi di \"sixteen\"\n\n                 mov     r0,#8\n                 mov     r1,#array\n                 mov     r4,#sixteen\n                 mov     r5,#0\n\nscan_loop        \n                 cmp     r0,#0\n                 beq     end_scan_loop\n                 ldr     r2,[r1],#4\n                 and     r3,r2,#0b1111\n\n                 cmp     r3,#0\n                 bne     not_div_by_16\n                 ;       R2 e' divisibile per 16, copialo su sixteen\n                 str     r2,[r4],#4\n                 add     r5,r5,#1\n\nnot_div_by_16    \n                 sub     r0,r0,#1\n                 b       scan_loop\n\nend_scan_loop    \n                 ;       R4 = puntatore a \"sixteen\"\n                 ;       R5 = numero di elementi di \"sixteen\"\n                 ;       R0 = elemento i-esimo di sixteen\n                 ;       R1 = massimo temporaneo\n                 ;       R2 = minimo temporaneo\n                 ;\n                 mov     r4,#sixteen\n                 ldr     r0,[r4],#4\n                 mov     r1,r0\n                 mov     r2,r0\n\nscan_min_max     \n                 cmp     r5,#1\n                 beq     end_scan_min_max\n\n                 ldr     r0,[r4],#4\n                 cmp     r0,r1 ; elemento vs max temporaneo\n                 ;       max temporaneo = elemento solo se, elemento(R0) > maxtemp(r1)\n                 movgt   r1,r0\n\n                 cmp     r0,r2 ; elemento vs min temporaneo\n                 ;       min temporaneo = elemento, solo se elemento(R0) < mintemp(r2)\n                 movlt   r2,r0\n\n                 sub     r5,r5,#1\n                 b       scan_min_max\n\nend_scan_min_max \n                 ;       R1 = massimo\n                 ;       R2 = minimo\n                 add     r1,r1,r2 ; R1 = R1 + 2\n                 lsr     r1,r1,#1 ; R1 = int(R1 / 2)\n                 mov     r0,#media\n                 str     r1,[r0]\n\n\n\n\n\n\n\n\n"
   },
   {
-    "id": "e4771dc7",
+    "id": "dd001e52",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1584,7 +1600,7 @@
     "code": "               ;2.     Dato un array di interi a 32 bit di cui e' nota la lunghezza\n               ;calcolare il numero di elementi maggiori di una costante specificata.\n\nvettore_2      dcd     12,45,3,10,23,6,49,45\n\n               mov     r0,#8\n               mov     r1,#vettore_2\n               mov     r3,#22 ; costante per i vari confronti\n               mov     r4,#0\nloop_controllo \n\n               cmp     r0,#0\n               beq     end_loop1\n\n               ldr     r2,[r1],#4\n\n               cmp     r2,r3\n               bgt     conta\n\ncontinua       \n               sub     r0,r0,#1\n               b       loop_controllo\n\n\nconta          \n               add     r4,r4,#1\n               b       continua\n\n\nend_loop1      "
   },
   {
-    "id": "3f94c6ea",
+    "id": "8ff3ef53",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1600,7 +1616,7 @@
     "code": "         ;\n         ;       Sia dato un vettore di interi a 32 bit,\n         ;       di cui non è nota la dimensione,\n         ;       contenente numeri positivi\n         ;       e in cui la terminazione è indicata con lo zero.\n         ;       Determinare la dimensione del vettore memorizzando\n         ;       l’informazione in un’apposita\n         ;       locazione di memoria\n         ;\nmy_array dcd     10, 20, 30, 50, 60, 70, 0\nlength   dcd     0\n\n         ;       R1 = puntatore all'i-esimo elemento\n         ;       R2 = valore dell'i-esimo elemento\n         ;       R0 = contatore numero di elementi\n         mov     r1,#my_array\n         mov     r0,#0\n\nloop     \n         ldr     r2,[r1]\n         cmp     r2,#0\n         beq     end_loop\n\n         add     r0,r0,#1\n\n         add     r1,r1,#4\n         b       loop\n\nend_loop \n         mov     r3,#length\n         str     r0,[r3]\n\n"
   },
   {
-    "id": "294a2d90",
+    "id": "3144af60",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1616,7 +1632,7 @@
     "code": "               ;\n               ;       Dato un array di interi a 32 bit di cui e' nota la dimensione,\n               ;       contare quanti elementi sono > 10\n               ;\nmy_array       dcd     40,10,5,30,20,55,11,22\n\n               ;       R0 = numero di elementi dell'array\n               ;       R1 = puntatore all'i-esimo elemento dell'array\n               ;       R2 = elemento i-esimo dell'array\n               ;       R3 = contatore degli elementi > 10\n\n               mov     r0,#8\n               mov     r1,#my_array\n               mov     r3,#0\n\nscan_loop      \n               cmp     r0,#0\n               beq     end_scan_loop\n\n               ldr     r2,[r1]\n               cmp     r2,#10\n               ble     skip_increment\n               ;\n               ;       if (r2 > 0) r3++;\n               ;\n               add     r3,r3,#1\n\nskip_increment \n               add     r1,r1,#4\n               sub     r0,r0,#1\n               b       scan_loop\n\nend_scan_loop  \n\n\n\n"
   },
   {
-    "id": "4a2a2e69",
+    "id": "d6b4ae8d",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1632,7 +1648,7 @@
     "code": "          ;       Dato un array di interi a 32 bit di cui e' nota la lunghezza\n          ;       calcolare il numero di elementi divisibili per 4.\n\nvettore_1 dcd     23,12,22,2,5,7,8,13\n\n          mov     r0,#8 ; contatore principale dell'array\n          mov     r1,#vettore_1 ; assegon a r1 l'indirizzo di memoria del primo elemento\n          mov     r3,#0 ; contatore per contare gli elementi divisibili per 4\n\n\nloop      \n          cmp     r0,#0\n          beq     end_loop\n\n          ldr     r2,[r1],#4\n\n          and     r4,r2,#3\n          cmp     r4,#0\n          beq     contatore\n          sub     r0,r0,#1\n          b       loop\n\ncontatore \n\n          add     r3,r3,#1\n          sub     r0,r0,#1\n          b       loop\n\n\nend_loop  \n"
   },
   {
-    "id": "ebb6915c",
+    "id": "fdce1613",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1648,7 +1664,7 @@
     "code": "              ;\n              ;       dato un array, raddoppiare ogni elemento\n              ;\nmy_array      dcd     23,44,22,10,50\n              ;\n              mov     r0,#5 ; lunghezza dell'array\n              mov     r1,#my_array ; puntatore all'array\n\nscan_loop     \n              cmp     r0,#0\n              beq     end_scan_loop\n\n              ldr     r2,[r1] ; r2 elemento i-esimo dell'array\n\n              add     r2,r2,r2 ; R2 = R2 + R2\n\n              str     r2,[r1] ; memorizza il nuovo valore nell'i-esimo elemento dell'array\n\n              add     r1,r1,#4 ; sposta il puntatore all'elemento successivo\n\n              sub     r0,r0,#1\n              b       scan_loop\n\nend_scan_loop \n"
   },
   {
-    "id": "e072abb6",
+    "id": "33160636",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1664,7 +1680,7 @@
     "code": "                      ;       Considerare:\n                      ;•      un vettore a contenente interi a 32 bit;\n                      ;•      Un valore cut memorizzato in un’apposita locazione di memoria\n                      ;Effettuare le seguenti operazioni:\n                      ;1.     Generare un vettore low contenente gli elementi di a minori di cut;\n                      ;2.     Generare un vettore high contenente gli elementi di a maggiori di cut;\n\nvett_a                dcd     30,2,8,45,25,10,22,11\n\ncut                   dcd     10\n\nlow                   fill    8*4\nhigh                  fill    8*4\n\n                      mov     r0,#cut\n                      ldr     r9,[r0]\n                      ;       R0 = numero di elementi di vett_a\n                      ;       R1 = puntatore all'i-esimo elemento di vett_a\n                      ;       R2 = i-esimo elemento di vett_a\n                      ;       R3 = puntatore all'i-esimo elemento di low\n                      ;       R4 = puntatore all'i-esimo elemento di high\n                      ;       R5 = contatore elementi di low\n                      ;       R6 = contatore elementi di high\n                      ;       R9 = valore di cut\n                      mov     r0,#8\n                      mov     r1,#vett_a\n                      mov     r3,#low\n                      mov     r4,#high\n                      mov     r5,#0\n                      mov     r6,#0\n\nscan_loop             \n                      cmp     r0,#0\n                      beq     end_scan_loop\n\n                      ldr     r2,[r1],#4\n\n                      cmp     r2,r9\n                      bgt     put_in_high\n                      blt     put_in_low\n\ncontinue              \n                      sub     r0,r0,#1\n                      b       scan_loop\n\nput_in_high           \n                      str     r2,[r4],#4\n                      add     r6,r6,#1\n                      b       continue\n\n\nput_in_low            \n                      str     r2,[r3],#4\n                      add     r5,r5,#1\n                      b       continue\n\nend_scan_loop         \n                      cmp     r5,r6\n                      ble     low_shorter_than_high\n                      bgt     low_longer_than_high\n\n                      mov     r0, #0\n                      b       end_program\n\nlow_shorter_than_high \n                      mov     r0, #1\n                      b       end_program\n\nlow_longer_than_high  \n                      mov     r0,# -1\n\nend_program           \n\n\n\n\n\n\n\n\n"
   },
   {
-    "id": "ea56d8a4",
+    "id": "a2a08ae8",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1680,7 +1696,7 @@
     "code": "         ;\n         ;       Relizzare un programma che cerchi 48\n         ;\n\n         ;R0     deve contenere la lunghezza dell'array.\n\n         ;R1     deve contenere il puntatore all'array.\n\n         ;R2     deve contenere il valore da cercare.\n\n         ;R5     deve contenere 1 se il valore viene trovato, altrimenti 0.\n\n         ;La     ricerca deve terminare quando il valore viene trovato oppure quando sono stati controllati tutti gli elementi.\n\narray    dcd     12, 22, 33, 48, 32, 66\n\n         mov     r0,#6\n         mov     r1,#array\n         mov     r2,#48\n         mov     r5,#0\n\n\nloop     \n         cmp     r0,#0\n         beq     end_loop\n\n         ldr     r3,[r1]\n         cmp     r3,r2\n         beq     found\n\n         add     r1 ,r1 ,#4\n         sub     r0, r0, #1\n\n         b       loop\n\nfound    \n         mov     r5,#1\n\nend_loop \n\n"
   },
   {
-    "id": "9983a9d5",
+    "id": "af97054f",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1696,7 +1712,7 @@
     "code": "\n       dcd     20, 30, 11, -3, 44\n\n       mov     r0,#0x200\n       ldr     r1,[r0]\n       mov     r0,#0x204\n       ldr     r2,[r0]\n       add     r3,r1,r2\n"
   },
   {
-    "id": "d1278ff5",
+    "id": "467112e7",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1712,7 +1728,7 @@
     "code": "\nmy_data dcd     20, 30, 11, -3, 44\n\n        mov     r0,#my_data\n        ldr     r1,[r0]\n        mov     r0,#my_data + 4\n        ldr     r2,[r0]\n        add     r3,r1,r2\n        mov     r0,#my_data\n        str     r3,[r0]\n\n"
   },
   {
-    "id": "aed86ac0",
+    "id": "3bf22bc4",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1728,7 +1744,7 @@
     "code": "               ;DIVISIONE\n\n               mov     r0, #25  ;alla fine diventa il resto\n               mov     r1, #3    \n\n               mov     r2, #0 ; registro azzerato, in cui metteremo il risultato\n\nloop_divisione \n\n               cmp     r0, #3\n               blt     end_divisione\n\n               sub     r0, r0, r1\n               add     r2, r2, #1\n\n               b       loop_divisione\n\nend_divisione  \n"
   },
   {
-    "id": "f0432609",
+    "id": "0b4fbf36",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1744,7 +1760,7 @@
     "code": "\n       mov     r0, #10\n\nloop   \n       sub     r0,r1,#1\n       b       loop\n\n"
   },
   {
-    "id": "eef73965",
+    "id": "4270b4ce",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1760,7 +1776,7 @@
     "code": "              ;\n              ;       Dato un array \"V1\" di cui e' nota la lunghezza,\n              ;       costruire un array \"V2\" che contiene gli elementi di V1 raddoppiati\n              ;\nV1            dcd     4,10,22,8,7,6\nV2            fill    6*4\n\n              ;       R0 = numero di elementi di V1\n              ;       R1 = puntatore all'i-esimo elemento di V1\n              ;       R2 = i-esimo elemento di V1\n              ;       R3 = puntatore all'i-esimo elemento di V2\n              mov     r0, #6\n              mov     r1, #V1\n              mov     r3, #V2\n\nscan_loop     \n              cmp     r0,#0\n              beq     end_scan_loop\n\n              ldr     r2,[r1]\n\n              add     r2,r2,r2\n              str     r2, [r3]\n\n              add     r1,r1,#4\n              add     r3,r3,#4\n              sub     r0,r0,#1\n              b       scan_loop\nend_scan_loop \n"
   },
   {
-    "id": "8dcae800",
+    "id": "887a12ff",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1776,7 +1792,7 @@
     "code": "              ;\n              ;       Dato un array \"V1\" di cui e' nota la lunghezza,\n              ;       costruire un array \"V2\" che contiene gli elementi\n              ;       di V1 che sono >= 10, avendo cura di determinare la\n              ;       lunghezza finale di V2\n              ;\nV1            dcd     4,10,22,8,17,26\nV2            fill    6*4\n\n              ;       R0 = numero di elementi di V1\n              ;       R1 = puntatore all'i-esimo elemento di V1\n              ;       R2 = i-esimo elemento di V1\n              ;       R3 = puntatore all'i-esimo elemento di V2\n              ;       R4 = contatore di elementi di V2\n              mov     r0, #6\n              mov     r1, #V1\n              mov     r3, #V2\n              mov     r4,#0\n\nscan_loop     \n              cmp     r0,#0\n              beq     end_scan_loop\n\n              ldr     r2,[r1]\n              add     r1,r1,#4\n              cmp     r2, #10\n              blt     skip\n              str     r2, [r3]\n              add     r3,r3,#4\n              add     r4,r4,#1\n\nskip          \n              sub     r0,r0,#1\n              b       scan_loop\nend_scan_loop \n"
   },
   {
-    "id": "b1329b67",
+    "id": "aa5a33f4",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1792,7 +1808,7 @@
     "code": "              ;\n              ;       Dato un array \"V1\" di cui e' nota la lunghezza,\n              ;       costruire un array \"V2\" che contiene gli elementi\n              ;       di V1 che sono >= 10, avendo cura di determinare la\n              ;       lunghezza finale di V2\n              ;\nV1            dcd     4,10,22,8,17,26\nV2            fill    6*4\n\n              ;       R0 = numero di elementi di V1\n              ;       R1 = puntatore all'i-esimo elemento di V1\n              ;       R2 = i-esimo elemento di V1\n              ;       R3 = puntatore all'i-esimo elemento di V2\n              ;       R4 = contatore di elementi di V2\n              mov     r0, #6\n              mov     r1, #V1\n              mov     r3, #V2\n              mov     r4,#0\n\nscan_loop     \n              cmp     r0,#0\n              beq     end_scan_loop\n\n              ldr     r2,[r1],#4\n              cmp     r2, #10\n              blt     skip\n              str     r2, [r3],#4\n              add     r4,r4,#1\n\nskip          \n              sub     r0,r0,#1\n              b       scan_loop\nend_scan_loop \n"
   },
   {
-    "id": "acbf8c1b",
+    "id": "9427f92d",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1808,7 +1824,7 @@
     "code": "                 ;\n                 ;       Dato un array \"V1\" di cui e' nota la lunghezza,\n                 ;       costruire un array \"V2\" che contiene gli elementi\n                 ;       di V1 che sono compresi tra LOW e HIGH,\n                 ;       avendo cura di determinare la\n                 ;       lunghezza finale di V2\n                 ;\nV1               dcd     4,10,22,8,17,26\nV2               fill    6*4\nLOW              dcd     10\nHIGH             dcd     20\nSUM              fill    4\n\n                 mov     r0,#LOW\n                 ldr     r5,[r0]\n                 mov     r0,#HIGH\n                 ldr     r6,[r0]\n\n                 ;       R0 = numero di elementi di V1\n                 ;       R1 = puntatore all'i-esimo elemento di V1\n                 ;       R2 = i-esimo elemento di V1\n                 ;       R3 = puntatore all'i-esimo elemento di V2\n                 ;       R4 = contatore di elementi di V2\n                 ;       R5 = valore di LOW\n                 ;       R6 = valore di HIGH\n\n                 mov     r0, #6\n                 mov     r1, #V1\n                 mov     r3, #V2\n                 mov     r4,#0\n\nscan_loop        \n                 cmp     r0,#0\n                 beq     end_scan_loop\n\n                 ldr     r2,[r1],#4\n                 cmp     r2, r5\n                 blt     skip\n\n                 cmp     r2,r6\n                 bgt     skip\n\n                 str     r2, [r3],#4\n                 add     r4,r4,#1\n\nskip             \n                 sub     r0,r0,#1\n                 b       scan_loop\nend_scan_loop    \n                 ;       R4 = contatore di elementi di V2\n                 ;       R1 = puntatore all'i-esimo elemento di V2\n                 ;       R2 = i-esimo elemento di V2\n                 ;       R0 = somma parziale\n                 mov     r1, #V2\n                 mov     r0,#0\n\nscan_v2_loop     \n                 cmp     r4,#0\n                 beq     end_scan_v2_loop\n\n                 ldr     r2,[r1], #4\n                 add     r0,r0,r2\n\n                 sub     r4,r4,#1\n                 b       scan_v2_loop\nend_scan_v2_loop \n                 mov     r1,#SUM\n                 str     r0,[r1]\n\n\n\n\n\n"
   },
   {
-    "id": "99d0f661",
+    "id": "aa56294a",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1824,7 +1840,7 @@
     "code": "              ;\n              ;       calolo del massimo\n              ;\nmy_array      dcd     6,20,4,8,10,30,2,5\n\n              ;       R0 = numero di elementi\n              ;       R1 = puntatore all'elemento i-esimo di my_array\n              ;       R2 = elemento i-esimo di my_array\n              ;       R3 = massimo temporaneo\n              mov     r0,#8\n              mov     r1,#my_array\n\n              ldr     r3,[r1],#4\n\nscan_loop     \n              cmp     r0,#1\n              beq     end_scan_loop\n\n              ldr     r2,[r1],#4\n              cmp     r2,r3\n              ble     skip\n\n              mov     r3,r2\n\nskip          \n              sub     r0,r0,#1\n              b       scan_loop\nend_scan_loop \n\n\n"
   },
   {
-    "id": "399fda6f",
+    "id": "e1687775",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1840,7 +1856,7 @@
     "code": "              ;\n              ;       Ricerca del massimo e del minimo;\n              ;\n\n\n\narray         dcd     1,2,3,4,5\n\n              mov     r0,#4\n              mov     r1,#array \n              ldr     r2,[r1]\n              mov     r3,r2\n              mov     r4,r2\n\n\n\nloop          \n\n              cmp     r0, #0\n              beq     end_loop\n              add     r1,r1,#4\n              ldr     r2,[r1]\n              cmp     r2,r3\n              bgt     trovato_max\n\ncontrollo_min \n              cmp     r2,r4\n              blt     trovato_min\n\ncontinuo      \n              sub     r0,r0,#1\n              b       loop\n\n\n\n\ntrovato_max   \n              mov     r3, r2\n\n              b       controllo_min\n\n\ntrovato_min   \n              mov     r4,r2\n              b       continuo\n\nend_loop      \n\n\n\n"
   },
   {
-    "id": "aeb3944b",
+    "id": "ada7a947",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1856,7 +1872,7 @@
     "code": "\n\n           ;3.     Dato un array di interi a 32 bit di cui e' nota la lunghezza\n           ;calcolare la media aritmetica di tutti gli elementi.\n\nvettore_3  dcd     22,34,67,10,12,43,8,3\n\n           mov     r0,#8\n           mov     r1,#vettore_3\n\n           mov     r3,#0\n           mov     r4,#8\n\nloop_somma \n           cmp     r0,#0\n           beq     media\n           ldr     r2,[r1],#4\n           add     r3,r3,r2\n           sub     r0,r0,#1\n\n           b       loop_somma\n\n\n\nmedia      \n           cmp     r3,r4\n           ble     end_loop\n\n           sub     r3,r3,r4\n\n           add     r0,r0,#1\n           b       media\n\nend_loop   "
   },
   {
-    "id": "0ba04d79",
+    "id": "3b77f9bf",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1872,7 +1888,7 @@
     "code": "              ;\n              ;       calolo del minimo\n              ;\nmy_array      dcd     6,20,4,8,10,30,2,5\n\n              ;       R0 = numero di elementi\n              ;       R1 = puntatore all'elemento i-esimo di my_array\n              ;       R2 = elemento i-esimo di my_array\n              ;       R3 = minimo temporaneo\n              mov     r0,#8\n              mov     r1,#my_array\n\n              ldr     r3,[r1],#4\n\nscan_loop     \n              cmp     r0,#1\n              beq     end_scan_loop\n\n              ldr     r2,[r1],#4\n              cmp     r2,r3\n              bge     skip\n\n              mov     r3,r2\n\nskip          \n              sub     r0,r0,#1\n              b       scan_loop\nend_scan_loop \n\n\n"
   },
   {
-    "id": "a3d32c93",
+    "id": "eb55a831",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1888,7 +1904,7 @@
     "code": "              ;MOLTIPLICAZIONE\n\n              mov     r0, #5\n              mov     r1, #7\n\n              mov     r2, #0 ; inzializzo registro risultato\n\nloop_molt     \n              cmp     r1, #0\n              beq     end_risultato\n\n              ;       R2 = R2 + 0\n              add     r2, r2, r0\n\n              sub     r1, r1, #1\n              b       loop_molt\n\nend_risultato \n\n"
   },
   {
-    "id": "6e34aec7",
+    "id": "04c41150",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1904,7 +1920,7 @@
     "code": "          ;       data un array di 32 bit della quale sappiamo la sua lunghezza\n          ;       individiurare i numeri pari del vettore\n          ;       ed inserirli dentro un all'altro vettore\n\n\nvett_1    dcd     2,4,5,6,7,89,5\nvett_2    fill    4*7\n\n          mov     r0,#7\n          mov     r1,#vett_1\n          mov     r3,#vett_2\n          mov     r4,#0\n\n\nloop      \n          cmp     r0,#0\n          beq     end_loop\n\n\n          ldr     r2,[r1],#4\n\n\n          and     r5,r2,#1\n          cmp     r5,#0\n          beq     inserisci\n          sub     r0,r0,#1\n          b       loop\n\n\n\ninserisci \n\n          str     r2,[r3],#4\n          add     r4,r4,#1\n          sub     r0,r0,#1\n          b       loop\n\n\nend_loop  \n\n\n\n\n"
   },
   {
-    "id": "783c1a28",
+    "id": "2c7c1ba9",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1920,7 +1936,7 @@
     "code": "              ;\n              ;       dato un array, cercare un valore\n              ;\nmy_array      dcd     23,44,22,10,50\n              ;\n              mov     r0,#5 ; lunghezza dell'array\n              mov     r1,#my_array ; puntatore all'array\n              mov     r2,#11 ; valore da cercare\n              ;       se il valore e' stato trovato allora R5 = 1\n              ;       se il valore non e' stato trovato allora R5 = 0\nscan_loop     \n              cmp     r0,#0\n              beq     end_scan_loop\n\n              ldr     r3,[r1] ; r3 elemento i-esimo dell'array\n\n              cmp     r3,r2\n              beq     found\n\n              add     r1,r1,#4 ; sposta il puntatore all'elemento successivo\n\n              sub     r0,r0,#1\n              b       scan_loop\n\nfound         \n              mov     r5,#1\n              b       end_program\n\nend_scan_loop \n              mov     r5,#0\n\nend_program   \n\n\n\n\n\n\n\n"
   },
   {
-    "id": "be8dd63a",
+    "id": "96311d0e",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
@@ -1936,7 +1952,7 @@
     "code": "              ;\n              ;       dato un array, cercare un valore\n              ;\nmy_array      dcd     23,44,22,10,50 ; creaiamo un array\n              ;\n              mov     r0,#5 ; lunghezza dell'array\n              mov     r1,#my_array ; puntatore all'array\n              mov     r2,#10 ; valore da cercare\n              ;       se il valore e' stato trovato allora R5 = 1\n              ;       se il valore non e' stato trovato allora R5 = 0\n              mov     r5,#0 ; (suppongo che non lo trovero')\nscan_loop     \n              cmp     r0,#0\n              beq     end_scan_loop\n\n              ldr     r3,[r1] ; r3 elemento i-esimo dell'array\n\n              cmp     r3,r2\n              beq     found\n\n              add     r1,r1,#4 ; sposta il puntatore all'elemento successivo\n\n              sub     r0,r0,#1\n              b       scan_loop\n\nfound         \n              mov     r5,#1\n\nend_scan_loop \n\n\n\n\n\n\n\n"
   },
   {
-    "id": "c2cd14cd",
+    "id": "1d7f78f8",
     "subject": "architettura degli elaboratori",
     "macro": "esercizi",
     "macroLabel": "Esercizi & Pratica",
