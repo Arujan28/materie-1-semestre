@@ -1290,6 +1290,15 @@
         <span>Verifica modalità di salvataggio...</span>
       </div>
 
+      <div id="githubTokenBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px 12px; font-size:12.5px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="color:#0f172a;"><i class="fa-brands fa-github"></i> Pubblica per tutti su GitHub (Opzionale)</strong>
+          <button type="button" id="clearGhTokenBtn" style="display:none; background:none; border:none; color:#ef4444; font-size:11.5px; cursor:pointer; font-weight:600;">Rimuovi token</button>
+        </div>
+        <input id="githubTokenInput" type="password" placeholder="Incolla il tuo GitHub Token (ghp_... / github_pat_...) per salvare online" style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:7px; font-size:12.5px;">
+        <div style="color:#64748b; font-size:11.5px; margin-top:4px;">Salvato solo nel tuo browser. Se vuoto, il file resta salvato solo in locale su questo browser.</div>
+      </div>
+
       <div class="form-row">
         <div class="form-field">
           <label for="uploadSubject">Materia</label>
@@ -2094,7 +2103,36 @@
         } catch (e) {}
       }
       isLocalServer = false;
-      serverModeInfo.innerHTML = `<i class="fa-solid fa-hard-drive" style="color:#f59e0b"></i><span><strong>Modalità Browser:</strong> i file vengono salvati localmente nel browser. Per salvarli nella cartella PC e su GitHub avvia <code>Avvia_Portale.bat</code>.</span>`;
+      const savedTok = localStorage.getItem('unict_gh_token') || '';
+      const ghBox = document.getElementById('githubTokenBox');
+      const ghInput = document.getElementById('githubTokenInput');
+      const clearGhBtn = document.getElementById('clearGhTokenBtn');
+      if (ghBox) {
+        ghBox.style.display = 'block';
+        ghInput.value = savedTok;
+        clearGhBtn.style.display = savedTok ? 'inline-block' : 'none';
+        ghInput.addEventListener('input', () => {
+          const v = ghInput.value.trim();
+          if (v) { localStorage.setItem('unict_gh_token', v); clearGhBtn.style.display = 'inline-block'; }
+          else { localStorage.removeItem('unict_gh_token'); clearGhBtn.style.display = 'none'; }
+          updateModeLabel();
+        });
+        clearGhBtn.addEventListener('click', () => {
+          ghInput.value = '';
+          localStorage.removeItem('unict_gh_token');
+          clearGhBtn.style.display = 'none';
+          updateModeLabel();
+        });
+      }
+      function updateModeLabel() {
+        const hasTok = !!(localStorage.getItem('unict_gh_token') || '').trim();
+        if (hasTok) {
+          serverModeInfo.innerHTML = `<i class="fa-brands fa-github" style="color:#10b981"></i><span><strong>Modalità GitHub Diretta attiva:</strong> i file vengono caricati su GitHub e saranno visibili a tutti dopo ~1 minuto.</span>`;
+        } else {
+          serverModeInfo.innerHTML = `<i class="fa-solid fa-hard-drive" style="color:#f59e0b"></i><span><strong>Modalità Solo Browser:</strong> senza Token i file restano solo su questo browser. Inserisci un Token GitHub qui sotto per pubblicarli per tutti.</span>`;
+        }
+      }
+      updateModeLabel();
     }
     checkServer();
 
@@ -2205,6 +2243,79 @@
         };
         document.body.appendChild(s);
       } else {
+        const ghToken = (localStorage.getItem('unict_gh_token') || '').trim();
+        if (ghToken) {
+          const folderMap = { lucidi: 'Lucidi', appunti: 'Appunti', esercizi: 'Esercizi' };
+          const subFolder = folderMap[macro] || macro;
+          let uploadedCount = 0;
+          try {
+            for (const file of pendingFiles) {
+              const base64 = await fileToBase64(file);
+              const relPath = `${subj}/${subFolder}/${file.name}`;
+              const apiUrl = `https://api.github.com/repos/Arujan28/materie-1-semestre/contents/${relPath.split('/').map(encodeURIComponent).join('/')}`;
+              let sha = undefined;
+              const checkRes = await fetch(apiUrl + '?ref=main', {
+                headers: { 'Authorization': `Bearer ${ghToken}`, 'Accept': 'application/vnd.github+json' }
+              });
+              if (checkRes.ok) {
+                const existing = await checkRes.json();
+                sha = existing.sha;
+              }
+              const putBody = {
+                message: `Caricato dal portale: ${relPath}`,
+                content: base64,
+                branch: 'main'
+              };
+              if (sha) putBody.sha = sha;
+              const putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: {
+                  'Authorization': `Bearer ${ghToken}`,
+                  'Accept': 'application/vnd.github+json',
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(putBody)
+              });
+              if (!putRes.ok) {
+                const err = await putRes.json().catch(() => ({}));
+                throw new Error(err.message || `Errore GitHub (${putRes.status})`);
+              }
+              uploadedCount++;
+              const ext = '.' + file.name.split('.').pop().toLowerCase();
+              let type = 'other';
+              if (ext === '.pdf') type = 'pdf';
+              else if (ext === '.s') type = 'assembly';
+              else if (ext === '.circ') type = 'circ';
+              else if (ext === '.txt') type = 'text';
+              else if (['.jpg', '.jpeg', '.png'].includes(ext)) type = 'image';
+              data.push({
+                id: 'gh-' + Math.random().toString(36).slice(2, 10),
+                subject: subj,
+                macro,
+                category: subFolder,
+                name: file.name,
+                title: file.name.replace(/\.[^/.]+$/, '').replace(/_/g, ' '),
+                path: URL.createObjectURL(file),
+                sizeKB: Math.round(file.size / 1024),
+                sizeFormatted: file.size > 1048576 ? (file.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(file.size / 1024)) + ' KB',
+                ext,
+                type,
+                code: ext === '.s' ? await file.text() : ''
+              });
+            }
+            updateSidebarCounts();
+            render();
+            uploadDialog.close();
+            confirmUploadBtn.innerHTML = `<i class="fa-solid fa-check"></i> Salva nel Portale`;
+            alert(`✅ ${uploadedCount} file caricati su GitHub!\n\nIl sito si aggiornerà automaticamente per tutti tra circa 1 minuto.`);
+          } catch (err) {
+            alert('❌ Errore durante il caricamento su GitHub: ' + err.message + '\n\nControlla che il Token sia valido e abbia i permessi sulla repository.');
+            confirmUploadBtn.disabled = false;
+            confirmUploadBtn.innerHTML = `<i class="fa-solid fa-check"></i> Salva nel Portale`;
+          }
+          return;
+        }
+
         const db = await openDb();
         for (const file of pendingFiles) {
           const ext = '.' + file.name.split('.').pop().toLowerCase();
