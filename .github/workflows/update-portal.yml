@@ -1,0 +1,133 @@
+name: Aggiorna Catalogo Portale (data.js & data.json)
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'data.js'
+      - 'data.json'
+
+permissions:
+  contents: write
+
+jobs:
+  update-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Rigenera data.js e data.json
+        run: |
+          python3 - << 'EOF'
+          import os, json, re, uuid
+
+          root = os.getcwd()
+          excluded_names = {
+              ".gitattributes", "data.json", "data.js", "zones.json",
+              "index.html", "README.md", ".gitignore", "server.ps1", "Avvia_Portale.bat"
+          }
+
+          custom_zones = []
+          zones_path = os.path.join(root, "zones.json")
+          if os.path.exists(zones_path):
+              try:
+                  with open(zones_path, "r", encoding="utf-8-sig") as f:
+                      custom_zones = json.load(f)
+              except Exception:
+                  custom_zones = []
+
+          items = []
+          for dirpath, dirnames, filenames in os.walk(root):
+              dirnames[:] = sorted([d for d in dirnames if d not in {".git", ".github"}])
+              for fname in sorted(filenames):
+                  if fname in excluded_names or fname.lower().endswith(".lnk"):
+                      continue
+                  full = os.path.join(dirpath, fname)
+                  rel = os.path.relpath(full, root).replace("\\", "/")
+                  parts = rel.split("/")
+                  subject = parts[0]
+                  dir_name = os.path.basename(dirpath)
+                  base, ext = os.path.splitext(fname)
+                  ext_lower = ext.lower()
+
+                  macro = "lucidi"
+                  macro_label = "Lucidi & Dispense"
+                  macro_icon = "fa-book-open"
+
+                  matched = next(
+                      (z for z in custom_zones
+                       if z.get("parent") == subject and (z.get("id") == dir_name or z.get("label") == dir_name)),
+                      None
+                  )
+                  if matched:
+                      macro = matched.get("id", macro)
+                      macro_label = matched.get("label", macro_label)
+                      macro_icon = matched.get("icon", macro_icon)
+                  elif dir_name == "Esercizi" or ext_lower in {".s", ".circ"}:
+                      macro, macro_label, macro_icon = "esercizi", "Esercizi & Pratica", "fa-laptop-code"
+                  elif dir_name in {"Appunti", "Appunti scritti"}:
+                      macro, macro_label, macro_icon = "appunti", "Appunti & Lezioni", "fa-pen-nib"
+                  elif dir_name == "Lucidi":
+                      macro, macro_label, macro_icon = "lucidi", "Lucidi & Dispense", "fa-book-open"
+                  elif re.search(r"compito|esercizi|esercizio|input\d*\.txt", fname, re.I):
+                      macro, macro_label, macro_icon = "esercizi", "Esercizi & Pratica", "fa-laptop-code"
+                  elif re.search(r"Lezione|Note_lezione|Riassunto|WhatsApp|Semplificato", fname, re.I):
+                      macro, macro_label, macro_icon = "appunti", "Appunti & Lezioni", "fa-pen-nib"
+                  elif re.search(r"handsout|Parte\d|traccia", fname, re.I):
+                      macro, macro_label, macro_icon = "lucidi", "Lucidi & Dispense", "fa-book-open"
+
+                  ftype = "other"
+                  if ext_lower == ".pdf": ftype = "pdf"
+                  elif ext_lower == ".s": ftype = "assembly"
+                  elif ext_lower == ".circ": ftype = "circ"
+                  elif ext_lower == ".txt": ftype = "text"
+                  elif ext_lower in {".jpeg", ".jpg", ".png"}: ftype = "image"
+
+                  code_content = ""
+                  if ext_lower == ".s":
+                      with open(full, "r", encoding="utf-8", errors="replace") as cf:
+                          code_content = cf.read()
+
+                  size_bytes = os.path.getsize(full)
+                  size_kb = round(size_bytes / 1024.0, 1)
+                  size_fmt = f"{round(size_bytes / (1024.0 * 1024.0), 1)} MB" if size_bytes > 1024 * 1024 else f"{round(size_bytes / 1024.0)} KB"
+
+                  items.append({
+                      "id": str(uuid.uuid4())[:8],
+                      "subject": subject,
+                      "macro": macro,
+                      "macroLabel": macro_label,
+                      "macroIcon": macro_icon,
+                      "category": parts[1] if len(parts) > 2 else "Generale",
+                      "name": fname,
+                      "title": base.replace("_", " "),
+                      "path": rel,
+                      "sizeKB": size_kb,
+                      "sizeFormatted": size_fmt,
+                      "ext": ext_lower,
+                      "type": ftype,
+                      "code": code_content
+                  })
+
+          with open(os.path.join(root, "data.json"), "w", encoding="utf-8") as f:
+              json.dump(items, f, ensure_ascii=False, indent=2)
+          with open(os.path.join(root, "data.js"), "w", encoding="utf-8") as f:
+              f.write("window.APPUNTI_DATA = " + json.dumps(items, ensure_ascii=False, separators=(",", ":")) + ";")
+          print(f"Indicizzati {len(items)} file.")
+          EOF
+
+      - name: Commit e push automatico se ci sono nuovi file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.js data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Aggiorna automaticamente catalogo portale (data.js e data.json)"
+            git push
+          else
+            echo "Nessuna modifica al catalogo."
+          fi
