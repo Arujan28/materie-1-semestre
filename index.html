@@ -12,11 +12,13 @@
   <title>UniCT DMI — Portale Appunti 1° Semestre</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-armasm.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"></noscript>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-armasm.min.js"></script>
   <style>
     :root {
       color-scheme: light dark;
@@ -499,6 +501,10 @@
       flex-direction: column;
       gap: 14px;
     }
+    .section-block:not(:first-child) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 420px;
+    }
 
     .section-header {
       display: flex;
@@ -559,6 +565,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      contain: layout style paint;
       transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -1555,6 +1562,16 @@
     let customZones = JSON.parse(localStorage.getItem('unict-custom-zones') || '[]');
     let hiddenPaths = JSON.parse(localStorage.getItem('unict-hidden-paths') || '[]');
     let localOverrides = JSON.parse(localStorage.getItem('unict-local-overrides') || '{}');
+    let hiddenSet = new Set(hiddenPaths);
+    let starredSet = new Set(state.starred);
+
+    function indexItem(item) {
+      item._searchStr = `${item.name}\n${item.subject}\n${item.category}\n${item.code || ''}`.toLowerCase();
+      return item;
+    }
+    function rebuildSearchIndex() {
+      data.forEach(indexItem);
+    }
 
     function getRootZones() {
       return [...DEFAULT_ZONES, ...customZones.filter(z => !z.parent || z.parent === 'root')];
@@ -1574,6 +1591,7 @@
           item.subject = localOverrides[item.path].subject;
           item.macro = localOverrides[item.path].macro;
         }
+        indexItem(item);
       });
     }
     applyLocalOverrides();
@@ -1605,9 +1623,9 @@
 
     // Counts & Sidebar Zones
     function updateSidebarCounts() {
-      const visibleData = data.filter(d => !hiddenPaths.includes(d.path));
+      const visibleData = data.filter(d => !hiddenSet.has(d.path));
       document.getElementById('countAll').textContent = visibleData.length;
-      document.getElementById('countStarred').textContent = state.starred.filter(p => !hiddenPaths.includes(p)).length;
+      document.getElementById('countStarred').textContent = state.starred.filter(p => !hiddenSet.has(p)).length;
       document.getElementById('countLucidi').textContent = visibleData.filter(d => d.macro === 'lucidi').length;
       document.getElementById('countAppunti').textContent = visibleData.filter(d => d.macro === 'appunti').length;
       document.getElementById('countEsercizi').textContent = visibleData.filter(d => d.macro === 'esercizi').length;
@@ -1661,15 +1679,15 @@
 
     function toggleStar(path, btnEl) {
       const idx = state.starred.indexOf(path);
-      if (idx === -1) state.starred.push(path);
-      else state.starred.splice(idx, 1);
+      if (idx === -1) { state.starred.push(path); starredSet.add(path); }
+      else { state.starred.splice(idx, 1); starredSet.delete(path); }
       localStorage.setItem('unict-starred', JSON.stringify(state.starred));
       updateSidebarCounts();
       if (state.navMode === 'starred') render();
       else if (btnEl) {
         btnEl.classList.toggle('starred');
         const icon = btnEl.querySelector('i');
-        icon.className = state.starred.includes(path) ? 'fa-solid fa-star' : 'fa-regular fa-star';
+        icon.className = starredSet.has(path) ? 'fa-solid fa-star' : 'fa-regular fa-star';
       }
     }
     window.toggleStar = toggleStar;
@@ -1690,7 +1708,7 @@
         activeCodeText = item.code || '';
         copyCodeBtn.style.display = 'inline-flex';
         dialogBody.innerHTML = `<pre><code class="language-armasm">${escapeHtml(activeCodeText)}</code></pre>`;
-        Prism.highlightElement(dialogBody.querySelector('code'));
+        if (window.Prism) Prism.highlightElement(dialogBody.querySelector('code'));
       } else if (item.type === 'pdf') {
         dialogIcon.className = 'fa-solid fa-file-pdf';
         dialogIcon.style.color = '#ef4444';
@@ -1806,17 +1824,14 @@
       const q = state.search.toLowerCase().trim();
 
       let filtered = data.filter(item => {
-        if (hiddenPaths.includes(item.path)) return false;
-        if (state.navMode === 'starred' && !state.starred.includes(item.path)) return false;
+        if (hiddenSet.has(item.path)) return false;
+        if (state.navMode === 'starred' && !starredSet.has(item.path)) return false;
         if (state.subject !== 'all' && item.subject !== state.subject) return false;
         if (state.macro !== 'all' && item.macro !== state.macro) return false;
         if (state.type !== 'all' && item.type !== state.type) return false;
         if (q) {
-          const hit = item.name.toLowerCase().includes(q)
-            || item.subject.toLowerCase().includes(q)
-            || item.category.toLowerCase().includes(q)
-            || (item.code || '').toLowerCase().includes(q);
-          if (!hit) return false;
+          if (!item._searchStr) indexItem(item);
+          if (!item._searchStr.includes(q)) return false;
         }
         return true;
       });
@@ -1888,7 +1903,7 @@
     function renderCard(item) {
       const subj = getSubjectMeta(item.subject);
       const tMeta = getTypeMeta(item.type);
-      const isStarred = state.starred.includes(item.path);
+      const isStarred = starredSet.has(item.path);
       const encodedPath = encodeURI(item.path);
 
       let actions = '';
@@ -1946,7 +1961,7 @@
     function renderRow(item) {
       const subj = getSubjectMeta(item.subject);
       const tMeta = getTypeMeta(item.type);
-      const isStarred = state.starred.includes(item.path);
+      const isStarred = starredSet.has(item.path);
       const encodedPath = encodeURI(item.path);
 
       const previewBtn = (item.type === 'assembly' || item.type === 'pdf' || item.type === 'image')
@@ -2033,9 +2048,34 @@
     viewGridBtn.addEventListener('click', () => setView('grid'));
     viewListBtn.addEventListener('click', () => setView('list'));
 
-    // Sort & Search
+    // Sort & Search (debounced for snappy INP)
+    let searchTimer = null;
     sortSelect.addEventListener('change', (e) => { state.sort = e.target.value; render(); });
-    searchInput.addEventListener('input', (e) => { state.search = e.target.value; render(); });
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(render, 120);
+    });
+
+    // Background Stale-While-Revalidate for GitHub Pages (bypasses stale data.js browser cache)
+    if (location.protocol === 'https:') {
+      fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(fresh => {
+          if (!Array.isArray(fresh)) return;
+          const prevSig = data.filter(d => !d.id.startsWith('local-')).map(d => d.id + d.sizeKB).join('|');
+          const nextSig = fresh.map(d => d.id + d.sizeKB).join('|');
+          if (prevSig !== nextSig) {
+            const localItems = data.filter(d => d.id.startsWith('local-'));
+            data.length = 0;
+            data.push(...fresh, ...localItems);
+            applyLocalOverrides();
+            updateSidebarCounts();
+            render();
+          }
+        })
+        .catch(() => {});
+    }
 
     // Keyboard Shortcuts (Ctrl+K / '/' to focus search, Esc to clear search when focused)
     window.addEventListener('keydown', (e) => {
@@ -2521,7 +2561,7 @@
         updateSidebarCounts();
         render();
       } else {
-        if (!hiddenPaths.includes(item.path)) hiddenPaths.push(item.path);
+        if (!hiddenSet.has(item.path)) { hiddenPaths.push(item.path); hiddenSet.add(item.path); }
         localStorage.setItem('unict-hidden-paths', JSON.stringify(hiddenPaths));
         updateSidebarCounts();
         render();
