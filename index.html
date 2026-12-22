@@ -10,6 +10,13 @@
     } catch (e) {}
   </script>
   <title>UniCT DMI — Portale Appunti 1° Semestre</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="UniCT DMI">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -534,6 +541,47 @@
       transform: translateY(0);
     }
     .scroll-top-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+    /* PWA Install Button & Modal */
+    .btn-install-app {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-install-app:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.38);
+    }
+    .btn-install-app.installed {
+      background: var(--bg-muted);
+      color: #10b981;
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .install-step {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .install-step strong { color: var(--accent-text); }
 
     /* Filter Chips Bar */
     .filter-bar {
@@ -1300,7 +1348,10 @@
         <i class="fa-brands fa-github"></i>
         <span>Arujan28 / Repo</span>
       </a>
-      <span>Privato</span>
+      <button type="button" id="installAppSideBtn" class="gh-pill" style="color:var(--accent-text); border-color:rgba(99,102,241,0.35);">
+        <i class="fa-solid fa-download"></i>
+        <span>App</span>
+      </button>
     </div>
   </aside>
 
@@ -1333,6 +1384,11 @@
         <button id="syncGithubBtn" class="btn-sync-gh" title="Invia i nuovi file su GitHub">
           <i class="fa-brands fa-github"></i>
           <span id="syncText">Sincronizza</span>
+        </button>
+
+        <button type="button" id="installAppTopBtn" class="btn-install-app" title="Installa il portale come applicazione su PC o telefono">
+          <i class="fa-solid fa-download"></i>
+          <span id="installAppTopText">Installa App</span>
         </button>
 
         <select id="sortSelect" class="sort-select" aria-label="Ordina per">
@@ -1646,9 +1702,46 @@
     </div>
   </dialog>
 
+  <!-- INSTALL APP (PWA) DIALOG -->
+  <dialog id="installAppDialog" class="preview-dialog" closedby="any" aria-labelledby="installDialogTitle" style="max-width:480px; height:auto;">
+    <div class="dialog-header">
+      <div class="dialog-title-wrap">
+        <i class="fa-solid fa-mobile-screen-button" style="color:var(--accent)"></i>
+        <h3 id="installDialogTitle">Installa UniCT DMI come App</h3>
+      </div>
+      <form method="dialog"><button type="submit" class="icon-btn" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button></form>
+    </div>
+    <div class="dialog-body" style="padding:18px 20px;">
+      <p style="font-size:13.5px; color:var(--text-secondary);">Puoi installare questo portale sul tuo PC o smartphone come applicazione autonoma (con icona, finestra dedicata e supporto offline per appunti e Quiz Prog 1).</p>
+      <div class="install-steps">
+        <div class="install-step">
+          <strong>💻 Chrome / Edge (Windows, Mac, Linux)</strong><br>
+          Clicca sull'icona di installazione (<strong>⊕</strong> o schermo con freccia) nella barra indirizzi in alto a destra, oppure apri il menu <strong>⋮ → Trasmetti, salva e condividi → Installa pagina come app</strong>.
+        </div>
+        <div class="install-step">
+          <strong>🤖 Android (Chrome)</strong><br>
+          Apri il menu <strong>⋮</strong> in alto a destra e tocca <strong>Aggiungi a schermata Home / Installa app</strong>.
+        </div>
+        <div class="install-step">
+          <strong>🍎 iPhone / iPad (Safari)</strong><br>
+          Tocca il pulsante <strong>Condividi</strong> (quadrato con freccia verso l'alto) e scegli <strong>Aggiungi alla schermata Home</strong>.
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+        <button type="button" id="installNativeRetryBtn" class="btn-install-app" style="display:none;"><i class="fa-solid fa-download"></i> Installa ora</button>
+        <form method="dialog"><button type="submit" class="btn-ghost" style="padding:8px 14px; border:1px solid var(--border);">Chiudi</button></form>
+      </div>
+    </div>
+  </dialog>
+
   <script src="data.js"></script>
   <script>
-    const data = (window.APPUNTI_DATA || []).filter(d => d.subject !== 'quiz-prog1');
+    const data = (window.APPUNTI_DATA || []).filter(d =>
+      d.subject !== 'quiz-prog1' &&
+      d.subject !== 'icons' &&
+      d.subject !== 'manifest.webmanifest' &&
+      d.subject !== 'sw.js'
+    );
 
     // State
     let state = {
@@ -2945,6 +3038,63 @@
     if (initHash === '#quiz') openPortalNav('quiz-prog1');
     else if (initHash === '#artigiani') openPortalNav('artigiani');
     else if (initHash === '#preferiti') openPortalNav('starred');
+
+    // PWA: Service Worker & Install App Prompt
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    let deferredInstallPrompt = null;
+    const installAppTopBtn = document.getElementById('installAppTopBtn');
+    const installAppTopText = document.getElementById('installAppTopText');
+    const installAppSideBtn = document.getElementById('installAppSideBtn');
+    const installAppDialog = document.getElementById('installAppDialog');
+    const installNativeRetryBtn = document.getElementById('installNativeRetryBtn');
+
+    function markAppInstalled() {
+      if (installAppTopBtn) {
+        installAppTopBtn.classList.add('installed');
+        installAppTopBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>App Installata</span>';
+      }
+      if (installAppSideBtn) {
+        installAppSideBtn.innerHTML = '<i class="fa-solid fa-circle-check" style="color:#10b981"></i><span>OK</span>';
+      }
+    }
+
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      markAppInstalled();
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installNativeRetryBtn) installNativeRetryBtn.style.display = 'inline-flex';
+      if (installAppTopText) installAppTopText.textContent = 'Installa App';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      if (installNativeRetryBtn) installNativeRetryBtn.style.display = 'none';
+      markAppInstalled();
+    });
+
+    async function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+        }
+        return;
+      }
+      if (installAppDialog) installAppDialog.showModal();
+    }
+
+    installAppTopBtn?.addEventListener('click', handleInstallClick);
+    installAppSideBtn?.addEventListener('click', handleInstallClick);
+    installNativeRetryBtn?.addEventListener('click', handleInstallClick);
   </script>
 </body>
 </html>
