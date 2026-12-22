@@ -786,6 +786,169 @@
       .pomo-pill { display: none; }
     }
 
+    /* Dedicated Clean Home Dashboard */
+    .home-dashboard {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .home-dashboard[hidden] { display: none !important; }
+    .home-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(640px circle at 95% 0%, rgba(99, 102, 241, 0.20), transparent 55%),
+        radial-gradient(460px circle at 5% 100%, rgba(16, 185, 129, 0.14), transparent 55%),
+        var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .home-hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .home-hero h2 {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+    }
+    .home-hero p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      max-width: 560px;
+    }
+    .home-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .home-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.30);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .home-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(99, 102, 241, 0.4); }
+    .home-cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--bg-app);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .home-cta-secondary:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .home-subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .home-subj-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: left;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .home-subj-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .home-subj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .home-subj-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .home-subj-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .home-subj-desc {
+      font-size: 12.2px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .home-subj-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .home-section-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: -8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .home-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .home-pomo-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
     /* Filter Chips Bar */
     .filter-bar {
       display: flex;
@@ -1481,8 +1644,8 @@
         <div class="nav-group-title">Viste Rapide</div>
         <div class="nav-list">
           <button class="nav-item active" data-nav="all">
-            <span class="nav-item-left"><i class="fa-solid fa-layer-group"></i><span>Tutti i materiali</span></span>
-            <span class="nav-count" id="countAll">0</span>
+            <span class="nav-item-left"><i class="fa-solid fa-house" style="color:#6366f1"></i><span>Home</span></span>
+            <span class="nav-count" id="countAll" style="display:none">0</span>
           </button>
           <button class="nav-item" data-nav="starred">
             <span class="nav-item-left"><i class="fa-solid fa-star" style="color:#f59e0b"></i><span>Preferiti</span></span>
@@ -1619,7 +1782,87 @@
 
     <!-- CONTENT -->
     <main class="content">
-      <!-- Subject Summary Banner -->
+      <!-- DEDICATED HOME DASHBOARD (mostrata quando sei in Home senza ricerca) -->
+      <section id="homeDashboardView" class="home-dashboard" aria-label="Home Dashboard">
+        <div class="home-hero">
+          <div>
+            <span class="home-hero-kicker"><i class="fa-solid fa-graduation-cap"></i> UniCT DMI · Informatica 1° Semestre</span>
+            <h2>Il tuo Spazio Studio</h2>
+            <p>Scegli una materia per esplorare dispense ed esercizi organizzati, monitora i progressi o allenati subito con i 200 quiz di Programmazione 1.</p>
+          </div>
+          <div class="home-hero-actions">
+            <button type="button" class="home-cta-primary" data-hub-action="quiz"><i class="fa-solid fa-circle-check"></i> Quiz Prog 1 (200)</button>
+            <button type="button" class="home-cta-secondary" data-hub-action="artigiani"><i class="fa-solid fa-file-code" style="color:#10b981"></i> Esercizi &amp; Codice C</button>
+          </div>
+        </div>
+
+        <div class="home-section-label"><i class="fa-solid fa-book-open"></i> Le Tue Materie</div>
+        <div id="homeSubjectsGrid" class="home-subjects-grid"></div>
+
+        <div class="bento-dashboard">
+          <div class="bento-card bento-progress">
+            <div class="bento-label">
+              <span><i class="fa-solid fa-chart-line" style="color:#10b981"></i> Progresso del Semestre</span>
+              <span id="bentoDoneTag">0% completato</span>
+            </div>
+            <div class="progress-big">
+              <span class="progress-pct" id="bentoPct">0%</span>
+              <span class="progress-frac" id="bentoFrac">0 / 0 materiali studiati</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="bentoBar" style="width:0%"></div></div>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Apri una materia e clicca l'icona <strong>✓</strong> su ogni file per tenere traccia dello studio.</p>
+          </div>
+
+          <div class="bento-card bento-recent">
+            <div class="bento-label">
+              <span><i class="fa-solid fa-clock-rotate-left" style="color:#0ea5e9"></i> Riprendi / Recenti</span>
+            </div>
+            <div class="recent-list" id="bentoRecentList">
+              <span style="font-size:12px; color:var(--text-muted);">Apri un file per ritrovarlo qui al volo.</span>
+            </div>
+          </div>
+
+          <div class="bento-card bento-tools">
+            <div class="bento-label">
+              <span><i class="fa-solid fa-stopwatch" style="color:#f59e0b"></i> Focus Pomodoro</span>
+              <span id="homePomoMode">Studio</span>
+            </div>
+            <div class="progress-big">
+              <span class="progress-pct" id="homePomoDisplay" style="color:var(--text-primary); font-family:'JetBrains Mono', monospace;">25:00</span>
+            </div>
+            <div class="home-pomo-controls">
+              <button type="button" class="btn-primary-soft" id="homePomoToggleBtn" style="flex:1;"><i class="fa-solid fa-play"></i> Avvia</button>
+              <button type="button" class="btn-ghost" id="homePomoResetBtn" style="padding:8px 12px; border:1px solid var(--border);" title="Reset timer"><i class="fa-solid fa-rotate-left"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-bottom-grid">
+          <div class="bento-card">
+            <div class="bento-label">
+              <span><i class="fa-solid fa-star" style="color:#f59e0b"></i> I Tuoi Preferiti</span>
+              <button type="button" class="study-pill" onclick="openPortalNav('starred')">Vedi tutti</button>
+            </div>
+            <div class="recent-list" id="homeStarredList">
+              <span style="font-size:12px; color:var(--text-muted);">Nessun preferito salvato. Clicca la stellina su un file per fissarlo qui.</span>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-label">
+              <span><i class="fa-solid fa-wand-magic-sparkles" style="color:#a855f7"></i> Strumenti Rapidi</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" class="tool-btn" id="homeOpenNotesBtn"><span><i class="fa-solid fa-note-sticky" style="color:#f59e0b; margin-right:6px;"></i>Note</span></button>
+              <button type="button" class="tool-btn" id="homeInstallBtn"><span><i class="fa-solid fa-download" style="color:#6366f1; margin-right:6px;"></i>Installa App</span></button>
+              <button type="button" class="tool-btn" data-hub-action="quiz"><span><i class="fa-solid fa-bolt" style="color:#10b981; margin-right:6px;"></i>Simula Quiz</span></button>
+              <button type="button" class="tool-btn" id="homeFocusSearchBtn"><span><i class="fa-solid fa-magnifying-glass" style="color:#0ea5e9; margin-right:6px;"></i>Cerca File</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subject Summary Banner (visibile nelle materie, preferiti, ricerca) -->
       <section class="subject-banner">
         <div class="banner-info">
           <h2 id="bannerTitle"><i class="fa-solid fa-layer-group" style="color:var(--accent)"></i> Tutti i Materiali</h2>
@@ -1628,48 +1871,14 @@
         <div class="banner-stats" id="bannerStats"></div>
       </section>
 
-      <!-- Bento Study Dashboard (solo su home) -->
-      <section id="quickHubStrip" class="bento-dashboard" aria-label="Dashboard di studio">
-        <div class="bento-card bento-progress">
-          <div class="bento-label">
-            <span><i class="fa-solid fa-chart-line" style="color:#10b981"></i> Progresso Studio</span>
-            <span id="bentoDoneTag">0% completato</span>
-          </div>
-          <div class="progress-big">
-            <span class="progress-pct" id="bentoPct">0%</span>
-            <span class="progress-frac" id="bentoFrac">0 / 0 materiali studiati</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" id="bentoBar" style="width:0%"></div></div>
-          <div class="study-filter-pills" id="studyFilterPills">
-            <button type="button" class="study-pill active" data-study-filter="all">Tutti</button>
-            <button type="button" class="study-pill" data-study-filter="todo">Da studiare</button>
-            <button type="button" class="study-pill" data-study-filter="done">Studiati ✓</button>
-          </div>
+      <!-- Study Filter Pills (visibili nelle materie) -->
+      <div id="quickHubStrip" style="display:none; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div class="study-filter-pills" id="studyFilterPills">
+          <button type="button" class="study-pill active" data-study-filter="all">Tutti</button>
+          <button type="button" class="study-pill" data-study-filter="todo">Da studiare</button>
+          <button type="button" class="study-pill" data-study-filter="done">Studiati ✓</button>
         </div>
-
-        <div class="bento-card bento-recent">
-          <div class="bento-label">
-            <span><i class="fa-solid fa-clock-rotate-left" style="color:#0ea5e9"></i> Riprendi / Recenti</span>
-          </div>
-          <div class="recent-list" id="bentoRecentList">
-            <span style="font-size:12px; color:var(--text-muted);">Apri un file per ritrovarlo qui al volo.</span>
-          </div>
-        </div>
-
-        <div class="bento-card bento-tools">
-          <div class="bento-label">
-            <span><i class="fa-solid fa-bolt" style="color:#6366f1"></i> Strumenti Prog 1</span>
-          </div>
-          <button type="button" class="tool-btn" data-hub-action="quiz">
-            <span><i class="fa-solid fa-circle-check" style="color:#6366f1; margin-right:6px;"></i>Quiz Prog 1</span>
-            <span class="nav-count">200</span>
-          </button>
-          <button type="button" class="tool-btn" data-hub-action="artigiani">
-            <span><i class="fa-solid fa-file-code" style="color:#10b981; margin-right:6px;"></i>Esercizi &amp; Codice C</span>
-            <span class="nav-count">C11</span>
-          </button>
-        </div>
-      </section>
+      </div>
 
       <!-- Sub-zones / Sections inside active Subject -->
       <div id="subZonesBar" class="chip-group" style="display:none;"></div>
@@ -2369,6 +2578,7 @@
     }
 
     function render() {
+      const homeDashboardView = document.getElementById('homeDashboardView');
       const subjectBannerEl = document.querySelector('.subject-banner');
       const quickHubStrip = document.getElementById('quickHubStrip');
       const filterBarEl = document.querySelector('.filter-bar');
@@ -2377,16 +2587,12 @@
       const quizEmbedTitle = document.getElementById('quizEmbedTitle');
       const quizEmbedExternal = document.getElementById('quizEmbedExternal');
 
-      const hubAlg = document.getElementById('hubCountAlgebra');
-      const hubArch = document.getElementById('hubCountArch');
-      if (hubAlg) hubAlg.textContent = `${data.filter(d => d.subject === 'Algebra Lineare').length} file · Teoria ed esercizi`;
-      if (hubArch) hubArch.textContent = `${data.filter(d => d.subject === 'architettura degli elaboratori').length} file · ARM & Logisim`;
-
       if (state.navMode === 'quiz-prog1' || state.navMode === 'artigiani') {
         const wantArt = state.navMode === 'artigiani';
         const targetSrc = wantArt ? 'quiz-prog1/index.html?view=artigiani' : 'quiz-prog1/index.html';
+        if (homeDashboardView) homeDashboardView.hidden = true;
         if (subjectBannerEl) subjectBannerEl.style.display = 'none';
-        if (quickHubStrip) quickHubStrip.hidden = true;
+        if (quickHubStrip) quickHubStrip.style.display = 'none';
         if (subZonesBar) subZonesBar.style.display = 'none';
         if (filterBarEl) filterBarEl.style.display = 'none';
         sectionsContainer.style.display = 'none';
@@ -2394,7 +2600,7 @@
         if (quizEmbedSection) quizEmbedSection.hidden = false;
         if (quizEmbedTitle) {
           quizEmbedTitle.innerHTML = wantArt
-            ? '<i class="fa-solid fa-file-code" style="color:#10b981"></i> Compito Artigiani (25 Settembre 2026) — artigiani.c'
+            ? '<i class="fa-solid fa-file-code" style="color:#10b981"></i> Esercizi, Schemi &amp; Codice C — Artigiani'
             : '<i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> Quiz Programmazione 1 (200 domande) &amp; Compito Artigiani';
         }
         if (quizEmbedExternal) quizEmbedExternal.href = targetSrc;
@@ -2411,15 +2617,27 @@
         return;
       }
 
-      if (subjectBannerEl) subjectBannerEl.style.display = '';
-      if (filterBarEl) filterBarEl.style.display = '';
-      sectionsContainer.style.display = '';
+      const q = state.search.toLowerCase().trim();
       if (quizEmbedSection) quizEmbedSection.hidden = true;
 
-      const q = state.search.toLowerCase().trim();
-      if (quickHubStrip) {
-        quickHubStrip.hidden = !(state.navMode === 'all' && state.subject === 'all' && state.macro === 'all' && state.type === 'all' && !q);
+      // Dedicated clean Home Dashboard when navMode === 'all' and not searching
+      if (state.navMode === 'all' && state.subject === 'all' && state.macro === 'all' && !q) {
+        if (homeDashboardView) homeDashboardView.hidden = false;
+        if (subjectBannerEl) subjectBannerEl.style.display = 'none';
+        if (quickHubStrip) quickHubStrip.style.display = 'none';
+        if (subZonesBar) subZonesBar.style.display = 'none';
+        if (filterBarEl) filterBarEl.style.display = 'none';
+        sectionsContainer.style.display = 'none';
+        emptyState.classList.add('hidden');
+        if (typeof updateBentoDashboard === 'function') updateBentoDashboard();
+        return;
       }
+
+      if (homeDashboardView) homeDashboardView.hidden = true;
+      if (subjectBannerEl) subjectBannerEl.style.display = '';
+      if (quickHubStrip) quickHubStrip.style.display = 'flex';
+      if (filterBarEl) filterBarEl.style.display = '';
+      sectionsContainer.style.display = '';
 
       let filtered = data.filter(item => {
         if (hiddenSet.has(item.path)) return false;
@@ -3382,7 +3600,58 @@
           }).join('') || '<span style="font-size:12px; color:var(--text-muted);">Apri un file per ritrovarlo qui al volo.</span>';
         }
       }
+
+      // Render Home Subject Cards Grid
+      const subjGrid = document.getElementById('homeSubjectsGrid');
+      if (subjGrid) {
+        const rootZones = typeof getRootZones === 'function' ? getRootZones() : [];
+        subjGrid.innerHTML = rootZones.map(z => {
+          const zFiles = visible.filter(d => d.subject === z.id);
+          const zDone = zFiles.filter(d => doneSet.has(d.path)).length;
+          const zPct = zFiles.length ? Math.round((zDone / zFiles.length) * 100) : 0;
+          const col = z.color || '#6366f1';
+          return `<button type="button" class="home-subj-card" onclick="openSubjectFromHome('${z.id.replace(/'/g, "\\'")}')">
+            <div class="home-subj-top">
+              <span class="home-subj-icon" style="background:color-mix(in srgb, ${col} 15%, transparent); color:${col};"><i class="fa-solid ${z.icon || 'fa-folder'}"></i></span>
+              <span class="nav-count">${zFiles.length} file</span>
+            </div>
+            <div>
+              <div class="home-subj-title">${escapeHtml(z.label)}</div>
+              <div class="home-subj-desc">${escapeHtml(z.desc || 'Dispense, appunti ed esercizi')}</div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${zPct}%; background:${col};"></div></div>
+            <div class="home-subj-foot">
+              <span>${zDone} / ${zFiles.length} studiati</span>
+              <span style="color:${col};">${zPct}%</span>
+            </div>
+          </button>`;
+        }).join('');
+      }
+
+      // Render Home Starred List
+      const starList = document.getElementById('homeStarredList');
+      if (starList) {
+        const starredFiles = visible.filter(d => starredSet.has(d.path)).slice(0, 4);
+        starList.innerHTML = starredFiles.length
+          ? starredFiles.map(f => {
+              const tm = getTypeMeta(f.type);
+              return `<button type="button" class="recent-item" onclick="openPreview('${f.id}')">
+                <i class="fa-solid ${tm.icon}" style="color:#f59e0b"></i>
+                <span>${escapeHtml(f.title || f.name)}</span>
+              </button>`;
+            }).join('')
+          : '<span style="font-size:12px; color:var(--text-muted);">Nessun preferito salvato. Clicca la stellina su un file per fissarlo qui.</span>';
+      }
     }
+
+    window.openSubjectFromHome = function(subjId) {
+      const sideBtn = document.querySelector(`[data-subject="${subjId}"]`);
+      if (sideBtn) setActiveSidebar(sideBtn);
+      state.navMode = 'subject';
+      state.subject = subjId;
+      state.macro = 'all';
+      render();
+    };
 
     window.toggleDone = function(path) {
       const idx = donePaths.indexOf(path);
@@ -3426,13 +3695,20 @@
     function renderPomo() {
       const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
       const s = String(pomoSeconds % 60).padStart(2, '0');
-      if (pomoDisplay) pomoDisplay.textContent = `${m}:${s}`;
+      const text = `${m}:${s}`;
+      if (pomoDisplay) pomoDisplay.textContent = text;
+      const hDisp = document.getElementById('homePomoDisplay');
+      const hMode = document.getElementById('homePomoMode');
+      const hBtn = document.getElementById('homePomoToggleBtn');
+      if (hDisp) hDisp.textContent = text;
+      if (hMode) hMode.textContent = pomoIsBreak ? 'Pausa (5m)' : 'Studio (25m)';
+      if (hBtn) hBtn.innerHTML = pomoRunning ? '<i class="fa-solid fa-pause"></i> Pausa' : '<i class="fa-solid fa-play"></i> Avvia';
       if (pomoPill) {
         pomoPill.classList.toggle('running', pomoRunning && !pomoIsBreak);
         pomoPill.classList.toggle('break-mode', pomoIsBreak);
       }
     }
-    pomoPill?.addEventListener('click', () => {
+    function togglePomo() {
       pomoRunning = !pomoRunning;
       if (pomoRunning) {
         pomoInterval = setInterval(() => {
@@ -3449,14 +3725,24 @@
         clearInterval(pomoInterval);
       }
       renderPomo();
-    });
-    pomoPill?.addEventListener('dblclick', () => {
+    }
+    function resetPomo() {
       clearInterval(pomoInterval);
       pomoRunning = false;
       pomoIsBreak = false;
       pomoSeconds = 25 * 60;
       renderPomo();
+    }
+    pomoPill?.addEventListener('click', togglePomo);
+    pomoPill?.addEventListener('dblclick', resetPomo);
+    document.getElementById('homePomoToggleBtn')?.addEventListener('click', togglePomo);
+    document.getElementById('homePomoResetBtn')?.addEventListener('click', resetPomo);
+    document.getElementById('homeOpenNotesBtn')?.addEventListener('click', () => {
+      document.getElementById('notesDrawer')?.classList.add('open');
+      loadNoteFor(document.getElementById('notesSubjectSelect')?.value || 'generale');
     });
+    document.getElementById('homeInstallBtn')?.addEventListener('click', handleInstallClick);
+    document.getElementById('homeFocusSearchBtn')?.addEventListener('click', () => searchInput?.focus());
 
     // Quick Scratchpad Notes Drawer
     const notesDrawer = document.getElementById('notesDrawer');
