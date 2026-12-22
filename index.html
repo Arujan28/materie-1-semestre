@@ -1237,14 +1237,6 @@
             <span class="nav-item-left"><i class="fa-solid fa-star" style="color:#f59e0b"></i><span>Preferiti</span></span>
             <span class="nav-count" id="countStarred">0</span>
           </button>
-          <button class="nav-item" id="navQuizProg1" data-nav="quiz-prog1">
-            <span class="nav-item-left"><i class="fa-solid fa-circle-check" style="color:#6366f1"></i><span>Quiz Prog 1</span></span>
-            <span class="nav-count">168</span>
-          </button>
-          <button class="nav-item" id="navArtigiani" data-nav="artigiani">
-            <span class="nav-item-left"><i class="fa-solid fa-file-code" style="color:#10b981"></i><span>Compito Artigiani</span></span>
-            <span class="nav-count">C11</span>
-          </button>
         </div>
       </div>
 
@@ -1254,6 +1246,20 @@
           <button id="openZoneDialogBtn" class="btn-mini-add" title="Crea una nuova zona"><i class="fa-solid fa-plus"></i> Nuova</button>
         </div>
         <div class="nav-list" id="subjectsNavList"></div>
+      </div>
+
+      <div>
+        <div class="nav-group-title">Strumenti Programmazione 1</div>
+        <div class="nav-list">
+          <button class="nav-item" id="navQuizProg1" data-nav="quiz-prog1">
+            <span class="nav-item-left"><i class="fa-solid fa-circle-check" style="color:#6366f1"></i><span>Quiz Prog 1</span></span>
+            <span class="nav-count">200</span>
+          </button>
+          <button class="nav-item" id="navArtigiani" data-nav="artigiani">
+            <span class="nav-item-left"><i class="fa-solid fa-file-code" style="color:#10b981"></i><span>Compito Artigiani</span></span>
+            <span class="nav-count">C11</span>
+          </button>
+        </div>
       </div>
 
       <div>
@@ -1364,7 +1370,7 @@
           <span class="hub-icon" style="background:rgba(99,102,241,0.14); color:#6366f1;"><i class="fa-solid fa-circle-check"></i></span>
           <span class="hub-text">
             <span class="hub-title">Quiz Programmazione 1</span>
-            <span class="hub-sub">168 domande · Modalità Studio &amp; Esame</span>
+            <span class="hub-sub">200 domande · Modalità Studio &amp; Esame</span>
           </span>
         </button>
         <button type="button" class="hub-card hub-featured" data-hub-action="artigiani">
@@ -1422,7 +1428,7 @@
       <!-- Embedded Quiz Prog 1 & Compito Artigiani -->
       <section id="quizEmbedSection" class="quiz-embed-section" hidden>
         <div class="quiz-embed-bar">
-          <h2 id="quizEmbedTitle"><i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> Quiz Programmazione 1 (168 domande) &amp; Compito Artigiani</h2>
+          <h2 id="quizEmbedTitle"><i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> Quiz Programmazione 1 (200 domande) &amp; Compito Artigiani</h2>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="embedJumpQuizBtn" class="btn-ghost" style="padding:7px 12px; font-size:12.5px;"><i class="fa-solid fa-circle-check"></i> Quiz</button>
             <button type="button" id="embedJumpArtBtn" class="btn-ghost" style="padding:7px 12px; font-size:12.5px;"><i class="fa-solid fa-file-code"></i> Compito Artigiani</button>
@@ -2050,7 +2056,7 @@
         if (quizEmbedTitle) {
           quizEmbedTitle.innerHTML = wantArt
             ? '<i class="fa-solid fa-file-code" style="color:#10b981"></i> Compito Artigiani (25 Settembre 2026) — artigiani.c'
-            : '<i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> Quiz Programmazione 1 (168 domande) &amp; Compito Artigiani';
+            : '<i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> Quiz Programmazione 1 (200 domande) &amp; Compito Artigiani';
         }
         if (quizEmbedExternal) quizEmbedExternal.href = targetSrc;
         if (quizEmbedFrame) {

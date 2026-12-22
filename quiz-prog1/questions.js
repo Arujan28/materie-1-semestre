@@ -2854,5 +2854,549 @@ window.QUIZ_QUESTIONS = [
     ],
     "corretta": 0,
     "spiegazione": "Le macro #define sono direttive del preprocessore (Fase 1) che sostituiscono il testo prima della compilazione: non creano alcuna locazione di memoria globale mutabile e rispettano perfettamente il divieto di variabili globali."
+  },
+  {
+    "id": "ADD-01",
+    "modulo": "Modulo 1: La Macchina, i Dati e la Logica",
+    "lezione": "Setup & Debugger",
+    "sezione": "Warning e Standard C11",
+    "difficolta": "Base",
+    "domanda": "Cosa fa il flag -Wextra abbinato a -Wall durante la compilazione con GCC o Clang?",
+    "codice": "gcc -Wall -Wextra -std=c11 main.c -o main",
+    "opzioni": [
+      "Trasforma automaticamente ogni file C in un eseguibile Windows",
+      "Attiva controlli e avvisi supplementari (come variabili o parametri inutilizzati e confronti tra signed e unsigned)",
+      "Disabilita completamente la fase di linking",
+      "Inserisce automaticamente i simboli di debug per lldb"
+    ],
+    "corretta": 1,
+    "spiegazione": "-Wextra attiva un insieme aggiuntivo di diagnostiche non incluse in -Wall, aiutando a intercettare bug sottili come parametri inutilizzati o confronti signed/unsigned."
+  },
+  {
+    "id": "ADD-02",
+    "modulo": "Modulo 1: La Macchina, i Dati e la Logica",
+    "lezione": "Setup & Debugger",
+    "sezione": "Debugger lldb: stampa di espressioni",
+    "difficolta": "Intermedia",
+    "domanda": "In lldb, quale comando permette di valutare e stampare al volo il risultato di una specifica espressione C (ad esempio arr[i] oppure *ptr)?",
+    "codice": "",
+    "opzioni": [
+      "print (abbreviato p) seguito dall'espressione C",
+      "run (abbreviato r) seguito dall'espressione C",
+      "list (abbreviato l) seguito dall'espressione C",
+      "quit (abbreviato q) seguito dall'espressione C"
+    ],
+    "corretta": 0,
+    "spiegazione": "In lldb, print (p) valuta un'espressione nel contesto dello stack frame corrente e ne mostra tipo e valore."
+  },
+  {
+    "id": "ADD-03",
+    "modulo": "Modulo 1: La Macchina, i Dati e la Logica",
+    "lezione": "Setup & Debugger",
+    "sezione": "Terminale Unix: gestione directory e permessi",
+    "difficolta": "Base",
+    "domanda": "Dopo aver compilato un programma creando l'eseguibile app nella cartella corrente su Unix/macOS, perché bisogna scrivere ./app e non semplicemente app?",
+    "codice": "",
+    "opzioni": [
+      "Perché ./ indica alla shell di eseguire il file presente nella directory corrente, che per sicurezza non è inclusa nel PATH di sistema",
+      "Perché app senza ./ viene interpretato come comando per eliminare il file",
+      "Perché GCC salva sempre gli eseguibili in una cartella nascosta chiamata '.'",
+      "Perché ./ attiva automaticamente la modalità debugger"
+    ],
+    "corretta": 0,
+    "spiegazione": "La shell cerca i comandi solo nelle directory elencate nella variabile PATH. Per sicurezza '.' non è nel PATH, quindi serve specificare il percorso relativo ./app."
+  },
+  {
+    "id": "ADD-04",
+    "modulo": "Modulo 1: La Macchina, i Dati e la Logica",
+    "lezione": "Laboratorio 1",
+    "sezione": "Espressioni aritmetiche e resto",
+    "difficolta": "Base",
+    "domanda": "Nel calcolo di ore, minuti e secondi a partire da secondi totali tot = 3665, quale espressione ricava esattamente il numero di minuti residui (1)?",
+    "codice": "int tot = 3665;\nint ore = tot / 3600;\nint min = /* ? */;\nint sec = tot % 60;",
+    "opzioni": [
+      "tot % 60",
+      "(tot % 3600) / 60",
+      "tot / 60",
+      "(tot / 3600) % 60"
+    ],
+    "corretta": 1,
+    "spiegazione": "tot % 3600 isola i secondi che avanzano dopo le ore intere (65), e dividendo per 60 in divisione intera si ottiene 1 minuto."
+  },
+  {
+    "id": "ADD-05",
+    "modulo": "Modulo 1: La Macchina, i Dati e la Logica",
+    "lezione": "Laboratorio 1",
+    "sezione": "Validazione espressioni e formattazione",
+    "difficolta": "Intermedia",
+    "domanda": "Cosa stampa il seguente frammento ispirato al calcolo di uno scontrino fiscale?",
+    "codice": "int qta = 3;\ndouble prezzo = 1.50;\ndouble sub = qta * prezzo;\ndouble sconto = (sub >= 4.0) ? sub * 0.10 : 0.0;\nprintf(\"%.2f\\n\", sub - sconto);",
+    "opzioni": [
+      "4.50",
+      "4.05",
+      "0.45",
+      "4.00"
+    ],
+    "corretta": 1,
+    "spiegazione": "sub vale 4.50, che è >= 4.0, quindi sconto vale 0.45. La differenza sub - sconto è 4.05."
+  },
+  {
+    "id": "ADD-06",
+    "modulo": "Modulo 2: Funzioni, Cicli Avanzati, Array e Ricerca",
+    "lezione": "Laboratorio 2",
+    "sezione": "Controllo di flusso e cicli di simulazione",
+    "difficolta": "Base",
+    "domanda": "In un ciclo while che aggiorna lo stato di una sonda fino a quando la quota è positiva (quota > 0) o il carburante è finito (carb > 0), quale condizione mantiene attivo il ciclo correttamente?",
+    "codice": "",
+    "opzioni": [
+      "while (quota > 0 && carb > 0)",
+      "while (quota > 0 || carb > 0)",
+      "while (quota <= 0 && carb <= 0)",
+      "while (!(quota > 0 && carb > 0))"
+    ],
+    "corretta": 0,
+    "spiegazione": "La simulazione prosegue solo finché entrambe le condizioni sono vere: quota ancora positiva AND carburante residuo > 0."
+  },
+  {
+    "id": "ADD-07",
+    "modulo": "Modulo 2: Funzioni, Cicli Avanzati, Array e Ricerca",
+    "lezione": "Laboratorio 2",
+    "sezione": "Estrazione delle cifre di un intero",
+    "difficolta": "Intermedia",
+    "domanda": "Per calcolare la somma delle cifre decimali di un intero positivo n (come nei numeri di Harshad del Lab 2), quale coppia di operazioni dentro un while (n > 0) è corretta?",
+    "codice": "int somma = 0;\nwhile (n > 0) {\n    /* istruzione 1 */\n    /* istruzione 2 */\n}",
+    "opzioni": [
+      "somma += n / 10; n = n % 10;",
+      "somma += n % 10; n /= 10;",
+      "somma *= n % 10; n -= 10;",
+      "somma += n % 2; n /= 2;"
+    ],
+    "corretta": 1,
+    "spiegazione": "n % 10 estrae l'ultima cifra decimale e n /= 10 rimuove l'ultima cifra troncando verso zero."
+  },
+  {
+    "id": "ADD-08",
+    "modulo": "Modulo 2: Funzioni, Cicli Avanzati, Array e Ricerca",
+    "lezione": "Laboratorio 2",
+    "sezione": "Verifica di un numero di Harshad",
+    "difficolta": "Base",
+    "domanda": "Un intero positivo originale è detto di Harshad se è divisibile per la somma s delle sue cifre. Quale controllo in C evita anche il rischio di divisione per zero?",
+    "codice": "",
+    "opzioni": [
+      "if (s != 0 && originale % s == 0)",
+      "if (originale % s == 0 || s != 0)",
+      "if (originale / s == 0)",
+      "if (s == 0 && originale % s == 0)"
+    ],
+    "corretta": 0,
+    "spiegazione": "Grazie alla short-circuit evaluation di &&, se s == 0 il resto originale % s non viene valutato, prevenendo un crash."
+  },
+  {
+    "id": "ADD-09",
+    "modulo": "Modulo 2: Funzioni, Cicli Avanzati, Array e Ricerca",
+    "lezione": "Laboratorio 2",
+    "sezione": "Salvataggio del valore originale prima del ciclo",
+    "difficolta": "Base",
+    "domanda": "Perché quando si calcola la somma delle cifre di un numero n modificandolo con n /= 10 occorre copiarlo prima in int temp = n;?",
+    "codice": "",
+    "opzioni": [
+      "Perché al termine del ciclo while (n > 0) la variabile n varrà 0 e avremo perso il valore originale necessario per i controlli successivi",
+      "Perché il compilatore C vieta di dividere direttamente un parametro di funzione",
+      "Perché temp viene allocata automaticamente nello Heap",
+      "Perché n /= 10 funziona solo su variabili chiamate temp"
+    ],
+    "corretta": 0,
+    "spiegazione": "Il ciclo di scomposizione distrugge il valore iniziale riducendolo a 0: conservarne una copia permette di usarlo poi (es. per il modulo finale)."
+  },
+  {
+    "id": "ADD-10",
+    "modulo": "Modulo 2: Funzioni, Cicli Avanzati, Array e Ricerca",
+    "lezione": "Laboratorio 3",
+    "sezione": "Frequenze su array di caratteri (DNA)",
+    "difficolta": "Intermedia",
+    "domanda": "Nell'analisi di una sequenza di DNA contenente basi 'A', 'C', 'G', 'T', quale struttura dati consente di contare in una sola passata O(N) le occorrenze di ciascuna base?",
+    "codice": "",
+    "opzioni": [
+      "Un array di 4 interi azzerato (int freq[4] = {0};) incrementato tramite switch sulla base corrente",
+      "Quattro file di testo distinti riscritti ad ogni carattere",
+      "Una matrice 3D allocata nello Stack",
+      "Una variabile char condivisa tra tutte le basi"
+    ],
+    "corretta": 0,
+    "spiegazione": "Un array freq[4] = {0} (o 4 contatori scalari) permette di accumulare tutte le frequenze in un'unica scansione lineare dell'array."
+  },
+  {
+    "id": "ADD-11",
+    "modulo": "Modulo 2: Funzioni, Cicli Avanzati, Array e Ricerca",
+    "lezione": "Laboratorio 3",
+    "sezione": "Confronto tra due sequenze di pari lunghezza",
+    "difficolta": "Base",
+    "domanda": "Come si calcola correttamente la distanza di Hamming (numero di posizioni in cui due array di pari lunghezza n differiscono)?",
+    "codice": "int dist = 0;\nfor (int i = 0; i < n; i++) {\n    if (a[i] != b[i]) dist++;\n}",
+    "opzioni": [
+      "Confrontando a[i] != b[i] nello stesso indice i per i da 0 a n - 1 e incrementando dist",
+      "Confrontando a == b fuori dal ciclo",
+      "Usando un doppio ciclo annidato che confronta ogni elemento di a con ogni elemento di b",
+      "Sottraendo sizeof(a) - sizeof(b)"
+    ],
+    "corretta": 0,
+    "spiegazione": "La distanza di Hamming confronta elementi nella stessa posizione i; basta quindi un singolo ciclo for da 0 a n - 1."
+  },
+  {
+    "id": "ADD-12",
+    "modulo": "Modulo 2: Funzioni, Cicli Avanzati, Array e Ricerca",
+    "lezione": "Laboratorio 3",
+    "sezione": "Simulazione Traffico LAN e percentuali",
+    "difficolta": "Base",
+    "domanda": "In una simulazione di traffico LAN su N pacchetti dove persi conta i pacchetti scartati, come si stampa correttamente la percentuale con 2 decimali?",
+    "codice": "",
+    "opzioni": [
+      "printf(\"%.2f%%\\n\", (persi / N) * 100);",
+      "printf(\"%.2f%%\\n\", 100.0 * persi / N);",
+      "printf(\"%.2f%\\n\", persi * 100 / N);",
+      "printf(\"%d%%\\n\", (double)persi / N);"
+    ],
+    "corretta": 1,
+    "spiegazione": "Moltiplicare per 100.0 forza la divisione in virgola mobile, e %% stampa il simbolo percentuale letterale in printf."
+  },
+  {
+    "id": "ADD-13",
+    "modulo": "Modulo 2: Funzioni, Cicli Avanzati, Array e Ricerca",
+    "lezione": "Laboratorio 3",
+    "sezione": "Generazione casuale vincolata",
+    "difficolta": "Intermedia",
+    "domanda": "Se vuoi generare un valore pseudo-casuale intero compreso nell'intervallo chiuso [10, 25], quale espressione è corretta (dopo srand(time(NULL)))?",
+    "codice": "",
+    "opzioni": [
+      "10 + rand() % 15",
+      "10 + rand() % 16",
+      "rand() % 25 + 10",
+      "10 + rand() % 25"
+    ],
+    "corretta": 1,
+    "spiegazione": "La formula per [min, max] inclusi è min + rand() % (max - min + 1). Qui 25 - 10 + 1 = 16, quindi 10 + rand() % 16 produce valori da 10 a 25."
+  },
+  {
+    "id": "ADD-14",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Laboratorio 4",
+    "sezione": "Indice di scrittura nella compressione in-place",
+    "difficolta": "Intermedia",
+    "domanda": "Nella rimozione dei duplicati o compressione in-place di un array ordinato usando due indici (r lettura, w scrittura), cosa rappresenta w al termine del ciclo?",
+    "codice": "int w = 1;\nfor (int r = 1; r < n; r++) {\n    if (a[r] != a[w - 1]) a[w++] = a[r];\n}",
+    "opzioni": [
+      "Il numero di elementi duplicati rimossi",
+      "La nuova lunghezza logica dell'array compresso (elementi unici in a[0..w-1])",
+      "La capacità fisica allocata in byte",
+      "L'indice del valore massimo dell'array"
+    ],
+    "corretta": 1,
+    "spiegazione": "Ogni volta che viene trovato un nuovo valore distinto lo si copia in a[w] e si incrementa w; alla fine w è esattamente il numero di elementi unici."
+  },
+  {
+    "id": "ADD-15",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Laboratorio 4",
+    "sezione": "Segmenti stabili tramite puntatori",
+    "difficolta": "Avanzata",
+    "domanda": "Se una funzione riceve un segmento di array tramite due puntatori const int *inizio e const int *fine (uno oltre l'ultimo elemento), quanti elementi contiene il segmento?",
+    "codice": "",
+    "opzioni": [
+      "(int)(fine - inizio)",
+      "(int)(fine + inizio)",
+      "sizeof(fine) - sizeof(inizio)",
+      "(int)(*fine - *inizio)"
+    ],
+    "corretta": 0,
+    "spiegazione": "Nell'aritmetica dei puntatori, la sottrazione tra due puntatori dello stesso array restituisce direttamente il numero di elementi (non di byte!) che li separano."
+  },
+  {
+    "id": "ADD-16",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Laboratorio 4",
+    "sezione": "Aritmetica di verifica dell'intervallo",
+    "difficolta": "Base",
+    "domanda": "Con un puntatore di scansione p inizializzato a inizio e un limite esclusivo fine, qual è la condizione corretta del ciclo per visitare tutti gli elementi del segmento?",
+    "codice": "",
+    "opzioni": [
+      "for (const int *p = inizio; p < fine; p++)",
+      "for (const int *p = inizio; p <= fine; p++)",
+      "for (const int *p = inizio; *p < *fine; p++)",
+      "for (const int *p = inizio; p != NULL; p++)"
+    ],
+    "corretta": 0,
+    "spiegazione": "Se fine punta un elemento oltre l'ultimo valido, la condizione stretta p < fine visita tutti e soli gli elementi validi senza andare out-of-bounds."
+  },
+  {
+    "id": "ADD-17",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Lezione 9",
+    "sezione": "Efficienza di strlen nei cicli",
+    "difficolta": "Intermedia",
+    "domanda": "Perché scrivere for (size_t i = 0; i < strlen(s); i++) è sconsigliato rispetto a salvare prima size_t len = strlen(s);?",
+    "codice": "",
+    "opzioni": [
+      "Perché strlen(s) modifica la stringa ad ogni chiamata",
+      "Perché strlen(s) scorre tutta la stringa in O(N) ad ogni iterazione, degradando il ciclo da O(N) a O(N^2) se non ottimizzato dal compilatore",
+      "Perché strlen non può essere usata con variabili di tipo size_t",
+      "Perché strlen restituisce il valore in bit invece che in byte"
+    ],
+    "corretta": 1,
+    "spiegazione": "Calcolare strlen una sola volta prima del ciclo (o controllare s[i] != '\\0') evita scansioni ripetute dell'intera stringa."
+  },
+  {
+    "id": "ADD-18",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Lezione 9",
+    "sezione": "Linearizzazione Row-Major Order",
+    "difficolta": "Intermedia",
+    "domanda": "Data la matrice int M[4][5]; memorizzata in Row-Major Order, quale formula calcola l'offset lineare in elementi dell'elemento M[2][3]?",
+    "codice": "",
+    "opzioni": [
+      "2 * 4 + 3 = 11",
+      "2 * 5 + 3 = 13",
+      "3 * 5 + 2 = 17",
+      "2 + 3 = 5"
+    ],
+    "corretta": 1,
+    "spiegazione": "In Row-Major Order si moltiplica l'indice di riga per il numero di COLONNE e si somma l'indice di colonna: i * C + j = 2 * 5 + 3 = 13."
+  },
+  {
+    "id": "ADD-19",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Laboratorio 5",
+    "sezione": "Cifrario XOR byte-a-byte",
+    "difficolta": "Intermedia",
+    "domanda": "Quale proprietà dell'operatore bitwise XOR (^) lo rende comodo per cifrare e decifrare un byte con la stessa chiave k?",
+    "codice": "unsigned char cifrato = c ^ k;\nunsigned char decifrato = cifrato ^ k;",
+    "opzioni": [
+      "Applicare due volte XOR con la stessa chiave k restituisce esattamente il byte originale: (c ^ k) ^ k == c",
+      "XOR trasforma sempre ogni carattere minuscolo in maiuscolo",
+      "XOR azzera automaticamente il terminatore di stringa '\\0'",
+      "XOR funziona solo su numeri floating-point"
+    ],
+    "corretta": 0,
+    "spiegazione": "Poiché k ^ k == 0 e c ^ 0 == c, lo XOR è involutivo: applicarlo una seconda volta con la stessa chiave ripristina il dato originale."
+  },
+  {
+    "id": "ADD-20",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Laboratorio 5",
+    "sezione": "Cifrario di Cesare con modulo 26",
+    "difficolta": "Base",
+    "domanda": "Per ruotare in avanti di shift posizioni una lettera minuscola c in ['a'..'z'] restando nell'alfabeto inglese, quale formula è corretta?",
+    "codice": "",
+    "opzioni": [
+      "((c - 'a' + shift) % 26) + 'a'",
+      "(c + shift) % 26",
+      "((c + 'a' + shift) % 26) - 'a'",
+      "c + (shift % 26)"
+    ],
+    "corretta": 0,
+    "spiegazione": "Sottraendo 'a' si mappa la lettera in 0..25, si applica il modulo 26 per il wrap-around circolare, poi si risomma 'a'."
+  },
+  {
+    "id": "ADD-21",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Laboratorio 5",
+    "sezione": "Rimozione newline dopo fgets",
+    "difficolta": "Base",
+    "domanda": "Dopo aver letto una password con fgets(pwd, sizeof(pwd), stdin), quale riga rimuove in sicurezza l'eventuale '\\n' finale?",
+    "codice": "",
+    "opzioni": [
+      "pwd[strcspn(pwd, \"\\n\")] = '\\0';",
+      "pwd[strlen(pwd)] = '\\n';",
+      "strcpy(pwd, \"\\n\");",
+      "pwd = NULL;"
+    ],
+    "corretta": 0,
+    "spiegazione": "strcspn(pwd, \"\\n\") restituisce l'indice del primo '\\n' oppure la lunghezza della stringa se non presente; scrivere '\\0' in quella posizione è sempre sicuro."
+  },
+  {
+    "id": "ADD-22",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Lezione 11",
+    "sezione": "Argomenti CLI e conversione sicura",
+    "difficolta": "Intermedia",
+    "domanda": "Perché in un programma CLI è preferibile convertire argv[1] con strtol(argv[1], &end, 10) anziché atoi(argv[1])?",
+    "codice": "",
+    "opzioni": [
+      "Perché strtol permette di verificare errori di formato e caratteri extra tramite endptr (e overflow tramite errno), mentre atoi ritorna silenziosamente 0 su input invalido",
+      "Perché atoi funziona solo su stringhe più lunghe di 100 caratteri",
+      "Perché strtol modifica argv[0] automaticamente",
+      "Perché atoi non è presente nello standard C"
+    ],
+    "corretta": 0,
+    "spiegazione": "Con strtol si controlla se end == argv[1] (nessuna cifra letta) o *end != '\\0' (testo residuo invalido), impossibile con atoi."
+  },
+  {
+    "id": "ADD-23",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Lezione 11",
+    "sezione": "Modalità di apertura file",
+    "difficolta": "Base",
+    "domanda": "Quale modalità di fopen permette di aggiungere nuove righe alla fine di un file di log esistente senza cancellarne il contenuto precedente?",
+    "codice": "",
+    "opzioni": [
+      "\"w\"",
+      "\"a\"",
+      "\"r\"",
+      "\"wb\""
+    ],
+    "corretta": 1,
+    "spiegazione": "La modalità \"a\" (append) posiziona il cursore in fondo al file preservando tutto ciò che già contiene; \"w\" invece lo tronca a zero byte."
+  },
+  {
+    "id": "ADD-24",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Lezione 11",
+    "sezione": "Chiamate successive a strtok",
+    "difficolta": "Base",
+    "domanda": "Dopo la prima chiamata char *tok = strtok(riga, \",\");, cosa va passato come primo argomento nelle chiamate successive dentro il ciclo while?",
+    "codice": "",
+    "opzioni": [
+      "NULL",
+      "riga",
+      "\"\\0\"",
+      "tok + 1"
+    ],
+    "corretta": 0,
+    "spiegazione": "Passando NULL, strtok riprende a tokenizzare la stessa stringa a partire dalla posizione salvata internamente."
+  },
+  {
+    "id": "ADD-25",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Laboratorio 6",
+    "sezione": "Aggiornamento di un record binario",
+    "difficolta": "Intermedia",
+    "domanda": "Dopo aver letto un record binario con fread(&rec, sizeof(Record), 1, fp) in modalità \"r+b\", cosa occorre fare prima di riscrivere lo stesso record modificato?",
+    "codice": "",
+    "opzioni": [
+      "Riposizionare il cursore indietro di sizeof(Record) byte con fseek(fp, -(long)sizeof(Record), SEEK_CUR) (o all'offset esatto con SEEK_SET)",
+      "Chiudere il file e riaprirlo in modalità \"w\"",
+      "Chiamare direttamente fwrite senza riposizionare il cursore",
+      "Azzerare il puntatore fp = NULL"
+    ],
+    "corretta": 0,
+    "spiegazione": "fread fa avanzare automaticamente il cursore di un intero record: senza fseek indietro, fwrite sovrascriverebbe il record successivo."
+  },
+  {
+    "id": "ADD-26",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Laboratorio 6",
+    "sezione": "Calcolo del numero di record in un file binario",
+    "difficolta": "Base",
+    "domanda": "Dato un file binario contenente solo record di tipo Esame, come si ottiene il numero totale di record presenti?",
+    "codice": "fseek(fp, 0L, SEEK_END);\nlong bytes = ftell(fp);\n/* numero record = ? */",
+    "opzioni": [
+      "bytes / (long)sizeof(Esame)",
+      "bytes * (long)sizeof(Esame)",
+      "bytes + (long)sizeof(Esame)",
+      "ftell(fp) % 10"
+    ],
+    "corretta": 0,
+    "spiegazione": "ftell a SEEK_END fornisce la dimensione totale in byte; dividendola per sizeof(Esame) si ottiene il numero esatto di record."
+  },
+  {
+    "id": "ADD-27",
+    "modulo": "Modulo 3: Puntatori, Stringhe, Matrici e Ordinamento",
+    "lezione": "Laboratorio 6",
+    "sezione": "Controllo errori su file di log",
+    "difficolta": "Base",
+    "domanda": "Se un analizzatore di log incontra un'opzione CLI non riconosciuta, su quale flusso deve stampare il messaggio d'errore e cosa deve restituire dal main?",
+    "codice": "",
+    "opzioni": [
+      "Stampare su stderr con fprintf(stderr, ...) e restituire un codice diverso da 0 (es. EXIT_FAILURE)",
+      "Stampare su stdout con printf e restituire 0",
+      "Scrivere nel file di input e chiamare fclose(NULL)",
+      "Ignorare l'errore silenziosamente"
+    ],
+    "corretta": 0,
+    "spiegazione": "Per convenzione POSIX gli errori vanno sempre su stderr (non catturato dal redirect >) e il processo termina con exit status != 0."
+  },
+  {
+    "id": "ADD-28",
+    "modulo": "Modulo 4: File Binari, Ricorsione, Heap e Strutture Dati",
+    "lezione": "Laboratorio 7",
+    "sezione": "Verifica di malloc e calloc",
+    "difficolta": "Base",
+    "domanda": "Quale controllo difensivo va scritto immediatamente dopo aver allocato un array dinamico di record con malloc o calloc?",
+    "codice": "Articolo *inv = calloc(n, sizeof(Articolo));",
+    "opzioni": [
+      "if (inv == NULL) { fprintf(stderr, \"Errore memoria\\n\"); exit(EXIT_FAILURE); }",
+      "if (inv == 0) { free(inv); return 0; }",
+      "if (sizeof(inv) == 0) { return; }",
+      "Non serve alcun controllo perché calloc non fallisce mai"
+    ],
+    "corretta": 0,
+    "spiegazione": "Se la memoria Heap non è sufficiente, malloc e calloc restituiscono NULL; dereferenziare NULL causerebbe un Segmentation Fault."
+  },
+  {
+    "id": "ADD-29",
+    "modulo": "Modulo 4: File Binari, Ricorsione, Heap e Strutture Dati",
+    "lezione": "Laboratorio 7",
+    "sezione": "Ridimensionamento sicuro con realloc",
+    "difficolta": "Intermedia",
+    "domanda": "Quando si espande l'inventario dinamico con realloc, perché conviene scrivere Articolo *tmp = realloc(inv, nuova_dim); invece di inv = realloc(inv, nuova_dim);?",
+    "codice": "",
+    "opzioni": [
+      "Perché se realloc fallisce restituisce NULL lasciando intatto il vecchio blocco; sovrascrivere inv causerebbe un memory leak perdendo il riferimento ai dati esistenti",
+      "Perché realloc non accetta lo stesso puntatore a sinistra e a destra dell'uguale",
+      "Perché tmp viene allocata automaticamente nello Stack",
+      "Perché realloc cancella sempre tutti gli elementi esistenti"
+    ],
+    "corretta": 0,
+    "spiegazione": "Usare un puntatore temporaneo tmp garantisce che in caso di errore (tmp == NULL) il vecchio blocco inv resti accessibile e possa essere gestito o liberato."
+  },
+  {
+    "id": "ADD-30",
+    "modulo": "Modulo 4: File Binari, Ricorsione, Heap e Strutture Dati",
+    "lezione": "Laboratorio 7",
+    "sezione": "Differenza tra malloc e calloc",
+    "difficolta": "Base",
+    "domanda": "Qual è la differenza pratica principale tra malloc(n * sizeof(int)) e calloc(n, sizeof(int))?",
+    "codice": "",
+    "opzioni": [
+      "malloc lascia la memoria non inizializzata (garbage), mentre calloc azzera tutti i byte allocati",
+      "calloc alloca sullo Stack mentre malloc alloca sullo Heap",
+      "malloc può allocare solo struct, calloc solo array di interi",
+      "calloc non richiede di chiamare free()"
+    ],
+    "corretta": 0,
+    "spiegazione": "Entrambe allocano sullo Heap e richiedono free(), ma calloc prende due parametri e inizializza ogni byte a 0."
+  },
+  {
+    "id": "ADD-31",
+    "modulo": "Modulo 4: File Binari, Ricorsione, Heap e Strutture Dati",
+    "lezione": "Laboratorio 8",
+    "sezione": "Operazione POP su pila dinamica",
+    "difficolta": "Intermedia",
+    "domanda": "In una pila dinamica implementata come lista semplicemente concatenata, quale complessità temporale hanno le operazioni PUSH, POP e TOP eseguite in testa?",
+    "codice": "",
+    "opzioni": [
+      "Tutte e tre hanno complessità O(1) costante",
+      "PUSH è O(1) ma POP è O(N)",
+      "Tutte e tre sono O(N) perché bisogna scorrere la lista",
+      "TOP è O(log N) mentre PUSH e POP sono O(1)"
+    ],
+    "corretta": 0,
+    "spiegazione": "Far coincidere la cima della pila con la testa della lista consente di inserire, rimuovere e leggere il nodo superiore in tempo costante O(1)."
+  },
+  {
+    "id": "ADD-32",
+    "modulo": "Modulo 4: File Binari, Ricorsione, Heap e Strutture Dati",
+    "lezione": "Laboratorio 8",
+    "sezione": "Controllo coda o pila vuota prima di POP/TOP",
+    "difficolta": "Base",
+    "domanda": "Cosa bisogna verificare sempre prima di eseguire una POP o leggere il valore TOP su una pila dinamica implementata con Nodo *cima?",
+    "codice": "",
+    "opzioni": [
+      "Che cima != NULL (pila non vuota), per evitare di dereferenziare NULL causando Segmentation Fault",
+      "Che sizeof(cima) == 8",
+      "Che il valore in cima sia diverso da 0",
+      "Che la pila contenga almeno 2 elementi"
+    ],
+    "corretta": 0,
+    "spiegazione": "Su una pila vuota cima vale NULL: accedere a cima->dato o cima->prossimo senza prima controllare cima != NULL provoca crash immediato."
   }
 ];
