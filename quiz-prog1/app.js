@@ -725,266 +725,30 @@
     }
   });
 
-  // Compito Artigiani (25 Settembre 2026) — Sorgente e Navigazione
-  const ARTIGIANI_SOURCE = `#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+  // Archivio Esercizi, Schemi & Codice C (dinamico: exercises.js + localStorage)
+  const CUSTOM_EX_KEY = 'prog1_custom_exercises_v1';
+  let activeExerciseId = null;
 
-#define MAX_PARAM_LEN 15
-#define MAX_FILE_LEN 20   /* 15 caratteri + ".txt" (4) + '\\0' (1) */
-#define MAX_STR_LEN 11    /* 10 caratteri + '\\0' (1) */
-
-typedef struct {
-    char input[MAX_FILE_LEN];
-    char output[MAX_FILE_LEN];
-} Params;
-
-typedef struct {
-    char nome[MAX_STR_LEN];
-    char cognome[MAX_STR_LEN];
-    int eta;
-    int ordini;
-    int pezzi;
-    char turno;
-} Artigiano;
-
-typedef struct Nodo {
-    Artigiano data;
-    struct Nodo *next;
-} Nodo;
-
-Params getParams(int argc, char *argv[]);
-float media(Artigiano a);
-void inserisciOrdinato(Nodo **head, Artigiano a);
-void inserisciInTesta(Nodo **head, Nodo *nodo);
-Nodo *readFile(const char *nomeFile);
-Nodo *getMax(Nodo **head);
-void writeFile(const char *nomeFile, Nodo *head);
-void stampaArtigiano(Artigiano a);
-void stampaLista(Nodo *head);
-void liberaLista(Nodo *head);
-
-int main(int argc, char *argv[]) {
-    Params params = getParams(argc, argv);                  /* PUNTO 1 */
-    printf("=======PUNTO 1=======\\n");
-    printf("input = %s, output = %s\\n\\n", params.input, params.output);
-
-    Nodo *listaA = readFile(params.input);                  /* PUNTO 2 */
-    printf("=======PUNTO 2=======\\n");
-    stampaLista(listaA);
-    printf("\\n");
-
-    printf("=======PUNTO 3=======\\n");                 /* PUNTO 3 */
-    Nodo *top1 = getMax(&listaA);
-    if (top1 != NULL) {
-        stampaArtigiano(top1->data);
-    } else {
-        printf("La lista A e' vuota.\\n");
+  function loadCustomExercises() {
+    try {
+      const raw = localStorage.getItem(CUSTOM_EX_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
     }
-    printf("\\n");
-
-    Nodo *listaB = NULL;                                    /* PUNTO 4 */
-    if (top1 != NULL) {
-        inserisciInTesta(&listaB, top1);
-    }
-    for (int i = 0; i < 2; i++) {
-        Nodo *maxNodo = getMax(&listaA);
-        if (maxNodo != NULL) {
-            inserisciInTesta(&listaB, maxNodo);
-        }
-    }
-
-    printf("=======PUNTO 4=======\\n");
-    printf("Lista A:\\n");
-    stampaLista(listaA);
-    printf("Lista B:\\n");
-    stampaLista(listaB);
-
-    writeFile(params.output, listaB);                       /* PUNTO 5 */
-
-    liberaLista(listaA);
-    liberaLista(listaB);
-    return EXIT_SUCCESS;
-}
-
-Params getParams(int argc, char *argv[]) {
-    if (argc != 3) {
-        fprintf(stderr, "Errore: uso corretto -> %s <nome_input> <nome_output>\\n", argv[0]);
-        exit(EXIT_FAILURE);
-    }
-    if (strlen(argv[1]) == 0 || strlen(argv[1]) > MAX_PARAM_LEN ||
-        strlen(argv[2]) == 0 || strlen(argv[2]) > MAX_PARAM_LEN) {
-        fprintf(stderr, "Errore: i nomi dei file devono avere tra 1 e %d caratteri.\\n", MAX_PARAM_LEN);
-        exit(EXIT_FAILURE);
-    }
-    Params p;
-    snprintf(p.input, MAX_FILE_LEN, "%s.txt", argv[1]);
-    snprintf(p.output, MAX_FILE_LEN, "%s.txt", argv[2]);
-
-    FILE *test = fopen(p.input, "r");
-    if (test == NULL) {
-        fprintf(stderr, "Errore: impossibile aprire il file di input '%s'.\\n", p.input);
-        exit(EXIT_FAILURE);
-    }
-    fclose(test);
-    return p;
-}
-
-float media(Artigiano a) {
-    if (a.ordini == 0) {
-        return 0.0f;
-    }
-    return (float)a.pezzi / (float)a.ordini;
-}
-
-void inserisciOrdinato(Nodo **head, Artigiano a) {
-    Nodo *nuovo = (Nodo *)malloc(sizeof(Nodo));
-    if (nuovo == NULL) {
-        fprintf(stderr, "Errore: allocazione di memoria fallita.\\n");
-        exit(EXIT_FAILURE);
-    }
-    nuovo->data = a;
-    nuovo->next = NULL;
-
-    if (*head == NULL || a.eta < (*head)->data.eta) {
-        nuovo->next = *head;
-        *head = nuovo;
-        return;
-    }
-
-    Nodo *curr = *head;
-    while (curr->next != NULL && curr->next->data.eta <= a.eta) {
-        curr = curr->next;
-    }
-    nuovo->next = curr->next;
-    curr->next = nuovo;
-}
-
-void inserisciInTesta(Nodo **head, Nodo *nodo) {
-    if (nodo == NULL) {
-        return;
-    }
-    nodo->next = *head;
-    *head = nodo;
-}
-
-Nodo *readFile(const char *nomeFile) {
-    FILE *fp = fopen(nomeFile, "r");
-    if (fp == NULL) {
-        fprintf(stderr, "Errore: impossibile aprire '%s' in lettura.\\n", nomeFile);
-        exit(EXIT_FAILURE);
-    }
-    Nodo *head = NULL;
-    Artigiano a;
-    while (fscanf(fp, "%10s %10s %d %d %d %c",
-                  a.nome, a.cognome, &a.eta, &a.ordini, &a.pezzi, &a.turno) == 6) {
-        inserisciOrdinato(&head, a);
-    }
-    fclose(fp);
-    return head;
-}
-
-Nodo *getMax(Nodo **head) {
-    if (head == NULL || *head == NULL) {
-        return NULL;
-    }
-    Nodo *curr = *head, *prev = NULL;
-    Nodo *maxNodo = *head, *maxPrev = NULL;
-    float maxMedia = media((*head)->data);
-
-    while (curr != NULL) {
-        float m = media(curr->data);
-        if (m > maxMedia) {
-            maxMedia = m;
-            maxNodo = curr;
-            maxPrev = prev;
-        }
-        prev = curr;
-        curr = curr->next;
-    }
-
-    if (maxPrev == NULL) {
-        *head = maxNodo->next;
-    } else {
-        maxPrev->next = maxNodo->next;
-    }
-    maxNodo->next = NULL;
-    return maxNodo;
-}
-
-void writeFile(const char *nomeFile, Nodo *head) {
-    FILE *fp = fopen(nomeFile, "w");
-    if (fp == NULL) {
-        fprintf(stderr, "Errore: impossibile aprire '%s' in scrittura.\\n", nomeFile);
-        exit(EXIT_FAILURE);
-    }
-    Nodo *curr = head;
-    while (curr != NULL) {
-        fprintf(fp, "%s %s %d %d %d %c %5.2f\\n",
-                curr->data.nome, curr->data.cognome, curr->data.eta,
-                curr->data.ordini, curr->data.pezzi, curr->data.turno,
-                media(curr->data));
-        curr = curr->next;
-    }
-    fclose(fp);
-}
-
-void stampaArtigiano(Artigiano a) {
-    printf("%10s %10s %3d %3d %3d %c %5.2f\\n",
-           a.nome, a.cognome, a.eta, a.ordini, a.pezzi, a.turno, media(a));
-}
-
-void stampaLista(Nodo *head) {
-    Nodo *curr = head;
-    while (curr != NULL) {
-        stampaArtigiano(curr->data);
-        curr = curr->next;
-    }
-}
-
-void liberaLista(Nodo *head) {
-    while (head != NULL) {
-        Nodo *tmp = head;
-        head = head->next;
-        free(tmp);
-    }
-}`;
-
-  const artigianiCodeContent = document.getElementById('artigiani-code-content');
-  if (artigianiCodeContent) {
-    artigianiCodeContent.innerHTML = highlightC(ARTIGIANI_SOURCE);
   }
 
-  if (btnExamGuideNav) {
-    btnExamGuideNav.addEventListener('click', () => {
-      if (session?.timerHandle) clearInterval(session.timerHandle);
-      session = null;
-      showView('exam-guide');
-    });
+  function saveCustomExercises(list) {
+    try {
+      localStorage.setItem(CUSTOM_EX_KEY, JSON.stringify(list));
+    } catch {}
   }
 
-  const btnBackFromGuide = document.getElementById('btn-back-from-guide');
-  if (btnBackFromGuide) {
-    btnBackFromGuide.addEventListener('click', () => showView('setup'));
-  }
-
-  const btnStartArtigianiQuiz = document.getElementById('btn-start-artigiani-quiz');
-  if (btnStartArtigianiQuiz) {
-    btnStartArtigianiQuiz.addEventListener('click', () => {
-      const pool = QUESTIONS.filter(q => q.lezione === 'Compito Artigiani (25 Set 2026)');
-      startQuiz(pool, { shuffleQs: false, shuffleOpts: true, limit: 'all', mode: 'study', timerMinutes: 0 });
-    });
-  }
-
-  const btnCopyArtigiani = document.getElementById('btn-copy-artigiani');
-  if (btnCopyArtigiani) {
-    btnCopyArtigiani.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(ARTIGIANI_SOURCE);
-        btnCopyArtigiani.textContent = 'Copiato!';
-        setTimeout(() => { btnCopyArtigiani.textContent = 'Copia Codice'; }, 1600);
-      } catch {}
-    });
+  function getAllExercises() {
+    const builtIn = Array.isArray(window.EXERCISES_DATA) ? window.EXERCISES_DATA : [];
+    const custom = loadCustomExercises().map(e => ({ ...e, isCustom: true }));
+    return [...builtIn, ...custom];
   }
 
   function downloadTextFile(filename, content) {
@@ -999,37 +763,279 @@ void liberaLista(Nodo *head) {
     URL.revokeObjectURL(url);
   }
 
-  const btnDownloadArtigiani = document.getElementById('btn-download-artigiani');
-  if (btnDownloadArtigiani) {
-    btnDownloadArtigiani.addEventListener('click', () => downloadTextFile('artigiani.c', ARTIGIANI_SOURCE));
+  function renderExercisesSelector() {
+    const sel = document.getElementById('exercises-selector');
+    if (!sel) return;
+    const all = getAllExercises();
+    if (!all.length) {
+      sel.innerHTML = '';
+      return;
+    }
+    if (!activeExerciseId || !all.some(e => e.id === activeExerciseId)) {
+      activeExerciseId = all[0].id;
+    }
+    sel.innerHTML = '';
+    for (const ex of all) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ex-tab-btn' + (ex.id === activeExerciseId ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(ex.id === activeExerciseId));
+      btn.innerHTML = `<span>${escapeHtml(ex.shortLabel || ex.title)}</span>` +
+        (ex.isCustom ? '<span class="ex-tab-badge">Locale</span>' : '');
+      btn.addEventListener('click', () => {
+        activeExerciseId = ex.id;
+        renderExercisesSelector();
+        renderActiveExercise();
+      });
+      sel.appendChild(btn);
+    }
   }
 
-  const artigianiInputEl = document.getElementById('artigiani-input-content');
-  const btnCopyInput = document.getElementById('btn-copy-input');
-  if (btnCopyInput && artigianiInputEl) {
-    btnCopyInput.addEventListener('click', async () => {
+  function renderActiveExercise() {
+    const container = document.getElementById('exercise-detail-container');
+    if (!container) return;
+    const all = getAllExercises();
+    const ex = all.find(e => e.id === activeExerciseId) || all[0];
+    if (!ex) {
+      container.innerHTML = '<div class="card"><p>Nessun esercizio presente. Clicca "+ Aggiungi Esercizio" per crearne uno.</p></div>';
+      return;
+    }
+
+    const overviewHtml = (ex.overviewRows && ex.overviewRows.length)
+      ? `<div class="card">
+          <div class="card-header">
+            <h3>Panoramica: Cosa chiede la traccia</h3>
+            ${ex.metaTag ? `<span class="tag tag-section">${escapeHtml(ex.metaTag)}</span>` : ''}
+          </div>
+          <div class="table-wrap">
+            <table class="exam-table">
+              <thead><tr><th>Punto</th><th>Punti</th><th>Funzione principale</th><th>Obiettivo richiesto</th></tr></thead>
+              <tbody>
+                ${ex.overviewRows.map(r => `<tr>
+                  <td><strong>${escapeHtml(r.punto)}</strong></td>
+                  <td>${escapeHtml(r.punti || '')}</td>
+                  <td><code>${escapeHtml(r.fn || '').replace(/\n/g, '</code><br><code>')}</code></td>
+                  <td>${escapeHtml(r.obj || '')}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          ${ex.compileCmd ? `<div class="exam-callout info"><strong>Compilazione ed esecuzione:</strong><pre class="code-block"><code>${escapeHtml(ex.compileCmd)}</code></pre></div>` : ''}
+        </div>`
+      : (ex.compileCmd ? `<div class="card"><div class="exam-callout info" style="margin-top:0;"><strong>Compilazione ed esecuzione:</strong><pre class="code-block"><code>${escapeHtml(ex.compileCmd)}</code></pre></div></div>` : '');
+
+    const stepsHtml = (ex.steps && ex.steps.length)
+      ? `<div class="card">
+          <h3>Schema &amp; Spiegazione Passo dopo Passo</h3>
+          <div class="exam-steps-grid">
+            ${ex.steps.map(s => `<div class="exam-step-box"><h4>${escapeHtml(s.title)}</h4><p>${escapeHtml(s.body)}</p></div>`).join('')}
+          </div>
+        </div>`
+      : '';
+
+    const dictHtml = (ex.dictionary && ex.dictionary.length)
+      ? `<div class="card">
+          <div class="card-header">
+            <h3>Dizionario dei Comandi C usati</h3>
+            <input type="search" id="dict-filter" class="dict-filter-input" placeholder="Filtra comando (es. fopen, malloc)..." aria-label="Filtra dizionario comandi C">
+          </div>
+          <div class="table-wrap">
+            <table class="exam-table exam-dict-table" id="dict-table">
+              <thead><tr><th>Comando / Sintassi</th><th>Libreria</th><th>Spiegazione chiara</th></tr></thead>
+              <tbody>
+                ${ex.dictionary.map(d => `<tr><td>${escapeHtml(d.cmd)}</td><td>${escapeHtml(d.lib)}</td><td>${escapeHtml(d.desc)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`
+      : '';
+
+    const inputHtml = ex.inputData
+      ? `<div class="card">
+          <div class="card-header">
+            <h3>File di Test: <code>${escapeHtml(ex.inputFilename || 'input.txt')}</code></h3>
+            <div class="code-toolbar">
+              <button type="button" id="btn-download-input" class="btn btn-secondary btn-sm">⬇ Scarica ${escapeHtml(ex.inputFilename || 'input.txt')}</button>
+              <button type="button" id="btn-copy-input" class="btn btn-secondary btn-sm">Copia input</button>
+            </div>
+          </div>
+          <pre class="code-block"><code>${escapeHtml(ex.inputData)}</code></pre>
+        </div>`
+      : '';
+
+    const hasOutOrMistakes = ex.expectedOutput || (ex.mistakes && ex.mistakes.length) || ex.extraNoteBody;
+    const outputHtml = hasOutOrMistakes
+      ? `<div class="card">
+          <h3>Output di Controllo &amp; Note</h3>
+          <div class="exam-two-col">
+            <div>
+              ${ex.expectedOutput ? `<h4>Output atteso</h4><pre class="code-block"><code>${escapeHtml(ex.expectedOutput)}</code></pre>` : ''}
+            </div>
+            <div>
+              ${(ex.mistakes && ex.mistakes.length) ? `<div class="exam-callout warn" style="margin-top:0;"><strong>Errori / Prompt da ricordare</strong><ul>${ex.mistakes.map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul></div>` : ''}
+              ${ex.extraNoteBody ? `<div class="exam-callout note"><strong>${escapeHtml(ex.extraNoteTitle || 'Nota')}</strong><p style="margin:0.35rem 0 0;">${escapeHtml(ex.extraNoteBody)}</p></div>` : ''}
+            </div>
+          </div>
+        </div>`
+      : '';
+
+    const fname = ex.codeFilename || 'soluzione.c';
+    container.innerHTML = `
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="tag tag-lesson">${escapeHtml(ex.badge || 'Esercizio C')}</span>
+          <h2 id="exam-guide-heading" style="margin-top:8px;">${escapeHtml(ex.title)}</h2>
+          ${ex.subtitle ? `<p>${escapeHtml(ex.subtitle)}</p>` : ''}
+        </div>
+        <div class="exam-hero-actions">
+          ${ex.quizLesson ? `<button type="button" id="btn-start-ex-quiz" class="btn btn-primary">${escapeHtml(ex.quizLabel || 'Esercitati con i Quiz →')}</button>` : ''}
+          ${ex.isCustom ? `<button type="button" id="btn-delete-ex" class="btn btn-danger btn-sm">Elimina</button>` : ''}
+          <button type="button" id="btn-back-from-guide" class="btn btn-secondary">← Torna ai Quiz</button>
+        </div>
+      </div>
+      ${overviewHtml}
+      ${stepsHtml}
+      <div class="card">
+        <div class="card-header">
+          <h3>Codice Sorgente: <code>${escapeHtml(fname)}</code></h3>
+          <div class="code-toolbar">
+            <button type="button" id="btn-download-ex-code" class="btn btn-primary btn-sm">⬇ Scarica ${escapeHtml(fname)}</button>
+            <button type="button" id="btn-copy-ex-code" class="btn btn-secondary btn-sm">Copia Codice</button>
+          </div>
+        </div>
+        <pre class="code-block"><code>${highlightC(ex.code || '')}</code></pre>
+      </div>
+      ${dictHtml}
+      ${inputHtml}
+      ${outputHtml}
+    `;
+
+    // Bind dynamic handlers
+    container.querySelector('#btn-back-from-guide')?.addEventListener('click', () => showView('setup'));
+
+    const btnQuiz = container.querySelector('#btn-start-ex-quiz');
+    if (btnQuiz && ex.quizLesson) {
+      btnQuiz.addEventListener('click', () => {
+        const pool = QUESTIONS.filter(q => q.lezione === ex.quizLesson);
+        startQuiz(pool, { shuffleQs: false, shuffleOpts: true, limit: 'all', mode: 'study', timerMinutes: 0 });
+      });
+    }
+
+    container.querySelector('#btn-delete-ex')?.addEventListener('click', () => {
+      const updated = loadCustomExercises().filter(item => item.id !== ex.id);
+      saveCustomExercises(updated);
+      activeExerciseId = null;
+      renderExercisesSelector();
+      renderActiveExercise();
+    });
+
+    container.querySelector('#btn-download-ex-code')?.addEventListener('click', () => downloadTextFile(fname, ex.code || ''));
+    const btnCopyCode = container.querySelector('#btn-copy-ex-code');
+    btnCopyCode?.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(artigianiInputEl.textContent);
-        btnCopyInput.textContent = 'Copiato!';
-        setTimeout(() => { btnCopyInput.textContent = 'Copia input.txt'; }, 1600);
+        await navigator.clipboard.writeText(ex.code || '');
+        btnCopyCode.textContent = 'Copiato!';
+        setTimeout(() => { btnCopyCode.textContent = 'Copia Codice'; }, 1600);
       } catch {}
     });
-  }
 
-  const btnDownloadInput = document.getElementById('btn-download-input');
-  if (btnDownloadInput && artigianiInputEl) {
-    btnDownloadInput.addEventListener('click', () => downloadTextFile('input.txt', artigianiInputEl.textContent + '\n'));
-  }
+    const inFname = ex.inputFilename || 'input.txt';
+    container.querySelector('#btn-download-input')?.addEventListener('click', () => downloadTextFile(inFname, (ex.inputData || '') + '\n'));
+    const btnCopyIn = container.querySelector('#btn-copy-input');
+    btnCopyIn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(ex.inputData || '');
+        btnCopyIn.textContent = 'Copiato!';
+        setTimeout(() => { btnCopyIn.textContent = 'Copia input'; }, 1600);
+      } catch {}
+    });
 
-  // Filterable dictionary table
-  const dictFilter = document.getElementById('dict-filter');
-  const dictTable = document.getElementById('dict-table');
-  if (dictFilter && dictTable) {
-    dictFilter.addEventListener('input', () => {
-      const q = dictFilter.value.toLowerCase().trim();
-      dictTable.querySelectorAll('tbody tr').forEach(tr => {
-        tr.hidden = q && !tr.textContent.toLowerCase().includes(q);
+    const dictFilter = container.querySelector('#dict-filter');
+    const dictTable = container.querySelector('#dict-table');
+    if (dictFilter && dictTable) {
+      dictFilter.addEventListener('input', () => {
+        const q = dictFilter.value.toLowerCase().trim();
+        dictTable.querySelectorAll('tbody tr').forEach(tr => {
+          tr.hidden = q && !tr.textContent.toLowerCase().includes(q);
+        });
       });
+    }
+  }
+
+  // Modale "+ Aggiungi Esercizio"
+  const addExDialog = document.getElementById('add-exercise-dialog');
+  const addExForm = document.getElementById('add-exercise-form');
+  document.getElementById('btn-open-add-exercise')?.addEventListener('click', () => {
+    addExForm?.reset();
+    addExDialog?.showModal();
+  });
+  document.getElementById('btn-close-add-exercise')?.addEventListener('click', () => addExDialog?.close());
+  document.getElementById('btn-cancel-add-exercise')?.addEventListener('click', () => addExDialog?.close());
+
+  addExForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const shortLabel = document.getElementById('ex-short-label').value.trim();
+    const badge = document.getElementById('ex-badge').value.trim() || 'Esercizio Personale';
+    const title = document.getElementById('ex-title-input').value.trim();
+    const subtitle = document.getElementById('ex-subtitle').value.trim();
+    const codeFilename = document.getElementById('ex-code-filename').value.trim() || 'soluzione.c';
+    const compileCmd = document.getElementById('ex-compile-cmd').value.trim();
+    const code = document.getElementById('ex-code').value;
+    const inputData = document.getElementById('ex-input-data').value.trim();
+    const expectedOutput = document.getElementById('ex-expected-output').value.trim();
+
+    const stepsRaw = document.getElementById('ex-steps').value.trim();
+    const steps = stepsRaw
+      ? stepsRaw.split('\n').map(line => line.trim()).filter(Boolean).map((line, i) => {
+          const parts = line.split('::');
+          return parts.length >= 2
+            ? { title: parts[0].trim(), body: parts.slice(1).join('::').trim() }
+            : { title: `Passo ${i + 1}`, body: line };
+        })
+      : [];
+
+    const mistakesRaw = document.getElementById('ex-mistakes').value.trim();
+    const mistakes = mistakesRaw ? mistakesRaw.split('\n').map(l => l.trim()).filter(Boolean) : [];
+
+    const newEx = {
+      id: 'custom-' + Date.now(),
+      shortLabel: shortLabel || title,
+      badge,
+      title,
+      subtitle,
+      compileCmd,
+      steps,
+      codeFilename,
+      code,
+      inputFilename: 'input.txt',
+      inputData,
+      expectedOutput,
+      mistakes,
+      dictionary: []
+    };
+
+    const custom = loadCustomExercises();
+    custom.push(newEx);
+    saveCustomExercises(custom);
+    activeExerciseId = newEx.id;
+    addExDialog?.close();
+    renderExercisesSelector();
+    renderActiveExercise();
+  });
+
+  document.getElementById('btn-export-exercises')?.addEventListener('click', () => {
+    const json = JSON.stringify(getAllExercises(), null, 2);
+    downloadTextFile('exercises-backup.json', json);
+  });
+
+  if (btnExamGuideNav) {
+    btnExamGuideNav.addEventListener('click', () => {
+      if (session?.timerHandle) clearInterval(session.timerHandle);
+      session = null;
+      renderExercisesSelector();
+      renderActiveExercise();
+      showView('exam-guide');
     });
   }
 
@@ -1042,7 +1048,13 @@ void liberaLista(Nodo *head) {
     } else if (msg.type === 'portal-navigate') {
       if (session?.timerHandle) clearInterval(session.timerHandle);
       session = null;
-      showView(msg.view === 'artigiani' ? 'exam-guide' : 'setup');
+      if (msg.view === 'artigiani') {
+        renderExercisesSelector();
+        renderActiveExercise();
+        showView('exam-guide');
+      } else {
+        showView('setup');
+      }
     }
   });
 
@@ -1051,6 +1063,8 @@ void liberaLista(Nodo *head) {
   buildLessonFilters();
   updateMatchingCount();
   updateDashboardStats();
+  renderExercisesSelector();
+  renderActiveExercise();
 
   const initParams = new URLSearchParams(window.location.search);
   if (initParams.get('view') === 'artigiani' || window.location.hash === '#artigiani') {
