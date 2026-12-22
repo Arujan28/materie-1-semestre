@@ -1077,6 +1077,45 @@
     }
     .nav-item:hover .zone-del-btn { opacity: 1; }
     .zone-del-btn:hover { color: #ef4444; }
+
+    /* Embedded Quiz & Compito Artigiani */
+    .quiz-embed-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: calc(100vh - 120px);
+      min-height: 620px;
+    }
+    .quiz-embed-section[hidden] {
+      display: none !important;
+    }
+    .quiz-embed-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-embed-bar h2 {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quiz-embed-frame {
+      width: 100%;
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
   </style>
 </head>
 <body>
@@ -1104,6 +1143,10 @@
           <button class="nav-item" data-nav="starred">
             <span class="nav-item-left"><i class="fa-solid fa-star" style="color:#f59e0b"></i><span>Preferiti</span></span>
             <span class="nav-count" id="countStarred">0</span>
+          </button>
+          <button class="nav-item" id="navQuizProg1" data-nav="quiz-prog1">
+            <span class="nav-item-left"><i class="fa-solid fa-circle-check" style="color:#6366f1"></i><span>Quiz Prog 1 &amp; Artigiani</span></span>
+            <span class="nav-count">168</span>
           </button>
         </div>
       </div>
@@ -1250,6 +1293,17 @@
         <p>Prova a cambiare la parola cercata o a ripristinare i filtri selezionati.</p>
         <button id="resetBtn" class="btn-primary-soft" style="flex:none; padding:9px 18px;">Ripristina filtri</button>
       </div>
+
+      <!-- Embedded Quiz Prog 1 & Compito Artigiani -->
+      <section id="quizEmbedSection" class="quiz-embed-section" hidden>
+        <div class="quiz-embed-bar">
+          <h2><i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> Quiz Programmazione 1 (168 domande) &amp; Compito Artigiani</h2>
+          <a href="quiz-prog1/index.html" target="_blank" rel="noopener" class="btn-primary-soft" style="flex:none; padding:7px 14px; font-size:13px;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Apri a schermo intero
+          </a>
+        </div>
+        <iframe id="quizEmbedFrame" class="quiz-embed-frame" data-src="quiz-prog1/index.html" title="Quiz Programmazione 1 e Compito Artigiani"></iframe>
+      </section>
     </main>
   </div>
 
@@ -1456,7 +1510,7 @@
 
   <script src="data.js"></script>
   <script>
-    const data = window.APPUNTI_DATA || [];
+    const data = (window.APPUNTI_DATA || []).filter(d => d.subject !== 'quiz-prog1');
 
     // State
     let state = {
@@ -1822,6 +1876,29 @@
     };
 
     function render() {
+      const subjectBannerEl = document.querySelector('.subject-banner');
+      const filterBarEl = document.querySelector('.filter-bar');
+      const quizEmbedSection = document.getElementById('quizEmbedSection');
+      const quizEmbedFrame = document.getElementById('quizEmbedFrame');
+
+      if (state.navMode === 'quiz-prog1') {
+        if (subjectBannerEl) subjectBannerEl.style.display = 'none';
+        if (subZonesBar) subZonesBar.style.display = 'none';
+        if (filterBarEl) filterBarEl.style.display = 'none';
+        sectionsContainer.style.display = 'none';
+        emptyState.classList.add('hidden');
+        if (quizEmbedSection) quizEmbedSection.hidden = false;
+        if (quizEmbedFrame && !quizEmbedFrame.getAttribute('src')) {
+          quizEmbedFrame.setAttribute('src', quizEmbedFrame.dataset.src);
+        }
+        return;
+      }
+
+      if (subjectBannerEl) subjectBannerEl.style.display = '';
+      if (filterBarEl) filterBarEl.style.display = '';
+      sectionsContainer.style.display = '';
+      if (quizEmbedSection) quizEmbedSection.hidden = true;
+
       const q = state.search.toLowerCase().trim();
 
       let filtered = data.filter(item => {

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Quiz Interattivo | Programmazione 1 (C99)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Salta al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">C99</span>
+        <div>
+          <h1 class="site-title">Quiz Programmazione 1</h1>
+          <p class="site-subtitle">Allenamento interattivo su linguaggio C99, memoria, algoritmi e strutture dati</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-exam-guide-nav" class="btn btn-ghost">📄 Compito Artigiani</button>
+        <button type="button" id="btn-home-nav" class="btn btn-ghost" hidden>Configura Quiz</button>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false" aria-label="Cambia tema chiaro o scuro">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Tema</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- VISTA 1: CONFIGURAZIONE / DASHBOARD -->
+    <section id="view-setup" class="view-section" aria-labelledby="setup-heading">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <h2 id="setup-heading">Preparazione Completa d'Esame</h2>
+          <p>Copertura integrale delle <strong>14 Lezioni</strong>, degli <strong>8 Laboratori</strong> e della <strong>Guida Setup &amp; Debugger (lldb)</strong>.</p>
+        </div>
+        <div class="stats-strip" aria-label="Statistiche personali">
+          <div class="stat-pill">
+            <span class="stat-value" id="stat-total-bank">0</span>
+            <span class="stat-label">Domande Totali</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="stat-answered">0</span>
+            <span class="stat-label">Affrontate</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="stat-accuracy">—</span>
+            <span class="stat-label">Accuratezza</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="stat-wrong-count">0</span>
+            <span class="stat-label">Da Ripassare</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avvio Rapido -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Avvio Rapido</h3>
+          <button type="button" id="btn-reset-stats" class="btn btn-ghost btn-sm">Azzera progressi</button>
+        </div>
+        <div class="quick-grid">
+          <button type="button" class="quick-btn primary" data-preset="exam">
+            <span class="quick-title">Simulazione Esame</span>
+            <span class="quick-meta">20 domande casuali · 30 min · Revisione finale</span>
+          </button>
+          <button type="button" class="quick-btn" data-preset="study-all">
+            <span class="quick-title">Maratona Completa</span>
+            <span class="quick-meta">Tutte le domande · Feedback immediato</span>
+          </button>
+          <button type="button" class="quick-btn" id="btn-preset-wrong" data-preset="wrong" disabled>
+            <span class="quick-title">Ripassa Solo gli Errori</span>
+            <span class="quick-meta" id="wrong-preset-meta">Nessun errore salvato</span>
+          </button>
+          <button type="button" class="quick-btn" id="btn-preset-bookmarks" data-preset="bookmarks" disabled>
+            <span class="quick-title">Domande Segnate ★</span>
+            <span class="quick-meta" id="bookmarks-preset-meta">Nessuna domanda segnata</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Configurazione Personalizzata -->
+      <form id="custom-quiz-form" class="card">
+        <div class="card-header">
+          <h3>Allenamento Personalizzato</h3>
+          <div class="header-btn-group">
+            <button type="button" id="btn-select-all-lessons" class="btn btn-ghost btn-sm">Seleziona tutto</button>
+            <button type="button" id="btn-deselect-all-lessons" class="btn btn-ghost btn-sm">Deseleziona tutto</button>
+          </div>
+        </div>
+
+        <fieldset class="fieldset-group">
+          <legend>1. Seleziona Lezioni e Laboratori</legend>
+          <div id="lesson-filters" class="lesson-modules-grid"></div>
+        </fieldset>
+
+        <div class="options-grid">
+          <div class="field">
+            <label for="filter-difficulty">Difficoltà</label>
+            <select id="filter-difficulty">
+              <option value="all">Tutte le difficoltà</option>
+              <option value="Base">Solo Base</option>
+              <option value="Intermedia">Solo Intermedia</option>
+              <option value="Avanzata">Solo Avanzata</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-count">Numero di domande</label>
+            <select id="filter-count">
+              <option value="10">10 domande</option>
+              <option value="20" selected>20 domande</option>
+              <option value="30">30 domande</option>
+              <option value="50">50 domande</option>
+              <option value="all">Tutte quelle filtrate</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-mode">Modalità feedback</label>
+            <select id="filter-mode">
+              <option value="study" selected>Studio (spiegazione immediata)</option>
+              <option value="exam">Esame (correzione alla consegna)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-timer">Timer</label>
+            <select id="filter-timer">
+              <option value="0" selected>Nessun limite di tempo</option>
+              <option value="15">15 minuti</option>
+              <option value="30">30 minuti</option>
+              <option value="45">45 minuti</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-order">Ordine domande</label>
+            <select id="filter-order">
+              <option value="random" selected>Casuale (consigliato)</option>
+              <option value="sequential">Sequenziale per lezione</option>
+            </select>
+          </div>
+
+          <div class="field checkbox-field">
+            <input type="checkbox" id="filter-shuffle-options" checked>
+            <label for="filter-shuffle-options">Mescola opzioni (A, B, C, D)</label>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <p class="matching-count" id="matching-count-text">Domande disponibili con i filtri attuali: <strong>0</strong></p>
+          <button type="submit" id="btn-start-custom" class="btn btn-primary">Inizia Quiz →</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- VISTA 2: QUIZ ATTIVO -->
+    <section id="view-quiz" class="view-section" hidden aria-labelledby="quiz-question-text">
+      <div class="quiz-topbar card">
+        <div class="quiz-progress-info">
+          <span class="progress-counter" id="quiz-counter">Domanda 1 / 20</span>
+          <span class="mode-badge" id="quiz-mode-badge">Modalità Studio</span>
+          <span class="timer-badge" id="quiz-timer" hidden>30:00</span>
+        </div>
+        <div class="quiz-topbar-actions">
+          <button type="button" id="btn-bookmark" class="btn btn-ghost btn-sm" aria-pressed="false">☆ Segna</button>
+          <button type="button" id="btn-finish-quiz" class="btn btn-danger btn-sm">Consegna</button>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress-bar">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Griglia navigazione rapida -->
+      <nav class="question-nav-strip card" aria-label="Navigazione rapida domande">
+        <div id="question-dots" class="question-dots"></div>
+      </nav>
+
+      <!-- Card Domanda -->
+      <article class="question-card card">
+        <div class="question-meta-row">
+          <div class="meta-tags">
+            <span class="tag tag-lesson" id="q-lesson">Lezione</span>
+            <span class="tag tag-section" id="q-section">Sezione</span>
+            <span class="tag tag-diff" id="q-diff">Base</span>
+          </div>
+        </div>
+
+        <h2 id="quiz-question-text" class="question-text"></h2>
+
+        <pre id="quiz-code-block" class="code-block" hidden><code id="quiz-code-content"></code></pre>
+
+        <div id="quiz-options" class="options-list" role="radiogroup" aria-labelledby="quiz-question-text"></div>
+
+        <!-- Feedback immediato (Modalità Studio) -->
+        <div id="quiz-feedback" class="feedback-box" hidden aria-live="polite">
+          <div class="feedback-header">
+            <span id="feedback-icon" aria-hidden="true"></span>
+            <strong id="feedback-title"></strong>
+          </div>
+          <p id="feedback-explanation"></p>
+        </div>
+
+        <div class="question-footer">
+          <button type="button" id="btn-prev" class="btn btn-secondary">← Indietro</button>
+          <span class="kbd-hint">Scorciatoie: <kbd>1</kbd>–<kbd>4</kbd> rispondi · <kbd>←</kbd>/<kbd>→</kbd> naviga</span>
+          <button type="button" id="btn-next" class="btn btn-primary">Avanti →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- VISTA 3: RISULTATI E REVISIONE -->
+    <section id="view-results" class="view-section" hidden aria-labelledby="results-heading">
+      <div class="results-summary card">
+        <h2 id="results-heading">Risultato del Test</h2>
+        <div class="score-grid">
+          <div class="score-box highlight">
+            <span class="score-big" id="res-score">0 / 20</span>
+            <span class="score-sub" id="res-percent">0%</span>
+          </div>
+          <div class="score-box">
+            <span class="score-big" id="res-grade">0 / 30</span>
+            <span class="score-sub">Stima voto in trentesimi</span>
+          </div>
+          <div class="score-box">
+            <span class="score-big" id="res-time">00:00</span>
+            <span class="score-sub">Tempo impiegato</span>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" id="btn-retry-wrong" class="btn btn-primary" hidden>Ripeti solo gli errori</button>
+          <button type="button" id="btn-retry-same" class="btn btn-secondary">Ripeti stesso set (mescolato)</button>
+          <button type="button" id="btn-new-test" class="btn btn-ghost">Nuovo test</button>
+        </div>
+      </div>
+
+      <!-- Breakdown per Lezione -->
+      <div class="card">
+        <h3>Rendimento per Argomento</h3>
+        <div id="breakdown-list" class="breakdown-list"></div>
+      </div>
+
+      <!-- Revisione dettagliata -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Revisione Domande</h3>
+          <div class="review-filters" role="group" aria-label="Filtra revisione">
+            <button type="button" class="btn btn-sm btn-secondary active" data-review-filter="all">Tutte</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-review-filter="wrong">Solo errate</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-review-filter="correct">Solo corrette</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-review-filter="unanswered">Non risposte</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: COMPITO ARTIGIANI (25 SETTEMBRE 2026) -->
+    <section id="view-exam-guide" class="view-section" hidden aria-labelledby="exam-guide-heading">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="tag tag-lesson">Compito d'Esame · 25 Settembre 2026</span>
+          <h2 id="exam-guide-heading" style="margin-top:8px;">Compito di Programmazione 1 e Laboratorio F-N (<code>artigiani.c</code>)</h2>
+          <p>Traccia completa (27 punti), spiegazione passo dopo passo dei 5 punti, codice sorgente C11 commentato, dizionario dei comandi e output di controllo atteso.</p>
+        </div>
+        <div class="exam-hero-actions">
+          <button type="button" id="btn-start-artigiani-quiz" class="btn btn-primary">Esercitati con i 12 Quiz su Artigiani →</button>
+          <button type="button" id="btn-back-from-guide" class="btn btn-secondary">← Torna ai Quiz</button>
+        </div>
+      </div>
+
+      <!-- Panoramica Traccia -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Panoramica: Cosa chiede la traccia</h3>
+          <span class="tag tag-section">C11 · Vietate variabili globali</span>
+        </div>
+        <div class="table-wrap">
+          <table class="exam-table">
+            <thead>
+              <tr>
+                <th>Punto</th>
+                <th>Punti</th>
+                <th>Funzione principale</th>
+                <th>Obiettivo richiesto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Punto 1</strong></td>
+                <td>4 pt</td>
+                <td><code>getParams(argc, argv)</code></td>
+                <td>Leggere 2 nomi file da riga di comando (max 15 caratteri, senza estensione), aggiungere <code>.txt</code>, verificare che il file di input esista e restituirli in uno <code>struct</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Punto 2</strong></td>
+                <td>8 pt</td>
+                <td><code>readFile(nomeFile)</code><br><code>media(artigiano)</code></td>
+                <td>Leggere ogni riga del file di input (<code>nome cognome eta ordini pezzi turno</code>), inserirla in una lista concatenata <strong>A</strong> ordinata per <strong>età crescente</strong> e stampare la lista con le medie.</td>
+              </tr>
+              <tr>
+                <td><strong>Punto 3</strong></td>
+                <td>4 pt</td>
+                <td><code>getMax(&amp;listaA)</code></td>
+                <td>Trovare l'artigiano con la media <code>pezzi / ordini</code> più alta in A, estrarlo e stamparlo con la sua media.</td>
+              </tr>
+              <tr>
+                <td><strong>Punto 4</strong></td>
+                <td>7 pt</td>
+                <td><code>getMax(&amp;listaA)</code><br><code>inserisciInTesta(&amp;listaB, nodo)</code></td>
+                <td>Creare la lista vuota <strong>B</strong> e spostare da A a B i <strong>3 artigiani</strong> con media più alta <strong>senza creare copie</strong>, inserendoli in testa a B. Stampare A e B.</td>
+              </tr>
+              <tr>
+                <td><strong>Punto 5</strong></td>
+                <td>4 pt</td>
+                <td><code>writeFile(output, listaB)</code></td>
+                <td>Salvare la lista B sul file di output nello stesso formato di input, aggiungendo la media formattata su 5 caratteri con 2 decimali (<code>%5.2f</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="exam-callout info">
+          <strong>Compilazione ed esecuzione da terminale:</strong>
+          <pre class="code-block"><code>gcc -Wall -Wextra -std=c11 artigiani.c -o artigiani
+./artigiani input myout   # su Windows: .\artigiani.exe input myout</code></pre>
+        </div>
+      </div>
+
+      <!-- Spiegazione Passo Passo -->
+      <div class="card">
+        <h3>Spiegazione Passo dopo Passo</h3>
+        <div class="exam-steps-grid">
+          <div class="exam-step-box">
+            <h4>Step 0 · Librerie, Costanti e Struct</h4>
+            <p>Usiamo <code>#define</code> (non sono variabili globali): <code>MAX_STR_LEN = 11</code> (10 caratteri + <code>'\0'</code>) e <code>MAX_FILE_LEN = 20</code> (15 + <code>".txt"</code> + <code>'\0'</code>). Definiamo <code>Params</code>, <code>Artigiano</code> e <code>Nodo</code>.</p>
+          </div>
+          <div class="exam-step-box">
+            <h4>Step 1 · <code>getParams(argc, argv)</code></h4>
+            <p><code>argc == 3</code> (programma + 2 nomi). Controlla lunghezza <code>1..15</code>, costruisce i nomi in sicurezza con <code>snprintf</code>, verifica con <code>fopen(p.input, "r")</code> e su errore stampa su <code>stderr</code> ed esce con <code>exit(EXIT_FAILURE)</code>.</p>
+          </div>
+          <div class="exam-step-box">
+            <h4>Step 2 · <code>media</code>, <code>inserisciOrdinato</code> e <code>readFile</code></h4>
+            <p>In <code>media</code> cast esplicito <code>(float)a.pezzi / (float)a.ordini</code> (e guardia <code>ordini == 0</code>). In <code>readFile</code> si usa <code>fscanf(fp, "%10s %10s %d %d %d %c", ...) == 6</code> (lo spazio prima di <code>%c</code> salta gli spazi bianchi). In <code>inserisciOrdinato(&amp;head, a)</code> l'ordine è cruciale: prima <code>nuovo-&gt;next = curr-&gt;next;</code>, poi <code>curr-&gt;next = nuovo;</code>.</p>
+          </div>
+          <div class="exam-step-box">
+            <h4>Step 3 &amp; 4 · <code>getMax</code> e Spostamento in B</h4>
+            <p><code>getMax(&amp;listaA)</code> usa <code>maxPrev</code> per scollegare il nodo massimo senza <code>malloc</code> né <code>free</code> (impostando <code>maxNodo-&gt;next = NULL</code>). Inserendo i 3 estratti (Julia 3.12, Alice 2.50, Hannah 2.37) <strong>in testa</strong> a <code>listaB</code>, l'ordine finale in B risulta invertito (Hannah, Alice, Julia).</p>
+          </div>
+          <div class="exam-step-box">
+            <h4>Step 5 · <code>writeFile</code> e Pulizia Memoria</h4>
+            <p><code>writeFile</code> apre in <code>"w"</code> e stampa ogni record con <code>%5.2f</code> (es. <code>2.37</code> diventa <code>" 2.37"</code>; <code>3.125</code> in IEEE 754 arrotonda al pari più vicino <code>3.12</code>). Infine <code>liberaLista</code> dealloca tutti i nodi di A e B.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Codice Sorgente Completo -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Codice Sorgente Completo: <code>artigiani.c</code></h3>
+          <button type="button" id="btn-copy-artigiani" class="btn btn-secondary btn-sm">Copia Codice</button>
+        </div>
+        <pre id="artigiani-code-block" class="code-block"><code id="artigiani-code-content"></code></pre>
+      </div>
+
+      <!-- Output di Controllo ed Errori Tipici -->
+      <div class="card">
+        <h3>Output di Controllo Atteso &amp; Errori da Evitare</h3>
+        <div class="exam-two-col">
+          <div>
+            <h4>Stampa su Console + <code>myout.txt</code></h4>
+            <pre class="code-block"><code>=======PUNTO 1=======
+input = input.txt, output = myout.txt
+
+=======PUNTO 2=======
+     Grace     Taylor  23 105 185 P  1.76
+       Bob      Wilson  29 102 182 M  1.78
+     David    Johnson  31  79 172 M  2.18
+     Alice      Davis  35  70 175 P  2.50
+     Julia      Moore  41  48 150 P  3.12
+      Emma      Jones  42  81 160 P  1.98
+   Charlie   Williams  48 118 168 M  1.42
+    Hannah      Smith  55  63 149 P  2.37
+       Ian     Miller  63  67 145 M  2.16
+     Frank      Brown  67  92 198 M  2.15
+
+=======PUNTO 3=======
+     Julia      Moore  41  48 150 P  3.12
+
+=======PUNTO 4=======
+Lista A: (7 nodi rimasti)
+Lista B (e file myout.txt):
+Hannah Smith 55 63 149 P  2.37
+Alice Davis 35 70 175 P  2.50
+Julia Moore 41 48 150 P  3.12</code></pre>
+          </div>
+          <div>
+            <div class="exam-callout warn">
+              <strong>Errori Tipici da Evitare all'Esame</strong>
+              <ul>
+                <li>Dimenticare il doppio puntatore <code>**head</code> in <code>inserisciOrdinato</code>, <code>inserisciInTesta</code> o <code>getMax</code>.</li>
+                <li>Usare variabili globali (penalità grave in traccia).</li>
+                <li>Dimenticare lo spazio in <code>" %c"</code> dentro <code>fscanf</code>.</li>
+                <li>Duplicare i nodi con una nuova <code>malloc</code> invece di spostare il puntatore da A a B.</li>
+                <li>Dimenticare di controllare <code>fopen == NULL</code> e <code>malloc == NULL</code>.</li>
+                <li>Dimenticare <code>fclose</code> e <code>free</code> a fine programma.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Quiz interattivo di Programmazione 1 (C99) · I progressi vengono salvati localmente nel browser.</p>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
