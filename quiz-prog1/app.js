@@ -987,9 +987,73 @@ void liberaLista(Nodo *head) {
     });
   }
 
+  function downloadTextFile(filename, content) {
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  const btnDownloadArtigiani = document.getElementById('btn-download-artigiani');
+  if (btnDownloadArtigiani) {
+    btnDownloadArtigiani.addEventListener('click', () => downloadTextFile('artigiani.c', ARTIGIANI_SOURCE));
+  }
+
+  const artigianiInputEl = document.getElementById('artigiani-input-content');
+  const btnCopyInput = document.getElementById('btn-copy-input');
+  if (btnCopyInput && artigianiInputEl) {
+    btnCopyInput.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(artigianiInputEl.textContent);
+        btnCopyInput.textContent = 'Copiato!';
+        setTimeout(() => { btnCopyInput.textContent = 'Copia input.txt'; }, 1600);
+      } catch {}
+    });
+  }
+
+  const btnDownloadInput = document.getElementById('btn-download-input');
+  if (btnDownloadInput && artigianiInputEl) {
+    btnDownloadInput.addEventListener('click', () => downloadTextFile('input.txt', artigianiInputEl.textContent + '\n'));
+  }
+
+  // Filterable dictionary table
+  const dictFilter = document.getElementById('dict-filter');
+  const dictTable = document.getElementById('dict-table');
+  if (dictFilter && dictTable) {
+    dictFilter.addEventListener('input', () => {
+      const q = dictFilter.value.toLowerCase().trim();
+      dictTable.querySelectorAll('tbody tr').forEach(tr => {
+        tr.hidden = q && !tr.textContent.toLowerCase().includes(q);
+      });
+    });
+  }
+
+  // Sync theme & view navigation from parent portal
+  window.addEventListener('message', (event) => {
+    const msg = event.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'portal-theme' && (msg.theme === 'dark' || msg.theme === 'light')) {
+      applyTheme(msg.theme);
+    } else if (msg.type === 'portal-navigate') {
+      if (session?.timerHandle) clearInterval(session.timerHandle);
+      session = null;
+      showView(msg.view === 'artigiani' ? 'exam-guide' : 'setup');
+    }
+  });
+
   // Init
   applyTheme(saved.theme);
   buildLessonFilters();
   updateMatchingCount();
   updateDashboardStats();
+
+  const initParams = new URLSearchParams(window.location.search);
+  if (initParams.get('view') === 'artigiani' || window.location.hash === '#artigiani') {
+    showView('exam-guide');
+  }
 })();

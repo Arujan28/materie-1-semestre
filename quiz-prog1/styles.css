@@ -1,25 +1,25 @@
 :root {
   color-scheme: light dark;
 
-  --bg-page-light: #f6f7fb;
-  --bg-page-dark: #11141c;
+  --bg-page-light: #f8fafc;
+  --bg-page-dark: #090d16;
   --bg-card-light: #ffffff;
-  --bg-card-dark: #181c26;
-  --bg-elevated-light: #eef1f7;
-  --bg-elevated-dark: #202634;
-  --bg-code-light: #161922;
-  --bg-code-dark: #0d1017;
+  --bg-card-dark: #131c2e;
+  --bg-elevated-light: #f1f5f9;
+  --bg-elevated-dark: #1a253b;
+  --bg-code-light: #0f172a;
+  --bg-code-dark: #0a0f1c;
 
-  --text-main-light: #171a23;
-  --text-main-dark: #eef1f8;
-  --text-muted-light: #4f5769;
-  --text-muted-dark: #9ba5ba;
+  --text-main-light: #0f172a;
+  --text-main-dark: #f1f5f9;
+  --text-muted-light: #475569;
+  --text-muted-dark: #94a3b8;
 
-  --border-light: #d5dce8;
-  --border-dark: #2e3649;
+  --border-light: #e2e8f0;
+  --border-dark: #1e293b;
 
-  --accent-light: #2558d9;
-  --accent-dark: #6c9eff;
+  --accent-light: #4f46e5;
+  --accent-dark: #818cf8;
   --accent-contrast-light: #ffffff;
   --accent-contrast-dark: #0b1222;
 
@@ -1102,4 +1102,54 @@ kbd {
   .exam-two-col {
     grid-template-columns: 1fr;
   }
+}
+
+/* Enhanced Hero & Dictionary Polish */
+.hero-card {
+  background:
+    radial-gradient(520px circle at 100% 0%, rgba(99, 102, 241, 0.14), transparent 55%),
+    radial-gradient(400px circle at 0% 100%, rgba(16, 185, 129, 0.08), transparent 55%),
+    var(--bg-card);
+  border-color: var(--border);
+}
+
+.exam-callout.note {
+  background: var(--warn-bg);
+  border-left: 4px solid #f59e0b;
+  color: var(--warn-text);
+  margin-top: 0.75rem;
+}
+
+.exam-dict-table td:first-child {
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+}
+
+.exam-dict-table td:nth-child(2) {
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.code-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dict-filter-input {
+  padding: 0.42rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  min-width: 210px;
+}
+
+.dict-filter-input:focus {
+  outline: none;
+  border-color: var(--accent);
 }

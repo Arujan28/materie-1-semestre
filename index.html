@@ -395,33 +395,39 @@
       gap: 24px;
     }
 
-    /* Subject Banner */
+    /* Subject Banner (Enhanced Hero) */
     .subject-banner {
-      background: var(--bg-surface);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(600px circle at 100% 0%, rgba(99, 102, 241, 0.14), transparent 55%),
+        radial-gradient(480px circle at 0% 100%, rgba(168, 85, 247, 0.10), transparent 55%),
+        var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 22px 26px;
+      padding: 26px 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 20px;
       box-shadow: var(--shadow-sm);
     }
 
     .banner-info h2 {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
     }
 
     .banner-info p {
-      font-size: 13.5px;
+      font-size: 13.8px;
       color: var(--text-secondary);
-      margin-top: 4px;
+      margin-top: 5px;
+      max-width: 680px;
     }
 
     .banner-stats {
@@ -435,12 +441,99 @@
       align-items: center;
       gap: 8px;
       padding: 8px 14px;
-      border-radius: 10px;
-      background: var(--bg-muted);
+      border-radius: 11px;
+      background: var(--bg-app);
       border: 1px solid var(--border);
       font-size: 12.5px;
       font-weight: 600;
+      box-shadow: var(--shadow-sm);
     }
+
+    /* Quick-Access Hub Cards (Home View) */
+    .quick-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .quick-hub-grid[hidden] { display: none !important; }
+    .hub-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      text-align: left;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hub-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .hub-card.hub-featured {
+      background:
+        radial-gradient(240px circle at 100% 0%, rgba(99, 102, 241, 0.16), transparent 65%),
+        var(--bg-surface);
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+    .hub-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .hub-text { min-width: 0; flex: 1; }
+    .hub-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hub-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Floating Scroll-to-Top */
+    .scroll-top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+      z-index: 25;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .scroll-top-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
     /* Filter Chips Bar */
     .filter-bar {
@@ -1145,8 +1238,12 @@
             <span class="nav-count" id="countStarred">0</span>
           </button>
           <button class="nav-item" id="navQuizProg1" data-nav="quiz-prog1">
-            <span class="nav-item-left"><i class="fa-solid fa-circle-check" style="color:#6366f1"></i><span>Quiz Prog 1 &amp; Artigiani</span></span>
+            <span class="nav-item-left"><i class="fa-solid fa-circle-check" style="color:#6366f1"></i><span>Quiz Prog 1</span></span>
             <span class="nav-count">168</span>
+          </button>
+          <button class="nav-item" id="navArtigiani" data-nav="artigiani">
+            <span class="nav-item-left"><i class="fa-solid fa-file-code" style="color:#10b981"></i><span>Compito Artigiani</span></span>
+            <span class="nav-count">C11</span>
           </button>
         </div>
       </div>
@@ -1265,6 +1362,38 @@
         <div class="banner-stats" id="bannerStats"></div>
       </section>
 
+      <!-- Quick-Access Hub (solo su Tutti i materiali senza ricerca) -->
+      <section id="quickHubStrip" class="quick-hub-grid" aria-label="Accesso rapido">
+        <button type="button" class="hub-card hub-featured" data-hub-action="quiz">
+          <span class="hub-icon" style="background:rgba(99,102,241,0.14); color:#6366f1;"><i class="fa-solid fa-circle-check"></i></span>
+          <span class="hub-text">
+            <span class="hub-title">Quiz Programmazione 1</span>
+            <span class="hub-sub">168 domande · Modalità Studio &amp; Esame</span>
+          </span>
+        </button>
+        <button type="button" class="hub-card hub-featured" data-hub-action="artigiani">
+          <span class="hub-icon" style="background:rgba(16,185,129,0.14); color:#10b981;"><i class="fa-solid fa-file-code"></i></span>
+          <span class="hub-text">
+            <span class="hub-title">Compito Artigiani (.c)</span>
+            <span class="hub-sub">Soluzione commentata, dizionario &amp; input</span>
+          </span>
+        </button>
+        <button type="button" class="hub-card" data-hub-subject="Algebra Lineare">
+          <span class="hub-icon" style="background:rgba(168,85,247,0.14); color:#a855f7;"><i class="fa-solid fa-square-root-variable"></i></span>
+          <span class="hub-text">
+            <span class="hub-title">Algebra Lineare</span>
+            <span class="hub-sub" id="hubCountAlgebra">Teoria ed esercizi</span>
+          </span>
+        </button>
+        <button type="button" class="hub-card" data-hub-subject="architettura degli elaboratori">
+          <span class="hub-icon" style="background:rgba(14,165,233,0.14); color:#0ea5e9;"><i class="fa-solid fa-microchip"></i></span>
+          <span class="hub-text">
+            <span class="hub-title">Architettura Elaboratori</span>
+            <span class="hub-sub" id="hubCountArch">ARM Assembly &amp; Logisim</span>
+          </span>
+        </button>
+      </section>
+
       <!-- Sub-zones / Sections inside active Subject -->
       <div id="subZonesBar" class="chip-group" style="display:none;"></div>
 
@@ -1297,14 +1426,21 @@
       <!-- Embedded Quiz Prog 1 & Compito Artigiani -->
       <section id="quizEmbedSection" class="quiz-embed-section" hidden>
         <div class="quiz-embed-bar">
-          <h2><i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> Quiz Programmazione 1 (168 domande) &amp; Compito Artigiani</h2>
-          <a href="quiz-prog1/index.html" target="_blank" rel="noopener" class="btn-primary-soft" style="flex:none; padding:7px 14px; font-size:13px;">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> Apri a schermo intero
-          </a>
+          <h2 id="quizEmbedTitle"><i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> Quiz Programmazione 1 (168 domande) &amp; Compito Artigiani</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="embedJumpQuizBtn" class="btn-ghost" style="padding:7px 12px; font-size:12.5px;"><i class="fa-solid fa-circle-check"></i> Quiz</button>
+            <button type="button" id="embedJumpArtBtn" class="btn-ghost" style="padding:7px 12px; font-size:12.5px;"><i class="fa-solid fa-file-code"></i> Compito Artigiani</button>
+            <a id="quizEmbedExternal" href="quiz-prog1/index.html" target="_blank" rel="noopener" class="btn-primary-soft" style="flex:none; padding:7px 14px; font-size:12.5px;">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Schermo intero
+            </a>
+          </div>
         </div>
         <iframe id="quizEmbedFrame" class="quiz-embed-frame" data-src="quiz-prog1/index.html" title="Quiz Programmazione 1 e Compito Artigiani"></iframe>
       </section>
     </main>
+    <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Torna in cima" title="Torna in cima">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
   </div>
 
   <!-- NATIVE PREVIEW MODAL DIALOG -->
@@ -1875,21 +2011,61 @@
       render();
     };
 
+    function getPortalResolvedTheme() {
+      const m = document.querySelector('meta[name="color-scheme"]')?.content || 'light dark';
+      if (m === 'dark') return 'dark';
+      if (m === 'light') return 'light';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function syncThemeToIframe() {
+      const frame = document.getElementById('quizEmbedFrame');
+      if (frame && frame.contentWindow) {
+        try {
+          frame.contentWindow.postMessage({ type: 'portal-theme', theme: getPortalResolvedTheme() }, '*');
+        } catch (e) {}
+      }
+    }
+
     function render() {
       const subjectBannerEl = document.querySelector('.subject-banner');
+      const quickHubStrip = document.getElementById('quickHubStrip');
       const filterBarEl = document.querySelector('.filter-bar');
       const quizEmbedSection = document.getElementById('quizEmbedSection');
       const quizEmbedFrame = document.getElementById('quizEmbedFrame');
+      const quizEmbedTitle = document.getElementById('quizEmbedTitle');
+      const quizEmbedExternal = document.getElementById('quizEmbedExternal');
 
-      if (state.navMode === 'quiz-prog1') {
+      const hubAlg = document.getElementById('hubCountAlgebra');
+      const hubArch = document.getElementById('hubCountArch');
+      if (hubAlg) hubAlg.textContent = `${data.filter(d => d.subject === 'Algebra Lineare').length} file · Teoria ed esercizi`;
+      if (hubArch) hubArch.textContent = `${data.filter(d => d.subject === 'architettura degli elaboratori').length} file · ARM & Logisim`;
+
+      if (state.navMode === 'quiz-prog1' || state.navMode === 'artigiani') {
+        const wantArt = state.navMode === 'artigiani';
+        const targetSrc = wantArt ? 'quiz-prog1/index.html?view=artigiani' : 'quiz-prog1/index.html';
         if (subjectBannerEl) subjectBannerEl.style.display = 'none';
+        if (quickHubStrip) quickHubStrip.hidden = true;
         if (subZonesBar) subZonesBar.style.display = 'none';
         if (filterBarEl) filterBarEl.style.display = 'none';
         sectionsContainer.style.display = 'none';
         emptyState.classList.add('hidden');
         if (quizEmbedSection) quizEmbedSection.hidden = false;
-        if (quizEmbedFrame && !quizEmbedFrame.getAttribute('src')) {
-          quizEmbedFrame.setAttribute('src', quizEmbedFrame.dataset.src);
+        if (quizEmbedTitle) {
+          quizEmbedTitle.innerHTML = wantArt
+            ? '<i class="fa-solid fa-file-code" style="color:#10b981"></i> Compito Artigiani (25 Settembre 2026) — artigiani.c'
+            : '<i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> Quiz Programmazione 1 (168 domande) &amp; Compito Artigiani';
+        }
+        if (quizEmbedExternal) quizEmbedExternal.href = targetSrc;
+        if (quizEmbedFrame) {
+          if (!quizEmbedFrame.getAttribute('src')) {
+            quizEmbedFrame.setAttribute('src', targetSrc);
+          } else if (quizEmbedFrame.contentWindow) {
+            try {
+              quizEmbedFrame.contentWindow.postMessage({ type: 'portal-navigate', view: wantArt ? 'artigiani' : 'quiz' }, '*');
+            } catch (e) {}
+          }
+          syncThemeToIframe();
         }
         return;
       }
@@ -1900,6 +2076,9 @@
       if (quizEmbedSection) quizEmbedSection.hidden = true;
 
       const q = state.search.toLowerCase().trim();
+      if (quickHubStrip) {
+        quickHubStrip.hidden = !(state.navMode === 'all' && state.subject === 'all' && state.macro === 'all' && state.type === 'all' && !q);
+      }
 
       let filtered = data.filter(item => {
         if (hiddenSet.has(item.path)) return false;
@@ -2708,6 +2887,62 @@
       updateSidebarCounts();
       render();
     };
+
+    // Quick Hub actions, embed switcher, theme sync, scroll-to-top & hash routing
+    const quizEmbedFrameEl = document.getElementById('quizEmbedFrame');
+    if (quizEmbedFrameEl) {
+      quizEmbedFrameEl.addEventListener('load', () => syncThemeToIframe());
+    }
+    const themeToggleBtn = document.getElementById('themeToggle');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => setTimeout(syncThemeToIframe, 30));
+    }
+
+    function openPortalNav(mode) {
+      const targetBtn = document.querySelector(`[data-nav="${mode}"]`);
+      if (targetBtn) setActiveSidebar(targetBtn);
+      state.navMode = mode;
+      state.subject = 'all';
+      state.macro = 'all';
+      history.replaceState(null, '', mode === 'quiz-prog1' ? '#quiz' : mode === 'artigiani' ? '#artigiani' : mode === 'starred' ? '#preferiti' : '#home');
+      render();
+    }
+
+    document.querySelectorAll('[data-hub-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.hubAction === 'quiz') openPortalNav('quiz-prog1');
+        else if (btn.dataset.hubAction === 'artigiani') openPortalNav('artigiani');
+      });
+    });
+
+    document.querySelectorAll('[data-hub-subject]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const subj = btn.dataset.hubSubject;
+        const sideBtn = document.querySelector(`[data-subject="${subj}"]`);
+        if (sideBtn) setActiveSidebar(sideBtn);
+        state.navMode = 'subject';
+        state.subject = subj;
+        state.macro = 'all';
+        render();
+      });
+    });
+
+    document.getElementById('embedJumpQuizBtn')?.addEventListener('click', () => openPortalNav('quiz-prog1'));
+    document.getElementById('embedJumpArtBtn')?.addEventListener('click', () => openPortalNav('artigiani'));
+
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    if (scrollTopBtn) {
+      window.addEventListener('scroll', () => {
+        scrollTopBtn.classList.toggle('visible', window.scrollY > 360);
+      }, { passive: true });
+      scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    // Apply initial hash route if present
+    const initHash = (window.location.hash || '').toLowerCase();
+    if (initHash === '#quiz') openPortalNav('quiz-prog1');
+    else if (initHash === '#artigiani') openPortalNav('artigiani');
+    else if (initHash === '#preferiti') openPortalNav('starred');
   </script>
 </body>
 </html>

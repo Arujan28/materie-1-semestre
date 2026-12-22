@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>Quiz Interattivo | Programmazione 1 (C99)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -366,9 +369,75 @@
       <div class="card">
         <div class="card-header">
           <h3>Codice Sorgente Completo: <code>artigiani.c</code></h3>
-          <button type="button" id="btn-copy-artigiani" class="btn btn-secondary btn-sm">Copia Codice</button>
+          <div class="code-toolbar">
+            <button type="button" id="btn-download-artigiani" class="btn btn-primary btn-sm">⬇ Scarica .c</button>
+            <button type="button" id="btn-copy-artigiani" class="btn btn-secondary btn-sm">Copia Codice</button>
+          </div>
         </div>
         <pre id="artigiani-code-block" class="code-block"><code id="artigiani-code-content"></code></pre>
+      </div>
+
+      <!-- Dizionario Comandi C -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Dizionario dei Comandi C usati</h3>
+          <input type="search" id="dict-filter" class="dict-filter-input" placeholder="Filtra comando (es. fopen, malloc)..." aria-label="Filtra dizionario comandi C">
+        </div>
+        <div class="table-wrap">
+          <table class="exam-table exam-dict-table" id="dict-table">
+            <thead>
+              <tr>
+                <th>Comando / Sintassi</th>
+                <th>Libreria</th>
+                <th>Spiegazione chiara</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>#include &lt;...&gt;</td><td>Preprocessore</td><td>Include il file di intestazione (header) con i prototipi standard prima della compilazione.</td></tr>
+              <tr><td>#define NOME val</td><td>Preprocessore</td><td>Sostituisce testualmente <code>NOME</code> con <code>val</code>. Evita numeri "magici" e rispetta il divieto di variabili globali.</td></tr>
+              <tr><td>typedef struct { ... } T;</td><td>Linguaggio C</td><td>Crea un nuovo tipo dato composto (record) <code>T</code> che raggruppa campi eterogenei sotto un unico nome.</td></tr>
+              <tr><td>int argc, char *argv[]</td><td><code>main</code></td><td>Ricevono i parametri da riga di comando: <code>argc</code> è il conteggio, <code>argv</code> l'array delle stringhe.</td></tr>
+              <tr><td>strlen(s)</td><td><code>&lt;string.h&gt;</code></td><td>Calcola la lunghezza di una stringa C (escludendo il terminatore <code>'\0'</code>).</td></tr>
+              <tr><td>snprintf(dst, n, fmt, ...)</td><td><code>&lt;stdio.h&gt;</code></td><td>Scrive una stringa formattata in <code>dst</code> senza superare <code>n</code> byte (previene buffer overflow).</td></tr>
+              <tr><td>fopen(nome, modo)</td><td><code>&lt;stdio.h&gt;</code></td><td>Apre un file e restituisce <code>FILE *</code> (<code>"r"</code> lettura, <code>"w"</code> scrittura; <code>NULL</code> se fallisce).</td></tr>
+              <tr><td>fclose(fp)</td><td><code>&lt;stdio.h&gt;</code></td><td>Chiude il file, svuota i buffer di scrittura su disco e libera le risorse dell'OS.</td></tr>
+              <tr><td>fscanf(fp, fmt, ...)</td><td><code>&lt;stdio.h&gt;</code></td><td>Legge dati formattati dal file e restituisce il numero di elementi letti correttamente (qui <code>6</code>).</td></tr>
+              <tr><td>fprintf(fp, fmt, ...)</td><td><code>&lt;stdio.h&gt;</code></td><td>Come <code>printf</code>, ma scrive su uno stream indicato: file (<code>fp</code>) o errori (<code>stderr</code>).</td></tr>
+              <tr><td>stderr</td><td><code>&lt;stdio.h&gt;</code></td><td>Canale standard per i messaggi di errore (separato da <code>stdout</code>), richiesto dalla traccia.</td></tr>
+              <tr><td>malloc(sizeof(Nodo))</td><td><code>&lt;stdlib.h&gt;</code></td><td>Alloca sullo Heap esattamente i byte di un <code>Nodo</code> e restituisce l'indirizzo (o <code>NULL</code>).</td></tr>
+              <tr><td>free(ptr)</td><td><code>&lt;stdlib.h&gt;</code></td><td>Libera memoria allocata con <code>malloc</code>. Va chiamata per ogni nodo per evitare memory leak.</td></tr>
+              <tr><td>exit(EXIT_FAILURE)</td><td><code>&lt;stdlib.h&gt;</code></td><td>Interrompe subito il programma restituendo un codice d'errore diverso da 0 all'OS.</td></tr>
+              <tr><td>return EXIT_SUCCESS;</td><td><code>&lt;stdlib.h&gt;</code></td><td>Termina normalmente il <code>main</code> restituendo <code>0</code> al sistema operativo.</td></tr>
+              <tr><td>const char *nomeFile</td><td>Linguaggio C</td><td>La funzione può solo leggere la stringa <code>nomeFile</code> senza modificarla.</td></tr>
+              <tr><td>Nodo **head</td><td>Linguaggio C</td><td>Doppio puntatore: permette alla funzione di aggiornare quale nodo è la testa della lista nel chiamante.</td></tr>
+              <tr><td>ptr-&gt;campo</td><td>Linguaggio C</td><td>Operatore freccia: scorciatoia per <code>(*ptr).campo</code> su puntatori a struct.</td></tr>
+              <tr><td>(float)a.pezzi</td><td>Linguaggio C</td><td>Cast esplicito: evita il troncamento della divisione tra interi.</td></tr>
+              <tr><td>%10s / %5.2f / " %c"</td><td>Specificatori</td><td><code>%10s</code>: max 10 char in input. <code>%5.2f</code>: float largo 5 con 2 decimali. <code>" %c"</code>: ignora gli spazi prima del carattere.</td></tr>
+              <tr><td>NULL</td><td><code>stdio/stdlib</code></td><td>Puntatore vuoto (lista vuota, fine lista o errore di <code>fopen</code>/<code>malloc</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- File di Input di Esempio -->
+      <div class="card">
+        <div class="card-header">
+          <h3>File di Test: <code>input.txt</code> (10 artigiani)</h3>
+          <div class="code-toolbar">
+            <button type="button" id="btn-download-input" class="btn btn-secondary btn-sm">⬇ Scarica input.txt</button>
+            <button type="button" id="btn-copy-input" class="btn btn-secondary btn-sm">Copia input.txt</button>
+          </div>
+        </div>
+        <pre class="code-block"><code id="artigiani-input-content">Grace Taylor 23 105 185 P
+Bob Wilson 29 102 182 M
+David Johnson 31 79 172 M
+Alice Davis 35 70 175 P
+Julia Moore 41 48 150 P
+Emma Jones 42 81 160 P
+Charlie Williams 48 118 168 M
+Hannah Smith 55 63 149 P
+Ian Miller 63 67 145 M
+Frank Brown 67 92 198 M</code></pre>
       </div>
 
       <!-- Output di Controllo ed Errori Tipici -->
@@ -413,6 +482,10 @@ Julia Moore 41 48 150 P  3.12</code></pre>
                 <li>Dimenticare di controllare <code>fopen == NULL</code> e <code>malloc == NULL</code>.</li>
                 <li>Dimenticare <code>fclose</code> e <code>free</code> a fine programma.</li>
               </ul>
+            </div>
+            <div class="exam-callout note">
+              <strong>Curiosità IEEE 754 — Julia Moore (3.12)</strong>
+              <p style="margin:0.35rem 0 0;"><code>150.0f / 48.0f</code> vale esattamente <code>3.125</code>. Lo standard IEEE 754 usato da <code>printf</code> arrotonda al pari più vicino (<em>round half to even</em>), quindi stampa <strong><code>3.12</code></strong> esattamente come nell'output di controllo del compito!</p>
             </div>
           </div>
         </div>
