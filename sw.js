@@ -1,8 +1,9 @@
-const CACHE_NAME = 'unict-dmi-v3';
+const CACHE_NAME = 'unict-dmi-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
   './data.js',
+  './dates.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

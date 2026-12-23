@@ -1764,6 +1764,8 @@
 
         <select id="sortSelect" class="sort-select" aria-label="Ordina per">
           <option value="name-asc">Nome (A-Z)</option>
+          <option value="date-desc">Più recenti (data)</option>
+          <option value="date-asc">Meno recenti (data)</option>
           <option value="size-desc">Più grandi</option>
           <option value="type">Per formato</option>
         </select>
@@ -1871,12 +1873,17 @@
         <div class="banner-stats" id="bannerStats"></div>
       </section>
 
-      <!-- Study Filter Pills (visibili nelle materie) -->
+      <!-- Study Filter Pills & Quick Date Sort (visibili nelle materie) -->
       <div id="quickHubStrip" style="display:none; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div class="study-filter-pills" id="studyFilterPills">
           <button type="button" class="study-pill active" data-study-filter="all">Tutti</button>
           <button type="button" class="study-pill" data-study-filter="todo">Da studiare</button>
           <button type="button" class="study-pill" data-study-filter="done">Studiati ✓</button>
+        </div>
+        <div class="study-filter-pills" id="quickSortPills" aria-label="Ordina rapidamente per data">
+          <button type="button" class="study-pill active" data-quick-sort="name-asc">A-Z</button>
+          <button type="button" class="study-pill" data-quick-sort="date-desc"><i class="fa-regular fa-clock"></i> Più recenti</button>
+          <button type="button" class="study-pill" data-quick-sort="date-asc">Meno recenti</button>
         </div>
       </div>
 
@@ -2184,13 +2191,28 @@
   </dialog>
 
   <script src="data.js"></script>
+  <script src="dates.js"></script>
   <script>
+    const FILE_DATES = window.FILE_DATES || {};
     const data = (window.APPUNTI_DATA || []).filter(d =>
       d.subject !== 'quiz-prog1' &&
       d.subject !== 'icons' &&
       d.subject !== 'manifest.webmanifest' &&
-      d.subject !== 'sw.js'
-    );
+      d.subject !== 'sw.js' &&
+      d.subject !== 'dates.js'
+    ).map(d => {
+      const iso = FILE_DATES[d.path] || d.addedAt || '';
+      return { ...d, addedAt: iso, addedTs: iso ? Date.parse(iso) || 0 : 0 };
+    });
+
+    function formatShortDate(ts) {
+      if (!ts) return '';
+      try {
+        return new Date(ts).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' });
+      } catch {
+        return '';
+      }
+    }
 
     // State
     let state = {
@@ -2656,9 +2678,14 @@
 
       // Sort
       filtered.sort((a, b) => {
+        if (state.sort === 'date-desc') return (b.addedTs || 0) - (a.addedTs || 0) || a.name.localeCompare(b.name);
+        if (state.sort === 'date-asc') return (a.addedTs || 0) - (b.addedTs || 0) || a.name.localeCompare(b.name);
         if (state.sort === 'size-desc') return b.sizeKB - a.sizeKB;
         if (state.sort === 'type') return a.ext.localeCompare(b.ext) || a.name.localeCompare(b.name);
         return a.name.localeCompare(b.name);
+      });
+      document.querySelectorAll('[data-quick-sort]').forEach(b => {
+        b.classList.toggle('active', b.dataset.quickSort === state.sort);
       });
 
       filteredCount.textContent = filtered.length;
@@ -2773,6 +2800,7 @@
                   <span>${tMeta.label}</span>
                   <span>&bull;</span>
                   <span>${item.sizeFormatted}</span>
+                  ${item.addedTs ? `<span>&bull;</span><span title="Data inserimento">${formatShortDate(item.addedTs)}</span>` : ''}
                 </div>
               </div>
             </div>
@@ -3681,6 +3709,14 @@
         document.querySelectorAll('[data-study-filter]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         studyFilter = btn.dataset.studyFilter;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-quick-sort]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.sort = btn.dataset.quickSort;
+        if (sortSelect) sortSelect.value = state.sort;
         render();
       });
     });
