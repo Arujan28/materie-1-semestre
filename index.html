@@ -2207,16 +2207,16 @@
   <script src="dates.js"></script>
   <script>
     const FILE_DATES = window.FILE_DATES || {};
-    const data = (window.APPUNTI_DATA || []).filter(d =>
-      d.subject !== 'quiz-prog1' &&
-      d.subject !== 'icons' &&
-      d.subject !== 'manifest.webmanifest' &&
-      d.subject !== 'sw.js' &&
-      d.subject !== 'dates.js'
-    ).map(d => {
-      const iso = FILE_DATES[d.path] || d.addedAt || '';
-      return { ...d, addedAt: iso, addedTs: iso ? Date.parse(iso) || 0 : 0 };
-    });
+    const EXCLUDED_SUBJECTS = new Set(['quiz-prog1', 'icons', 'manifest.webmanifest', 'sw.js', 'dates.js']);
+    function normalizeCatalogItems(list) {
+      return (Array.isArray(list) ? list : [])
+        .filter(d => d && !EXCLUDED_SUBJECTS.has(d.subject))
+        .map(d => {
+          const iso = FILE_DATES[d.path] || d.addedAt || '';
+          return { ...d, addedAt: iso, addedTs: iso ? Date.parse(iso) || 0 : 0 };
+        });
+    }
+    const data = normalizeCatalogItems(window.APPUNTI_DATA || []);
 
     function formatShortDate(ts) {
       if (!ts) return '';
@@ -2928,14 +2928,16 @@
         .then(r => r.ok ? r.json() : null)
         .then(fresh => {
           if (!Array.isArray(fresh)) return;
-          const prevSig = data.filter(d => !d.id.startsWith('local-')).map(d => d.id + d.sizeKB).join('|');
-          const nextSig = fresh.map(d => d.id + d.sizeKB).join('|');
+          const cleanFresh = normalizeCatalogItems(fresh);
+          const prevSig = data.filter(d => !d.id.startsWith('local-')).map(d => d.id + d.sizeKB + (d.addedTs || 0)).join('|');
+          const nextSig = cleanFresh.map(d => d.id + d.sizeKB + (d.addedTs || 0)).join('|');
           if (prevSig !== nextSig) {
             const localItems = data.filter(d => d.id.startsWith('local-'));
             data.length = 0;
-            data.push(...fresh, ...localItems);
+            data.push(...cleanFresh, ...localItems);
             applyLocalOverrides();
             updateSidebarCounts();
+            if (typeof updateBentoDashboard === 'function') updateBentoDashboard();
             render();
           }
         })
