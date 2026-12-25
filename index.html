@@ -3552,10 +3552,26 @@
     else if (initHash === '#artigiani') openPortalNav('artigiani');
     else if (initHash === '#preferiti') openPortalNav('starred');
 
-    // PWA: Service Worker & Install App Prompt
+    // PWA: Service Worker & Install App Prompt (con controllo aggiornamenti automatico)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      let refreshingSW = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshingSW) return;
+        refreshingSW = true;
+        window.location.reload();
+      });
+
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+          .then((reg) => {
+            reg.update().catch(() => {});
+            document.addEventListener('visibilitychange', () => {
+              if (document.visibilityState === 'visible') {
+                reg.update().catch(() => {});
+              }
+            });
+          })
+          .catch(() => {});
       });
     }
 
