@@ -1,4 +1,4 @@
-const CACHE_NAME = 'unict-dmi-v7';
+const CACHE_NAME = 'unict-dmi-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
